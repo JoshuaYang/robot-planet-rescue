@@ -105,6 +105,12 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
   ).toBeVisible();
   await expect(rows).toHaveCount(4);
   await tap(page, "切换第3条转向（现在向左转）");
+  await tap(page, "重置小布");
+  await expect(rows).toHaveCount(4);
+  await expect(
+    page.getByRole("button", { name: "切换第3条转向（现在向左转）" }),
+  ).toBeVisible();
+  await tap(page, "切换第3条转向（现在向左转）");
   await tap(page, "运行程序");
   await expect(page.getByRole("dialog")).toContainText(
     "程序维修师 · 能量宝石 1/5",

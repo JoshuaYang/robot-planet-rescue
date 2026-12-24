@@ -426,7 +426,7 @@ watch(
             </div>
           </template>
           <div class="workspace-actions">
-            <button type="button" @click="reset">
+            <button type="button" @click="reset(level.initialProgram)">
               <UiIcon name="reset" />重置小布
             </button>
           </div>
@@ -450,7 +450,7 @@ watch(
       :level="level"
       :gems="gems"
       @back="emit('back')"
-      @retry="reset"
+      @retry="reset()"
       @advance="emit('advance')"
     />
   </main>

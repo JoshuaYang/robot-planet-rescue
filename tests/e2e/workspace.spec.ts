@@ -83,7 +83,20 @@ test("forest keeps a failed program and supports touch editing, stepping, and re
   await add("单步");
   await expect(rows.first()).toHaveAttribute("aria-current", "step");
   await add("重置小布");
-  await expect(rows).toHaveCount(8);
+  await expect(rows).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "运行程序" })).toBeDisabled();
+  for (const command of [
+    "前进一步",
+    "前进一步",
+    "向左转",
+    "前进一步",
+    "前进一步",
+    "向右转",
+    "前进一步",
+    "前进一步",
+  ]) {
+    await add(command);
+  }
   await add("运行程序");
   await add("暂停");
   await expect(

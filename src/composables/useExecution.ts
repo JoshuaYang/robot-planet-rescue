@@ -78,10 +78,10 @@ export function useExecution(
     schedule();
   }
 
-  function reset() {
+  function reset(program = state.value.program) {
     cancelTimers();
     rewardVisible.value = false;
-    commit(engine.reset(state.value));
+    commit(engine.reset({ ...state.value, program }));
   }
 
   function step() {
