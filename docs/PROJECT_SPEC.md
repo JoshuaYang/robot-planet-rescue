@@ -35,3 +35,14 @@ Nuxt + Vue 3 + TypeScript、Pinia、CSS Grid、SVG/CSS、GSAP、Howler.js、Loca
 
 ## 待确认
 本文基于当前可见的已讨论方案整理，并非全部历史美术原稿的逐项核验。素材到位后核对早期关卡细节、角色版本、道具、地图及完整剧情；不把未核验的内容视为最终定稿。
+
+## 上下文迁移入口（2026-12-24）
+已扩充项目知识库。原说明的“待确认”仍适用。教学时长为40分钟（37+3），学生零基础，触控大屏；核心指令、顺序、调试，循环/判断拓展可压缩。以下是详细文档：
+
+- [教学设计](teaching-design.md)、[故事与对白](story-design.md)、[游戏机制](game-design.md)
+- 关卡：[指令](level-design/01-command.md)、[顺序](level-design/02-sequence.md)、[循环](level-design/03-loop.md)、[判断](level-design/04-condition.md)、[调试](level-design/05-debug.md)
+- [角色](character-design.md)、[美术](art-guidelines.md)、[素材清单](asset-manifest.md)、[原图映射](source-assets.md)、[缺失及异常](missing-assets.md)
+- [UI设计总览](ui-design/README.md)、[教师模式](teacher-mode.md)
+- [技术架构](technical-design.md)、[开发路线图](development-roadmap.md)、[验收标准](acceptance-criteria.md)、[历史决策](decision-log.md)
+
+现有原稿尚未导入仓库；当前仅建立知识库，未初始化应用。以用户最新明确需求优先，其次已确认设计，建议细节可以讨论；设计稿出现矛盾不作为事实。

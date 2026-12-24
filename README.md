@@ -12,3 +12,6 @@
 - `scripts/`：素材处理脚本。
 
 后续在本地 Codex 中继续开发。
+
+## Codex 接力入口
+先读 [AGENTS.md](AGENTS.md) 与 [项目总体说明](docs/PROJECT_SPEC.md)。完整知识库包含教学、故事、关卡、UI、角色、美术、教师模式、技术、验收及历史决策；[原始素材映射](docs/source-assets.md) 为导入参考，[缺失与异常](docs/missing-assets.md) 记录待核验项。用户可将本地下载的图片导入后让 Codex 归档；当前未上传素材，也未初始化 Nuxt。

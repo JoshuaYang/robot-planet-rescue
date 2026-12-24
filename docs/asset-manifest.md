@@ -32,3 +32,8 @@ UI 原稿存放 design/ui-mockups，保留原分辨率：
 
 ## 缺失与异常清单
 待导入后填写；目前所有类别及八套 UI 均未在仓库中核验。不要重新生成替代图片。
+
+## 进一步细化
+[原始文件名称与建议路径映射](source-assets.md) 共 47 条历史元数据（其中一条已放弃的参考）。[缺失与异常清单](missing-assets.md) 记录等待导入及已知问题。规范细节见 [美术](art-guidelines.md) 与 [角色](character-design.md)。
+
+盘点后建议生成机器可读 manifest（assetId、sourceName、sourcePath、sha256、width、height、format、alpha、atlasRows/Cols、cells[]、anchor、outputPaths、status、notes）。本阶段禁止裁切或改动原文件；规范尺寸是未来输出目标。
