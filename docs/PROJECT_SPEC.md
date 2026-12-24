@@ -27,8 +27,8 @@
 ## 美术
 16:9，目标1920×1080；蓝白科技卡通风，五关主题色一致。地图严格二维平面，无透视。原版小布白蓝配色、蓝色天线、深色面屏、青色眼睛；不用披风或胸前星星。正式实现使用独立素材而非设计稿中的变形角色。所有原图保留。
 
-## 技术建议（待开发阶段确认）
-Nuxt + Vue 3 + TypeScript、Pinia、CSS Grid、SVG/CSS、GSAP、Howler.js、LocalStorage。纯前端部署；离线使用需另行实现并验证资源缓存。程序执行逻辑与渲染、动画分离，支持确定性运行、单步、暂停与重置；触控大屏优先。暂不安装依赖。
+## 正式技术栈
+Vite + Vue 3 + 严格 TypeScript，Pinia 管理会话，CSS Grid 与 CSS/SCSS 布局，GSAP 动画，Howler.js 音频。使用 Vitest、Playwright、ESLint 与 Prettier。纯前端静态部署，生产版通过 Service Worker 缓存。场景优先使用独立状态机，五关共享纯 TypeScript 执行引擎，后续实现确定性运行、单步、暂停与重置。
 
 ## 开发顺序
 归档原图 → 盘点与缺失清单 → 可复现加工 → 初始化应用 → 执行引擎与关卡数据 → UI 与动画 → 课堂测试。
@@ -45,4 +45,4 @@ Nuxt + Vue 3 + TypeScript、Pinia、CSS Grid、SVG/CSS、GSAP、Howler.js、Loca
 - [UI设计总览](ui-design/README.md)、[教师模式](teacher-mode.md)
 - [技术架构](technical-design.md)、[开发路线图](development-roadmap.md)、[验收标准](acceptance-criteria.md)、[历史决策](decision-log.md)
 
-现有原稿尚未导入仓库；当前仅建立知识库，未初始化应用。以用户最新明确需求优先，其次已确认设计，建议细节可以讨论；设计稿出现矛盾不作为事实。
+原稿已归档，派生资源已验收，当前为基础应用开发阶段。以用户最新明确需求优先，其次已确认设计，建议细节可以讨论；设计稿出现矛盾不作为事实。

@@ -1,18 +1,24 @@
-# 技术架构（设计建议，未初始化）
-用户具备前端开发背景，可交 Codex 在本地继续。原讨论：Nuxt + Vue3 + TypeScript，Pinia 管课堂状态，CSS Grid 地图，CSS/SVG UI，GSAP 动画，Howler.js 音频，LocalStorage 进度；无需后端、数据库、登录，纯前端静态部署，尽量离线。具体版本、依赖、部署选择在用户许可初始化时再确认，本文不承诺当前框架版本/兼容性。
+# 技术架构
 
-## 模块建议
-- domain：Direction、Grid、Tile、Level、Command AST、robot state、progress、reward；纯 TS，不依赖 Vue/DOM。
-- engine：解释器/执行事件、碰撞与道具、测试条件、step/run/pause/stop/reset，确定性、有限步数，参考解测试。
-- configs：关卡、难度、命令白名单、资产索引、角色对白及回顾，JSON或强类型 TS；避免每关复制引擎。
-- stores：课堂会话（已获/装入宝石、勋章、关卡状态），当前关卡编辑器，教师设置（速度、声音、提示、难度、计时）。
-- components：Shell、Header/GemProgress、MissionMap、GridBoard、RobotSprite、CommandPalette、ProgramEditor、Dialogue、RewardModal、LaunchSequence、TeacherDrawer。
-- services：动画时钟、音频适配器、资源加载、持久化及全屏管理。逻辑与动画隔离，所有定时器和任务切换正确取消。
-- scripts：素材盘点、导出裁切规范、资源索引、质量检查；不得覆盖原图。
+正式采用 Vite、Vue 3、严格 TypeScript、Pinia、CSS Grid、CSS/SCSS、GSAP、Howler.js、Vitest、Playwright、ESLint 与 Prettier。当前使用原生 CSS，场景由独立状态机管理。Vue Router 在需要独立 URL 和浏览器历史时再引入。应用为无后端、数据库和登录系统的纯前端 SPA。
 
-## 工程接口建议
-指令是相对方向；绘制地图坐标 x/y 从0开始；开始和目标必须在范围内且可通行；门/条件状态通过配置或教师切换，测试场景可复现。执行引擎由状态+指令产生事件，失败/成功可测试，不依赖帧率。保存数据带 schemaVersion，非法/旧本地存档能安全回退。配音/音效缺失或自动播放限制不阻断交互，不访问在线音源作为强依赖。
-UI 16:9 基准，响应实际大屏尺寸等比适配（必要时 letterbox，不能裁切关键按钮）；避免 CSS 透视造成位置差。点击可替代拖拽，pointer events、触控键盘兼容，所有按钮有明确状态。建议大屏实测触控目标与后排字号，非仅桌面模拟；颜色之外使用图标/文字。禁止背景中写死关键内容。
-离线要求：静态打包时本地化字体、素材、音频、依赖，必要时 SW 缓存并验证冷启动/刷新及异常网络；也可使用本地服务器，不能把“静态”误当自动离线。教师全屏退出不清进度，禁止依赖外部登录。
-## 测试建议
-纯 TS 单元测试（方向、碰撞、重复、条件、奖励去重、非法配置及取消）；关卡参考解执行测试；UI 端到端走完流程与教师操作，触屏、低速设备、全屏、音频关闭、无网验证；图像切片与渲染预览。
+| 模块 | 本阶段职责 |
+|---|---|
+| `src/domain/model.ts` | 纯 TypeScript 合同，包括指令树、位置、朝向、地图、关卡、运行状态、奖励、进度和教师设置 |
+| `src/scenes/machine.ts` | 纯函数驱动封面、选关和工作区的转换 |
+| `src/stores/session.ts` | Pinia 保存当前场景、课堂进度和教师设置，组织场景事件 |
+| `src/resources/catalog.ts` | 读取既有 JSON 索引，按部署路径生成已登记的 URL，对封面和工作区关键图片预解码 |
+| `src/services/` | 独立封装 GSAP 进场、Howler 音频及生产离线注册。界面尊重系统的减少动态效果设置 |
+| `src/App.vue`、`src/styles/` | 1920×1080、16:9 舞台，CSS Grid 适配屏幕，使用既有小布和星球背景。共用工作区包含三栏、任务对白、触控按钮和键盘操作 |
+| `tests/unit`、`tests/e2e` | Vitest 验证场景和资源合同，Playwright 在生产构建中验证触控操作与离线刷新 |
+| `vite.config.ts`、`scripts/offline-worker.js` | 产出按内容版本化的 Service Worker，预缓存应用、索引中的美术和验收页 |
+
+## 核心类型与后续边界
+
+`Instruction` 是判别联合，支持基础动作、重复和条件分支。`GridMap` 以从零开始的 x、y 表达二维正交网格，格子使用登记过的瓦片 ID 和明确的通行属性。`LevelDefinition` 声明起点朝向、目标、可用指令、难度、初始程序和奖励。`LevelRunState` 保留程序与指令路径，供单步和错误定位。`GameProgress` 自带版本，区分完成、教师辅助与跳过。教师操作与设置使用独立类型。
+
+基础执行器已落在 `src/engine/executor.ts`，五关以 `src/levels/catalog.ts` 的数据配置驱动。工作区由 `GameWorkspace`、`GameBoard` 和 `RewardDialog` 组成。 `useExecution` 管理计时和根据事件显示的动画，执行器独立处理所有移动、朝向、通行与终点判断。会话内奖励由纯函数去重，课堂存档持久化和完整教师面板随后续会话流程实现。复合指令使用按需执行帧，路径用于内部高亮，保护上限由关卡配置；地图中信号灯和门共用执行器的信号状态。新增关卡与操作见[第三阶段交付记录](stage-03.md)。
+
+## 部署和离线
+
+发布 Vite 生成的 `dist/`。生产部署使用 HTTPS，开发设备可用 localhost。离线依赖首次成功安装 Service Worker 和浏览器保留缓存。缓存以部署目录和构建内容区分，更新后清理该目录的旧版本。离线前首次打开应用完成缓存。系统字体和现有本地美术不依赖远程 CDN。教室完全无网时，可预先复制构建并通过本地静态服务器访问。

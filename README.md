@@ -1,17 +1,25 @@
 # 机器人星球救援计划
 
-面向小学二年级的编程启蒙课堂互动游戏。通过机器人小布和五个救援任务学习指令、顺序、循环、判断、调试。
+面向小学二年级的编程启蒙课堂互动项目。全班帮助小布收集五颗能量宝石，学习指令、顺序、循环、判断和调试。当前版本可玩指令训练基地、迷宫森林、能量矿洞、智能关卡和程序维修站，每关有基础与进阶练习。启动后点击「开始救援」，再选关。默认开发入口为 `http://localhost:5173/`。
 
-当前阶段：原始素材归档与开发准备，尚未初始化 Nuxt。
+采用 Vite、Vue 3、严格 TypeScript、Pinia、CSS Grid、CSS、GSAP 和 Howler.js。使用 Vitest、Playwright、ESLint 和 Prettier。Node.js 使用 22.12 或更高版本，包管理器及锁文件使用 pnpm。
 
-- [项目设计说明](docs/PROJECT_SPEC.md)
-- [素材清单与规范](docs/asset-manifest.md)
-- `design/originals/`：原始美术素材，不覆盖原图。
-- `design/ui-mockups/`：八套 UI 设计稿。
-- `public/assets/`：加工后的正式资源。
-- `scripts/`：素材处理脚本。
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
 
-后续在本地 Codex 中继续开发。
+静态部署发布 `dist/`。使用 HTTPS 或 localhost 访问生产构建，首次联网加载并完成离线缓存后可以断网重新打开。同一设备完全无网时，也可以使用预先复制的构建文件在本机启动 `pnpm preview`。子目录部署使用例如 `VITE_BASE_PATH=/classroom/ pnpm build`。
 
-## Codex 接力入口
-先读 [AGENTS.md](AGENTS.md) 与 [项目总体说明](docs/PROJECT_SPEC.md)。完整知识库包含教学、故事、关卡、UI、角色、美术、教师模式、技术、验收及历史决策；[原始素材映射](docs/source-assets.md) 为导入参考，[缺失与异常](docs/missing-assets.md) 记录待核验项。用户可将本地下载的图片导入后让 Codex 归档；当前未上传素材，也未初始化 Nuxt。
+- [第三阶段交付记录](docs/stage-03.md)
+- [第二阶段交付记录](docs/stage-02.md)
+- [项目设计说明](docs/PROJECT_SPEC.md) · [技术架构](docs/technical-design.md) · [开发路线图](docs/development-roadmap.md)
+- [素材清单](docs/asset-manifest.md) · [JSON 索引](docs/asset-index.json) · [素材验收页](public/assets/review.html)
+- `design/` 保留原图、设计稿与归档，`public/assets/` 是正式派生资源，`scripts/` 保留加工脚本。

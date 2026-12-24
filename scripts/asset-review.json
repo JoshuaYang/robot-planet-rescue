@@ -1,0 +1,288 @@
+[
+  {
+    "sourcePath": "design/originals/8种飞船特效素材图.png",
+    "archivePath": "design/originals/effects/spaceship-effects.png",
+    "notes": "喷焰、烟雾、光环、闪光、尾迹；前四格含金属喷口，部分光效相邻。",
+    "grid": [
+      4,
+      2,
+      8
+    ]
+  },
+  {
+    "sourcePath": "design/originals/《机器人星球救援计划》游戏封面 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/01-title-screen.png",
+    "notes": "封面与开始救援；小布有披风、黄色天线及胸前星。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「关卡成功界面」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/05-mission-complete.png",
+    "notes": "绿色宝石与路线勋章；背景进度仍显示1/5，规则应为2/5。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「指令训练基地」的16:9纯场景背景图.png",
+    "archivePath": "design/originals/backgrounds/training-bg.png",
+    "notes": "蓝色训练室，中央留空。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「指令训练基地」的16种标准地图瓦片素材图.png",
+    "archivePath": "design/originals/tiles/training.png",
+    "notes": "科技地板、起终点、墙箱路障和终端；描边及部分障碍自带底板。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/「教师控制面板」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/08-teacher-panel.png",
+    "notes": "迷宫背景与右侧教师抽屉。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「星球任务地图」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/03-mission-map.png",
+    "notes": "五浮岛和中央飞船；中央飞船画出四槽。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「智能关卡」的16:9纯场景背景图.png",
+    "archivePath": "design/originals/backgrounds/checkpoint-bg.png",
+    "notes": "紫色指挥室，装饰门与信号灯。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「智能关卡」的16种标准地图瓦片素材图.png",
+    "archivePath": "design/originals/tiles/checkpoint.png",
+    "notes": "地板、红绿灯、门开关、按钮及传感器；成对图形需校准。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/「最终发射场景」的16:9纯背景图.png",
+    "archivePath": "design/originals/backgrounds/launch-bg.png",
+    "notes": "发射场已画中心平台，独立平台用于分层方案。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「最终荣誉界面」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/07-final-victory.png",
+    "notes": "英雄勋章、欢呼小布、升空飞船与五能力。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「机器人星球」的16:9背景图.png",
+    "archivePath": "design/originals/backgrounds/planet-bg.png",
+    "notes": "星空、行星和前景观景台。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「核心编程操作界面」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/04-programming-workspace.png",
+    "notes": "三栏迷宫参考，中央等距网格；第二关工具箱误放循环与判断。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「程序维修站」的16:9纯场景背景图.png",
+    "archivePath": "design/originals/backgrounds/workshop-bg.png",
+    "notes": "橙色车间，机械臂和工具墙。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「程序维修站」的16种标准地图瓦片素材图.png",
+    "archivePath": "design/originals/tiles/workshop.png",
+    "notes": "地板、故障维修机器和工具；机器为红绿状态，需同锚点。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/「能量矿洞」的16:9纯场景背景图.png",
+    "archivePath": "design/originals/backgrounds/mine-bg.png",
+    "notes": "金色矿洞，边缘含轨道、矿车与晶体。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「能量矿洞」的16种标准地图瓦片素材图.png",
+    "archivePath": "design/originals/tiles/mine.png",
+    "notes": "岩地、直弯轨道、矿石和矿车；轨道端口需接缝测试。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/「迷宫森林」完整游戏界面.png",
+    "archivePath": "design/archive/flat-levels/02-sequence.png",
+    "notes": "早期双栏森林，俯视等大格，仅前进与左右转；示例路线需独立校验。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「迷宫森林」的16:9纯场景背景图.png",
+    "archivePath": "design/originals/backgrounds/forest-bg.png",
+    "notes": "森林空地、遗迹和悬浮岛。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/「迷宫森林」的16种标准地图瓦片素材图.png",
+    "archivePath": "design/originals/tiles/forest.png",
+    "notes": "草地、泥路、石板、浅水与障碍；多种道具已画在草地上。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/「飞船启动界面」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/06-spaceship-launch.png",
+    "notes": "五颗已安装和100%启动状态；正式界面需覆盖0%到100%。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/五彩宝石功能图标合集.png",
+    "archivePath": "design/originals/gems/gems.png",
+    "notes": "蓝箭头、绿列表、黄循环、紫分支、橙扳手；边缘可见底色残留。",
+    "grid": [
+      5,
+      1,
+      5
+    ]
+  },
+  {
+    "sourcePath": "design/originals/八款表情机器人头像表情包.png",
+    "archivePath": "design/originals/characters/bobo-expressions.png",
+    "notes": "蓝天线、白壳、深屏头像，带情绪符号；按头部中心对齐。",
+    "grid": [
+      4,
+      2,
+      8
+    ]
+  },
+  {
+    "sourcePath": "design/originals/六枚荣誉勋章的透明背景素材图.png",
+    "archivePath": "design/originals/badges/badges.png",
+    "notes": "五关勋章加金色英雄勋章；画面可见渐变背景。",
+    "grid": [
+      3,
+      2,
+      6
+    ]
+  },
+  {
+    "sourcePath": "design/originals/可爱机器人八姿态贴纸集.png",
+    "archivePath": "design/originals/characters/bobo-actions.png",
+    "notes": "八姿态；白蓝造型基本一致，欢呼腾空和手持物改变包围盒。",
+    "grid": [
+      4,
+      2,
+      8
+    ]
+  },
+  {
+    "sourcePath": "design/originals/完整的「剧情对话界面」16:9 高保真 UI 设计稿.png",
+    "archivePath": "design/ui-mockups/02-story-dialogue.png",
+    "notes": "能源危机对白示例，四段进度；小布有黄色天线与星形胸标。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/完整的冒险地图.png",
+    "archivePath": "design/archive/early-ui/mission-map.png",
+    "notes": "早期浮岛冒险地图和发射基地。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/完整的角色设定.png",
+    "archivePath": "design/originals/characters/bobo-character-guide.png",
+    "notes": "角色设定母版参考，比例、色板、表情、动作和飞船概念图。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/小布机器人动作与表情精灵图表.png",
+    "archivePath": "design/originals/characters/bobo-sprite-overview.png",
+    "notes": "带文字合成板：四方向、4×4行走、5个常用动作示例和8头像；各区独立布局。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/小布机器人四向行走精灵图.png",
+    "archivePath": "design/originals/characters/bobo-walk.png",
+    "notes": "行顺序下、上、左、右，各4帧；脚底与轮廓随步态变化，需逐帧校准。",
+    "grid": [
+      4,
+      4,
+      16
+    ]
+  },
+  {
+    "sourcePath": "design/originals/小布程序维修站 完整游戏界面.png",
+    "archivePath": "design/archive/flat-levels/05-debug.png",
+    "notes": "正面网格维修旧稿，右侧预置错误程序。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/指令训练基地：完整游戏界面.png",
+    "archivePath": "design/archive/flat-levels/01-command.png",
+    "notes": "正面网格训练旧稿，右侧程序区；设计要求第1关即时执行。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/救援飞船本体.png",
+    "archivePath": "design/originals/spaceship/spaceship.png",
+    "notes": "蓝白正面舰体、青蓝舱、双推进器、五个可见空槽。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/智能大门编程挑战-完整游戏界面.png",
+    "archivePath": "design/archive/flat-levels/04-condition.png",
+    "notes": "紫色网格智能门与判断编排旧稿。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/独立的飞船发射平台素材图.png",
+    "archivePath": "design/originals/spaceship/launch-platform.png",
+    "notes": "独立斜俯视平台，属发射装饰。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/能量矿洞编程挑战-完整游戏界面.png",
+    "archivePath": "design/archive/flat-levels/03-loop.png",
+    "notes": "矿洞正面网格、轨道与重复积木旧稿。",
+    "grid": null
+  },
+  {
+    "sourcePath": "design/originals/蓝白萌趣机器人四视图 sprites.png",
+    "archivePath": "design/originals/characters/bobo-idle.png",
+    "notes": "下、上、左、右；白蓝配色、蓝天线，无披风或星标；朝向切换需统一脚底中心。",
+    "grid": [
+      4,
+      1,
+      4
+    ]
+  },
+  {
+    "sourcePath": "design/originals/通用游戏道具素材图.png",
+    "archivePath": "design/originals/props/items.png",
+    "notes": "旗、箱、石、路障、电池、钥匙、锁、宝箱、开关、传送器、信号灯、齿轮。",
+    "grid": [
+      4,
+      3,
+      12
+    ]
+  },
+  {
+    "sourcePath": "design/originals/高保真主界面设计图.png",
+    "archivePath": "design/archive/early-ui/title-screen.png",
+    "notes": "早期开始冒险封面、迫降飞船和五知识图标。",
+    "grid": null
+  }
+]

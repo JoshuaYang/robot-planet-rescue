@@ -1,0 +1,27 @@
+import index from "../../docs/asset-index.json";
+
+export const assets = new Map(
+  index.derivatives.map((asset) => [asset.path, asset]),
+);
+export const shellArt = {
+  background: "backgrounds/planet-bg.webp",
+  robot: "characters/portraits/cover-wave.png",
+} as const;
+
+export function assetUrl(
+  path: string,
+  base = import.meta.env.BASE_URL,
+): string {
+  if (!assets.has(path)) throw new Error(`Unknown game asset: ${path}`);
+  return `${base}assets/${path}`;
+}
+
+export function preloadImages(paths: readonly string[]) {
+  return Promise.allSettled(
+    paths.map(async (path) => {
+      const image = new Image();
+      image.src = assetUrl(path);
+      await image.decode();
+    }),
+  );
+}

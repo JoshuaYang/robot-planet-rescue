@@ -1,39 +1,89 @@
-# 素材清单与加工规范
+# 素材清单与工程化准备
 
-状态：等待本地原图导入。以下为预期类别，不代表文件已存在或确认缺失。
+已逐张查看 39 张 PNG，输入共 73,139,497 字节。归档副本逐张通过 SHA-256 核验，输入中有 39 个不同哈希。原始中文文件保留在导入位置，英文路径是后续引用入口。八套 UI 为现行视觉参考，五关历史平面稿保留为主题和构图参考。
 
-| 类别 | 原图目录（design/originals 下） | 建议输出规格 |
-|---|---|---|
-| 角色、动作、表情 | characters | 地图256×256、剧情1024×1024 PNG |
-| 地图瓦片 | tiles | 128×128 PNG |
-| 道具障碍 | props | 128×128 PNG |
-| 背景 | backgrounds | 1920×1080 WebP |
-| 宝石 | gems | 256×256 PNG |
-| 勋章 | badges | 512×512 PNG |
-| 飞船 | spaceship | 1024×1024 PNG |
-| 特效 | effects | 按用途确定 |
-| 音频 | audio | 按用途确定 |
+| 归档目录 | 数量 | 内容 |
+|---|---:|---|
+| `design/originals/characters` | 6 | 设定与汇总各一，静态、走路、动作、头像各一 |
+| `design/originals/tiles` | 5 | 五关瓦片 |
+| `design/originals/backgrounds` | 7 | 星球、五关、发射 |
+| `design/originals/props`、`gems`、`badges` | 3 | 道具、宝石、勋章各一张 |
+| `design/originals/spaceship`、`effects` | 3 | 飞船、发射平台、特效各一张 |
+| `design/ui-mockups` | 8 | 最新封面、剧情、地图、编程、奖励、发射、荣誉、教师抽屉 |
+| `design/archive/flat-levels`、`early-ui` | 7 | 五关历史平面稿与早期封面、地图 |
 
-UI 原稿存放 design/ui-mockups，保留原分辨率：
-- 01-title-screen.png
-- 02-story-dialogue.png
-- 03-mission-map.png
-- 04-programming-workspace.png
-- 05-mission-complete.png
-- 06-spaceship-launch.png
-- 07-final-victory.png
-- 08-teacher-panel.png
+机器索引记录原始名、路径、格式、尺寸、比例、字节数、SHA-256、透明像素统计、观察到的布局、质量备注和规划中的正式资源路径。索引里按格编号的输出路径是预留，后续核定边界、语义和命名。用现有 Pillow 运行 `python3 scripts/inventory_assets.py` 可重建副本及索引。 [素材索引](asset-index.json) · [历史与实物映射](source-assets.md)
 
-命名使用英文小写连字符，保留旧版本，不覆盖原图。正式素材放 public/assets 对应分类。角色统一尺寸和锚点，瓦片精确网格对齐，独立物件检查真实 alpha 通道；背景保持16:9。尺寸为初始建议，按实际原图调整，避免拉伸。
+## 逐张质检
 
-## 逐项盘点模板
-| ID | 原图路径 | 用途 | 原始尺寸 | 目标路径 | 处理要求 | 状态 |
-|---|---|---|---|---|---|---|
+Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比例为像素宽高约分结果。格数按画面点数，格框和角色锚点待加工阶段确认。
 
-## 缺失与异常清单
-待导入后填写；目前所有类别及八套 UI 均未在仓库中核验。不要重新生成替代图片。
+| 归档文件 | 尺寸 | 比例 | 字节 | Alpha | 列×行／项数 | 画面与工程备注 |
+|---|---:|---:|---:|---|---|---|
+| [design/archive/early-ui/mission-map.png](../design/archive/early-ui/mission-map.png) | 1672×941 | 1672:941 | 2,393,976 | 无 | — | 早期浮岛冒险地图和发射基地。 |
+| [design/archive/early-ui/title-screen.png](../design/archive/early-ui/title-screen.png) | 1672×941 | 1672:941 | 2,160,765 | 无 | — | 早期开始冒险封面、迫降飞船和五知识图标。 |
+| [design/archive/flat-levels/01-command.png](../design/archive/flat-levels/01-command.png) | 1672×941 | 1672:941 | 1,886,913 | 无 | — | 正面网格训练旧稿，右侧程序区；设计要求第1关即时执行。 |
+| [design/archive/flat-levels/02-sequence.png](../design/archive/flat-levels/02-sequence.png) | 1672×941 | 1672:941 | 2,155,047 | 无 | — | 早期双栏森林，俯视等大格，仅前进与左右转；示例路线需独立校验。 |
+| [design/archive/flat-levels/03-loop.png](../design/archive/flat-levels/03-loop.png) | 1672×941 | 1672:941 | 1,976,245 | 无 | — | 矿洞正面网格、轨道与重复积木旧稿。 |
+| [design/archive/flat-levels/04-condition.png](../design/archive/flat-levels/04-condition.png) | 1672×941 | 1672:941 | 1,863,094 | 无 | — | 紫色网格智能门与判断编排旧稿。 |
+| [design/archive/flat-levels/05-debug.png](../design/archive/flat-levels/05-debug.png) | 1672×941 | 1672:941 | 1,757,919 | 无 | — | 正面网格维修旧稿，右侧预置错误程序。 |
+| [design/originals/backgrounds/checkpoint-bg.png](../design/originals/backgrounds/checkpoint-bg.png) | 1671×941 | 1671:941 | 1,821,225 | 无 | — | 紫色指挥室，装饰门与信号灯。 |
+| [design/originals/backgrounds/forest-bg.png](../design/originals/backgrounds/forest-bg.png) | 1671×941 | 1671:941 | 2,130,290 | 无 | — | 森林空地、遗迹和悬浮岛。 |
+| [design/originals/backgrounds/launch-bg.png](../design/originals/backgrounds/launch-bg.png) | 1672×941 | 1672:941 | 1,882,258 | 无 | — | 发射场已画中心平台，独立平台用于分层方案。 |
+| [design/originals/backgrounds/mine-bg.png](../design/originals/backgrounds/mine-bg.png) | 1671×941 | 1671:941 | 1,946,181 | 无 | — | 金色矿洞，边缘含轨道、矿车与晶体。 |
+| [design/originals/backgrounds/planet-bg.png](../design/originals/backgrounds/planet-bg.png) | 1672×941 | 1672:941 | 1,921,283 | 无 | — | 星空、行星和前景观景台。 |
+| [design/originals/backgrounds/training-bg.png](../design/originals/backgrounds/training-bg.png) | 1672×941 | 1672:941 | 1,815,935 | 无 | — | 蓝色训练室，中央留空。 |
+| [design/originals/backgrounds/workshop-bg.png](../design/originals/backgrounds/workshop-bg.png) | 1670×941 | 1670:941 | 1,944,014 | 无 | — | 橙色车间，机械臂和工具墙。 |
+| [design/originals/badges/badges.png](../design/originals/badges/badges.png) | 1536×1024 | 3:2 | 2,158,554 | 有，632,872 个全透明像素 | 3×2／6 | 五关勋章加金色英雄勋章；画面可见渐变背景。 |
+| [design/originals/characters/bobo-actions.png](../design/originals/characters/bobo-actions.png) | 1774×887 | 2:1 | 1,190,256 | 有，945,670 个全透明像素 | 4×2／8 | 八姿态；白蓝造型基本一致，欢呼腾空和手持物改变包围盒。 |
+| [design/originals/characters/bobo-character-guide.png](../design/originals/characters/bobo-character-guide.png) | 1672×941 | 1672:941 | 1,988,704 | 无 | — | 角色设定母版参考，比例、色板、表情、动作和飞船概念图。 |
+| [design/originals/characters/bobo-expressions.png](../design/originals/characters/bobo-expressions.png) | 1774×887 | 2:1 | 1,152,339 | 有，864,574 个全透明像素 | 4×2／8 | 蓝天线、白壳、深屏头像，带情绪符号；按头部中心对齐。 |
+| [design/originals/characters/bobo-idle.png](../design/originals/characters/bobo-idle.png) | 2172×724 | 3:1 | 876,059 | 有，998,633 个全透明像素 | 4×1／4 | 下、上、左、右；白蓝配色、蓝天线，无披风或星标；朝向切换需统一脚底中心。 |
+| [design/originals/characters/bobo-sprite-overview.png](../design/originals/characters/bobo-sprite-overview.png) | 1774×887 | 2:1 | 2,773,117 | 有，最小值 2，无全透明像素 | — | 带文字合成板：四方向、4×4行走、5个常用动作示例和8头像；各区独立布局。 |
+| [design/originals/characters/bobo-walk.png](../design/originals/characters/bobo-walk.png) | 1254×1254 | 1:1 | 1,126,010 | 有，1,006,313 个全透明像素 | 4×4／16 | 行顺序下、上、左、右，各4帧；脚底与轮廓随步态变化，需逐帧校准。 |
+| [design/originals/effects/spaceship-effects.png](../design/originals/effects/spaceship-effects.png) | 1774×887 | 2:1 | 1,592,820 | 有，456,604 个全透明像素 | 4×2／8 | 喷焰、烟雾、光环、闪光、尾迹；前四格含金属喷口，部分光效相邻。 |
+| [design/originals/gems/gems.png](../design/originals/gems/gems.png) | 2172×724 | 3:1 | 1,280,972 | 有，549,391 个全透明像素 | 5×1／5 | 蓝箭头、绿列表、黄循环、紫分支、橙扳手；边缘可见底色残留。 |
+| [design/originals/props/items.png](../design/originals/props/items.png) | 1448×1086 | 4:3 | 1,343,409 | 有，765,077 个全透明像素 | 4×3／12 | 旗、箱、石、路障、电池、钥匙、锁、宝箱、开关、传送器、信号灯、齿轮。 |
+| [design/originals/spaceship/launch-platform.png](../design/originals/spaceship/launch-platform.png) | 1774×887 | 2:1 | 1,132,150 | 有，826,672 个全透明像素 | — | 独立斜俯视平台，属发射装饰。 |
+| [design/originals/spaceship/spaceship.png](../design/originals/spaceship/spaceship.png) | 1312×1199 | 1312:1199 | 1,390,106 | 有，665,305 个全透明像素 | — | 蓝白正面舰体、青蓝舱、双推进器、五个可见空槽。 |
+| [design/originals/tiles/checkpoint.png](../design/originals/tiles/checkpoint.png) | 1254×1254 | 1:1 | 1,968,857 | 无 | 4×4／16 | 地板、红绿灯、门开关、按钮及传感器；成对图形需校准。 |
+| [design/originals/tiles/forest.png](../design/originals/tiles/forest.png) | 1254×1254 | 1:1 | 2,678,759 | 有，309 个全透明像素 | 4×4／16 | 草地、泥路、石板、浅水与障碍；多种道具已画在草地上。 |
+| [design/originals/tiles/mine.png](../design/originals/tiles/mine.png) | 1254×1254 | 1:1 | 2,033,701 | 无 | 4×4／16 | 岩地、直弯轨道、矿石和矿车；轨道端口需接缝测试。 |
+| [design/originals/tiles/training.png](../design/originals/tiles/training.png) | 1254×1254 | 1:1 | 2,337,807 | 有，47,075 个全透明像素 | 4×4／16 | 科技地板、起终点、墙箱路障和终端；描边及部分障碍自带底板。 |
+| [design/originals/tiles/workshop.png](../design/originals/tiles/workshop.png) | 1254×1254 | 1:1 | 2,112,798 | 无 | 4×4／16 | 地板、故障维修机器和工具；机器为红绿状态，需同锚点。 |
+| [design/ui-mockups/01-title-screen.png](../design/ui-mockups/01-title-screen.png) | 1672×941 | 1672:941 | 2,055,205 | 无 | — | 封面与开始救援；小布有披风、黄色天线及胸前星。 |
+| [design/ui-mockups/02-story-dialogue.png](../design/ui-mockups/02-story-dialogue.png) | 1672×941 | 1672:941 | 1,929,539 | 无 | — | 能源危机对白示例，四段进度；小布有黄色天线与星形胸标。 |
+| [design/ui-mockups/03-mission-map.png](../design/ui-mockups/03-mission-map.png) | 1671×941 | 1671:941 | 2,169,371 | 无 | — | 五浮岛和中央飞船；中央飞船画出四槽。 |
+| [design/ui-mockups/04-programming-workspace.png](../design/ui-mockups/04-programming-workspace.png) | 1672×941 | 1672:941 | 2,024,760 | 无 | — | 三栏迷宫参考，中央等距网格；第二关工具箱误放循环与判断。 |
+| [design/ui-mockups/05-mission-complete.png](../design/ui-mockups/05-mission-complete.png) | 1671×941 | 1671:941 | 1,951,649 | 无 | — | 绿色宝石与路线勋章；背景进度仍显示1/5，规则应为2/5。 |
+| [design/ui-mockups/06-spaceship-launch.png](../design/ui-mockups/06-spaceship-launch.png) | 1671×941 | 1671:941 | 2,040,847 | 无 | — | 五颗已安装和100%启动状态；正式界面需覆盖0%到100%。 |
+| [design/ui-mockups/07-final-victory.png](../design/ui-mockups/07-final-victory.png) | 1671×941 | 1671:941 | 2,258,446 | 无 | — | 英雄勋章、欢呼小布、升空飞船与五能力。 |
+| [design/ui-mockups/08-teacher-panel.png](../design/ui-mockups/08-teacher-panel.png) | 1672×941 | 1672:941 | 1,918,117 | 无 | — | 迷宫背景与右侧教师抽屉。 |
 
-## 进一步细化
-[原始文件名称与建议路径映射](source-assets.md) 共 47 条历史元数据（其中一条已放弃的参考）。[缺失与异常清单](missing-assets.md) 记录等待导入及已知问题。规范细节见 [美术](art-guidelines.md) 与 [角色](character-design.md)。
+## 下一阶段处理顺序
 
-盘点后建议生成机器可读 manifest（assetId、sourceName、sourcePath、sha256、width、height、format、alpha、atlasRows/Cols、cells[]、anchor、outputPaths、status、notes）。本阶段禁止裁切或改动原文件；规范尺寸是未来输出目标。
+1. 用角色设定和四向静态图锁定蓝白小布。索引记录了四组角色图按近似等分格计算的轮廓边界，阈值为 Alpha ≥128。轮廓下边缘可能包括阴影或道具，须逐帧标注实际脚底中心、处理留白并验证四向走路无明显抖动。
+2. 五套瓦片都是 1254×1254 的 4×4 排列，1254 不能整除 4。逐格测边，优先验证可重复地面；用连续铺图检查边线、透明空隙、轨道接缝，确认门、灯和机器状态的锚点。森林与训练部分障碍和底板合画，按图确定整格使用或可分层范围。正式地图用等大正交格。
+3. 逐个标注道具、宝石、勋章和特效，检查边缘残色、阴影及独立透明；量飞船五槽、双喷口与平台位置。背景和 UI 接近 16:9，正式背景适配 1920×1080 时保持几何比例。
+4. 经确认后将派生图输出至 `public/assets`，补齐逐格语义、尺寸和锚点映射，并通过角色播放、瓦片拼接和飞船合成预览验收。
+
+## 工程化输出
+
+`public/assets` 已输出 160 张正式图片，共约 9.61 MB。上面的尺寸和透明像素统计仍用于原图审计。派生图的实际路径、尺寸、字节数、哈希、原图裁切框、基准点、瓦片通行属性与配置路径见 [JSON 索引](asset-index.json)。原图与英文归档均通过原 SHA-256 核验。
+
+| 类别 | 输出 | 规格与说明 |
+|---|---:|---|
+| 小布 | 40 | 36 张 256×256 单图，另有静态 4×1、行走 4×4、动作 4×2、表情 4×2 四张图集。静态、行走、动作使用脚底附近基线 (128,225)，头像以 (128,128) 为画布中心。行走所有帧使用同一缩放，保留原始步态和方向轮廓。 |
+| 瓦片 | 80 | 各主题 16 张 128×128，按可见边界取实底并统一方格。含用途、默认通行、状态组和轨道出口；最终关卡通行由逻辑配置覆盖。 |
+| 道具、宝石、勋章 | 23 | 分别为 128×128、256×256、512×512。道具靠底对齐；宝石和勋章居中。宝石沿原图轮廓限制残色区域。 |
+| 飞船与平台 | 2 | 飞船 1024×1024，独立平台 1024×512。五槽坐标、宝石显示框、两个喷口锚点见 [placement.json](../public/assets/spaceship/placement.json)。 |
+| 特效 | 8 | 256×256，四档喷焰、烟雾、光环、闪光、尾迹。喷焰仅取原图金属喷口以下的可独立段。 |
+| 场景背景 | 7 | 1920×1080 WebP。居中微裁至严格 16:9，再等比缩放。 |
+
+运行 `python3 scripts/process_assets.py` 可重建全部输出与 [离线验收页](../public/assets/review.html)。验收页可直接用浏览器打开，使用同目录资产，无服务依赖。发射默认方案使用发射背景自带平台；独立平台方案切换到星球背景，避免重复平台。
+
+实测覆盖图片解码、尺寸、原图哈希、五套地图浏览器渲染、8 FPS 四向切帧及暂停、静态切换和飞船备用平台与光环切换。五套示例采用等大方格。瓦片本身仍可见原画描边和纹理边界，矿洞预览包含相接直轨、弯轨及旋转／镜像摆放。实际关卡的所有连接组合仍需随地图配置验收。
+
+## 第二阶段界面修订
+
+从已归档的小布动作与头像母版新增三张原像素裁切 PNG，位于 `public/assets/characters/portraits/`。封面使用 `cover-wave.png`，对白使用 `avatar-happy.png` 与 `avatar-confused.png`。各图保留透明留白并登记在 JSON 索引。本次新增后共有 163 张派生图片，之前的 160 张哈希保持一致。

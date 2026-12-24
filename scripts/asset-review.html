@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器人星球救援计划 · 素材验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1930;color:#edf6ff;font:16px system-ui}main{max-width:1180px;margin:auto;padding:28px}h1{font-size:clamp(26px,5vw,48px);margin:.2em 0}h2{margin-top:0}p{color:#bed3ef}section{background:#172844;border:1px solid #385577;border-radius:16px;padding:20px;margin:22px 0}button,select{font:inherit;color:#fff;background:#28496d;border:1px solid #708dc1;border-radius:7px;padding:8px}label{margin-right:12px;display:inline-block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}.card{text-align:center;padding:5px;background:#213554;border-radius:8px;overflow-wrap:anywhere}.card img{width:100%;max-width:160px;aspect-ratio:1;object-fit:contain}.gallery img{aspect-ratio:16/9;max-width:none}.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}.board{display:grid;grid-template-columns:repeat(6,1fr);background:#fa3f92}.board img{display:block;width:100%;aspect-ratio:1}.gridlines .board img{outline:1px solid #fff6;outline-offset:-1px}figure{margin:0}figcaption{padding:6px 0}.robot{position:relative}.robot img{display:block;width:100%;max-width:220px;margin:auto}.robot:after{content:"";position:absolute;left:10%;right:10%;bottom:12%;border-bottom:1px dashed #92eaff80;pointer-events:none}#stage{position:relative;aspect-ratio:16/9;overflow:hidden;background-size:cover;border-radius:10px;margin-top:12px}#stage img{position:absolute;object-fit:contain}#ship-stack{position:absolute;aspect-ratio:1}#hull{width:100%;height:100%;z-index:2}#platform{left:32%;top:60%;width:36%;z-index:0}.stage-layer{transform:translate(-50%,-50%);z-index:3}.flame{transform:translate(-50%,-6.25%);z-index:1}.fx{opacity:.8}output{color:#9debf5}
+</style>
+<main><header><h1>机器人星球救援计划</h1><p>素材验收 · 角色、地图和飞船均使用工程化输出</p></header>
+<section><h2>小布 · 四向静态与行走</h2><label>状态 <select id="motion"><option value="walk">行走</option><option value="idle">静态</option></select></label><button id="play">暂停</button> <output id="frame"></output><div class="cards" id="robots"></div><h3>特殊动作与对话表情</h3><div class="cards" id="poses"></div></section>
+<section><h2>五套正交地图</h2><label><input id="grid" type="checkbox">显示格线</label><p>粉色底用于暴露缝隙。矿洞轨道演示直轨和转弯，紫色机关与橙色维修机展示成对状态。</p><div class="boards" id="boards"></div><details><summary>查看 80 个瓦片与通行属性</summary><div class="cards" id="tilelist"></div></details></section>
+<section><h2>道具、宝石与勋章</h2><div class="cards" id="items"></div></section>
+<section><h2>飞船分层合成</h2><label><input type="checkbox" id="installed" checked>安装宝石</label><label><input type="checkbox" id="alternate">独立平台方案</label><label>喷焰 <select id="power"><option value="">关闭</option><option>low</option><option selected>normal</option><option>high</option><option>full</option></select></label><label>启动特效 <select id="effect"><option value="">关闭</option><option>smoke</option><option>energy-ring</option><option>energy-flash</option><option>trail</option></select></label><div id="stage"></div><h3>特效原尺寸画布预览</h3><div class="cards" id="effects"></div></section>
+<section><h2>场景背景</h2><div class="cards gallery" id="backgrounds"></div></section>
+</main>
+<script>
+const {art,ship}=__ASSET_DATA__;
+const $=id=>document.getElementById(id);
+function img(path,alt=path){const el=new Image();el.src=path;el.alt=alt;return el}
+function card(target,path,label){const d=document.createElement('div');d.className='card';d.append(img(path,label),document.createTextNode(label));$(target).append(d);return d}
+const directions={down:'下',up:'上',left:'左',right:'右'};
+const robots=Object.entries(directions).map(([dir,label])=>{
+ const c=card('robots','characters/bobo-walk/'+dir+'-1.png',label);c.classList.add('robot');return [dir,c.querySelector('img')];
+});
+let current=0, playing=true;
+function renderRobot(){
+ for(const [d,el] of robots)el.src=$('motion').value==='walk'?'characters/bobo-walk/'+d+'-'+(current+1)+'.png':'characters/bobo-idle/'+d+'.png';
+ $('frame').value=$('motion').value==='walk'?'第 '+(current+1)+'／4 帧 · 8 FPS':'四向静态';
+}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'暂停':'播放'};
+$('motion').onchange=renderRobot;
+renderRobot();setInterval(()=>{if(playing&&$('motion').value==='walk'){current=(current+1)%4;renderRobot()}},125);
+const themes={training:'指令训练基地',forest:'迷宫森林',mine:'能量矿洞',checkpoint:'智能关卡',workshop:'程序维修站'};
+const samples={training:[8,8,8,8,8,8,0,0,2,3,0,8,4,0,9,0,0,8,0,6,0,7,5,8],
+forest:[9,0,0,8,0,0,0,2,2,2,2,0,4,0,10,0,0,0,0,0,0,6,5,11],
+mine:[0,0,0,0,0,0,0,7,6,6,7,0,0,6,0,0,6,0,0,4,8,10,5,0],
+checkpoint:[8,8,0,0,8,8,0,0,6,7,0,0,4,0,9,10,0,5,0,0,12,13,0,0],
+workshop:[8,0,8,8,0,8,0,0,0,0,0,0,4,6,10,11,7,5,0,0,12,13,14,15]};
+for(const [key,label] of Object.entries(themes)){
+ const tiles=art.filter(a=>a.theme===key), f=document.createElement('figure'), caption=document.createElement('figcaption'), board=document.createElement('div');
+ caption.textContent=label;board.className='board';
+ samples[key].forEach((id,i)=>{const t=tiles[id], image=img(t.path,t.name);image.title=t.id;if(key==='mine'&&[8,9].includes(i))image.style.rotate='90deg';if(key==='mine'&&i===10)image.style.transform='scaleX(-1)';board.append(image)});
+ f.append(caption,board);$('boards').append(f);
+ for(const t of tiles)card('tilelist',t.path,t.id+' · '+(t.walkable?'可通行':'不可通行'));
+}
+$('grid').onchange=()=>$('boards').classList.toggle('gridlines',$('grid').checked);
+for(const a of art){
+ const path=a.path, label=path.split('/').at(-1).replace(/\.[^.]+$/,'');
+ if(/characters\/bobo-(actions|expressions)\//.test(path)&&label!=='atlas')card('poses',path,label);
+ if(/^(props|gems|badges)\//.test(path))card('items',path,label);
+ if(path.startsWith('effects/'))card('effects',path,label);
+ if(path.startsWith('backgrounds/'))card('backgrounds',path,label);
+}
+function compose(){
+ const stage=$('stage'), alt=$('alternate').checked;
+ stage.replaceChildren();stage.style.backgroundImage='url('+(alt?ship.alternatePlatform.background:'backgrounds/launch-bg.webp')+')';
+ if(alt){const platform=img(ship.alternatePlatform.layer);platform.id='platform';stage.append(platform)}
+ const stack=document.createElement('div');stack.id='ship-stack';
+ for(const [css,value] of Object.entries({left:ship.previewPlacement.shipLeft,top:ship.previewPlacement.shipTop,width:ship.previewPlacement.shipWidth}))stack.style[css]=(100*value)+'%';
+ const hull=img('spaceship/spaceship.png');hull.id='hull';stack.append(hull);
+ function layer(path,xy,width,kind){
+  const el=img(path);el.className=kind;el.style.left=(xy[0]/ship.canvas[0]*100)+'%';el.style.top=(xy[1]/ship.canvas[1]*100)+'%';el.style.width=(width/ship.canvas[0]*100)+'%';stack.append(el);
+ }
+ if($('installed').checked)for(const slot of ship.slots)layer('gems/gems/'+slot.gem+'.png',slot.center,slot.displaySize[0],'stage-layer');
+ if($('power').value)for(const port of ship.thrusters)layer('effects/flame-'+$('power').value+'.png',port,220,'flame');
+ if($('effect').value)layer('effects/'+$('effect').value+'.png',[512,900],475,'stage-layer fx');
+ stage.append(stack);
+}
+for(const id of ['installed','alternate','power','effect'])$(id).onchange=compose;
+compose();
+</script>
+</html>
