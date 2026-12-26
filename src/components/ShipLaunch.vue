@@ -233,14 +233,16 @@ onBeforeUnmount(() => motion?.kill());
       <header class="planet-header">
         <button
           type="button"
-          class="course-button"
+          class="map-return"
           aria-label="返回任务地图"
           :disabled="!loading"
           @click="emit('back')"
         >
-          <UiIcon name="back" />任务地图
+          <UiIcon name="levels" />任务地图
         </button>
-        <h1><UiIcon name="launch" />救援飞船基地</h1>
+        <h1 class="scene-title">
+          救援飞船基地<img :src="assetUrl('mission-map/v2/base.webp')" alt="" />
+        </h1>
         <GemProgress :gems="earned" />
       </header>
       <section class="console" aria-labelledby="energy-title">

@@ -11,6 +11,12 @@ const lines = [
   "太棒了！我们一起找回五颗能量宝石，帮飞船恢复能量吧！",
 ];
 const poses = ["wave", "surprise", "think", "approval"].map((name) => {
+  // The cover has a larger transparent canvas. Match the original foot anchor.
+  if (name === "wave")
+    return {
+      src: assetUrl("course-cover/v2/bobo-wave-hd.webp"),
+      style: { width: "27.85%", transform: "translate(-46.8%, -95.3%)" },
+    };
   const path = `story/v2/${name}.webp`;
   const { anchor, width, height } = assets.get(path)!;
   const [x = width / 2, y = height] = anchor ?? [];
@@ -50,11 +56,34 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
         alt=""
       />
       <div class="feet"></div>
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter
+            id="story-detail"
+            primitiveUnits="objectBoundingBox"
+            color-interpolation-filters="sRGB"
+          >
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="0.0026"
+              result="soft"
+            />
+            <feComposite
+              in="SourceGraphic"
+              in2="soft"
+              operator="arithmetic"
+              k2="1.7"
+              k3="-0.7"
+            />
+          </filter>
+        </defs>
+      </svg>
       <img
         v-for="(pose, i) in poses"
         v-show="slide === i"
         :key="pose.src"
         class="pose"
+        :class="{ 'sheet-pose': i > 0 }"
         :style="pose.style"
         :src="pose.src"
         alt="小布"
@@ -196,6 +225,9 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   top: 61%;
   width: 29%;
   height: 14%;
+}
+.sheet-pose {
+  filter: url(#story-detail);
 }
 .pose {
   left: 30.5%;

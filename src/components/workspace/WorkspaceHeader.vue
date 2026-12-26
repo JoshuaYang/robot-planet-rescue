@@ -17,7 +17,11 @@ const emit = defineEmits<{ back: []; difficulty: [PlayableDifficulty] }>();
 <template>
   <header class="play-header">
     <nav class="level-nav" aria-label="关卡导航">
-      <button type="button" @click="emit('back')">
+      <button
+        type="button"
+        :class="{ 'map-return': classroomMap }"
+        @click="emit('back')"
+      >
         <UiIcon name="levels" />{{ classroomMap ? "任务地图" : "选关" }}
       </button>
       <div class="difficulty-controls" role="group" aria-label="练习难度">

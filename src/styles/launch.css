@@ -113,7 +113,6 @@
 .launch-stage .planet-header {
   z-index: 1;
 }
-.launch-stage .planet-header h1,
 .launch-stage .console h2 {
   display: flex;
   align-items: center;
@@ -130,9 +129,6 @@
   font-weight: 900;
   text-shadow: 0 0.16cqw 0.12cqw #002258;
 }
-.launch-stage .planet-header h1 svg {
-  fill: white;
-}
 .launch-stage .course-button {
   padding: 0 1.4cqw;
   min-height: 0;
@@ -143,10 +139,6 @@
   background: var(--ocean);
   box-shadow: var(--button-depth);
   touch-action: manipulation;
-}
-.launch-stage .planet-header button svg {
-  width: 2.4cqw;
-  height: 2.4cqw;
 }
 .launch-stage .console {
   top: 18%;

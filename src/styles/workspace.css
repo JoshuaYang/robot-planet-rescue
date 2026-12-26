@@ -888,3 +888,31 @@
     min-height: 64px;
   }
 }
+
+.workkit :is(.level-nav, .planet-header) button.map-return {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46em;
+  flex: none;
+  width: min(11.85vw, 21.0667svh);
+  padding: 0;
+  white-space: nowrap;
+  font: 900 min(1.392vw, 2.475svh)/1.1 var(--display-font);
+  border: 0.12cqw solid #8ee7ff;
+  border-radius: 0.84cqw;
+  background: var(--ocean);
+  color: white;
+  box-shadow: var(--button-depth);
+  text-shadow: 0 0.1em 0.1em #003367;
+}
+.map-return:active:not(:disabled) {
+  transform: translateY(1px);
+}
+@media (max-width: 900px) {
+  .workkit :is(.level-nav, .planet-header) button.map-return {
+    min-width: 90px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+}

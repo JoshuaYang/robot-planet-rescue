@@ -46,6 +46,11 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole("button", { name: "教师控制" })).toHaveCount(0);
     await expect(stage.locator(".story-actions button:active")).toHaveCount(0);
+    const pose = stage.locator(".pose:visible");
+    if (step === 1) {
+      await expect(pose).toHaveJSProperty("naturalWidth", 1254);
+      await expect(pose).toHaveJSProperty("naturalHeight", 1254);
+    }
     const current = await layout();
     initial ??= current;
     expect(current).toEqual(initial);
@@ -71,7 +76,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
     }
     if (process.env.STORY_CAPTURE)
       await page.screenshot({
-        path: `design/review/story-v2/act-${step}.png`,
+        path: `design/review/story-clarity/act-${step}.png`,
         animations: "disabled",
       });
   }

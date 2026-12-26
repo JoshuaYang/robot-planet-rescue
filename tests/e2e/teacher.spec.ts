@@ -360,6 +360,7 @@ test("teacher gear is identical across scenes", async ({ page }, info) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   let reference: string[] | undefined;
   let mapGems: number[] | undefined;
+  let mapButton: number[] | undefined;
   const check = async (scene: string) => {
     const button = page.getByRole("button", { name: "教师控制", exact: true });
     await expect(button).toBeVisible();
@@ -374,6 +375,25 @@ test("teacher gear is identical across scenes", async ({ page }, info) => {
     );
     const dialogue = page.locator(".play-footer .dialogue");
     if (await dialogue.isVisible()) {
+      if (scene === "workspace" || scene === "launch") {
+        const size = await page.locator(".map-return").evaluate((button) => {
+          const box = button.getBoundingClientRect();
+          return [
+            box.width,
+            box.height,
+            button.querySelector("svg")!.getBoundingClientRect().width,
+          ].map(Math.round);
+        });
+        mapButton ??= size;
+        expect(size, scene).toEqual(mapButton);
+      }
+      if (scene === "map" || scene === "launch") {
+        const title = page.locator(".scene-title");
+        await expect(title.locator("img")).toBeVisible();
+        expect(
+          await title.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        ).toBe(true);
+      }
       const dimensions = await page.locator(".gem-progress").evaluate((bar) => {
         const icons = [...bar.querySelectorAll("img")];
         const label = bar.querySelector("strong")!;

@@ -70,7 +70,9 @@ function routeState(i: number) {
         >
           <UiIcon name="back" />
         </button>
-        <h1>星球任务地图</h1>
+        <h1 class="scene-title">
+          星球任务地图<img :src="art('training')" alt="" />
+        </h1>
         <GemProgress :gems="progress.earnedGems" />
       </header>
       <svg class="planet-routes" viewBox="0 0 960 540" aria-hidden="true">

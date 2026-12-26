@@ -29,7 +29,7 @@
   .workkit .difficulty-controls {
     gap: 0.45cqw;
   }
-  .workkit .level-nav > button {
+  .workkit .level-nav > button:not(.map-return) {
     flex: 1.08;
   }
   .workkit button {
@@ -55,7 +55,7 @@
     outline: 0.24cqw solid #ffda22;
     outline-offset: -0.12cqw;
   }
-  .workkit .level-title {
+  .workkit :is(.level-title, .scene-title) {
     border: 0.16cqw solid #7adfff;
     border-radius: 1.52cqw;
     box-shadow:
