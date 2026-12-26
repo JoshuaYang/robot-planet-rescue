@@ -257,11 +257,6 @@
   font-size: 1.96cqw;
   margin: 0;
 }
-.mission-stage .teacher-entry {
-  font-size: 1.83cqw;
-  padding: 0;
-  height: 5.15cqw;
-}
 .mission-stage .gem-progress img:not(.unearned) {
   animation: planet-pop 0.52s ease-out;
 }

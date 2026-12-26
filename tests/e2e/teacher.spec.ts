@@ -330,3 +330,58 @@ test("student awards are distinct from unfinished missions", async ({
   await expect(panel(page).locator("small.completed")).toHaveText("已完成");
   await expect(panel(page).getByText("未完成", { exact: true })).toHaveCount(4);
 });
+
+test("teacher gear is identical across scenes", async ({ page }, info) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  let reference: string[] | undefined;
+  const check = async (scene: string) => {
+    const button = page.getByRole("button", { name: "教师控制", exact: true });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText("");
+    const style = await button.evaluate((el) => {
+      const icon = el.querySelector("svg")!;
+      const a = el.getBoundingClientRect(),
+        b = icon.getBoundingClientRect();
+      if (
+        a.width < 48 ||
+        Math.abs(a.width - a.height) > 1 ||
+        Math.abs(a.x + a.width / 2 - b.x - b.width / 2) > 1 ||
+        Math.abs(a.y + a.height / 2 - b.y - b.height / 2) > 1
+      )
+        throw Error("teacher gear size or centering");
+      return [el, icon].flatMap((node) =>
+        [
+          "width",
+          "height",
+          "background",
+          "border",
+          "border-radius",
+          "box-shadow",
+          "opacity",
+          "color",
+          "fill",
+          "filter",
+        ].map((key) => getComputedStyle(node).getPropertyValue(key)),
+      );
+    });
+    reference ??= style;
+    expect(style, scene).toEqual(reference);
+    await button.screenshot({ path: info.outputPath(scene + ".png") });
+    await button.tap();
+    await expect(panel(page)).toBeVisible();
+  };
+  await page.goto("./");
+  await check("cover");
+  await tap(page, "任务地图");
+  await check("map");
+  await panel(page)
+    .getByRole("button", { name: /迷宫森林/ })
+    .tap();
+  await check("workspace");
+  for (const mode of ["reward", "launch", "celebration"]) {
+    await page.goto("./?demo=" + mode);
+    await check(mode);
+  }
+  await page.goto("./?practice=1");
+  await check("practice");
+});

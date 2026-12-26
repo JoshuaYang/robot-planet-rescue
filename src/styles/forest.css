@@ -480,13 +480,6 @@
     margin: 0;
     min-width: 0;
   }
-  .workkit .teacher-entry {
-    align-self: center;
-    height: 5.1cqw;
-    border-radius: 1.65cqw;
-    font-size: 1.75cqw;
-    --ocean: linear-gradient(#0da3ff, #0055ad 78%);
-  }
   .workkit .program-list {
     scrollbar-gutter: stable;
     scroll-snap-type: y proximity;
@@ -506,8 +499,5 @@
 @media (max-width: 900px) {
   .workkit .play-footer {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .workkit .teacher-entry {
-    align-self: center;
   }
 }

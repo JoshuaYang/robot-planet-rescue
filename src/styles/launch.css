@@ -361,11 +361,6 @@
 .launch-stage .play-footer .teacher-entry {
   position: absolute;
   right: 1.2%;
-  width: 11.6cqw;
-  height: 66%;
-  padding: 0;
-  font-size: 1.9cqw;
-  border-radius: 4cqw;
 }
 .launch-stage .launch-countdown {
   inset: 13.8% auto auto 36.65%;

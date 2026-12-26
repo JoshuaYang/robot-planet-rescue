@@ -269,6 +269,7 @@ function advance() {
       !teacherOpen &&
       !formalCover &&
       session.scene !== 'story' &&
+      session.scene !== 'reward-preview' &&
       session.scene !== 'launch' &&
       session.scene !== 'celebration' &&
       session.scene !== 'ended' &&

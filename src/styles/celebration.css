@@ -265,13 +265,9 @@
 .victory .course-button:active {
   transform: translateY(0.15cqw);
 }
-.victory .teacher-entry.course-button {
-  border-radius: 5cqw;
-  width: 12.35%;
-  height: 8%;
+.victory .teacher-entry {
+  right: 2%;
   bottom: 4%;
-  right: 2.1%;
-  font-size: 2.06cqw;
 }
 @media (prefers-reduced-motion: reduce) {
   .victory .display-medal img {

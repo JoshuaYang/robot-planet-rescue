@@ -315,10 +315,8 @@ h2 span:last-child {
 }
 .award .teacher-entry {
   position: absolute;
-  bottom: 2%;
   right: 2%;
-  font-size: 1.45cqw;
-  opacity: 0.72;
+  bottom: 4%;
 }
 .playing h2,
 .playing .cheer,
