@@ -19,6 +19,10 @@ export const freshFlight = (): Flight => ({
   assisted: [],
 });
 
+export function hasAllGems(earned: readonly GemId[]) {
+  return energyGems.every((gem) => earned.includes(gem));
+}
+
 export function availableEnergy(earned: readonly GemId[], flight: Flight) {
   return energyGems.filter(
     (gem) => earned.includes(gem) || flight.assisted.includes(gem),

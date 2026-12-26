@@ -104,7 +104,7 @@ test("forest keeps a failed program and supports touch editing, stepping, and re
   await add("运行程序");
   await add("暂停");
   await expect(
-    page.getByText("已暂停。可以单步检查，或继续运行。"),
+    page.getByText("已暂停。点「单步」检查，或点「继续」运行。"),
   ).toBeVisible();
   await add("继续");
   await expect(page.getByRole("dialog")).toContainText("路线规划师", {
@@ -177,4 +177,35 @@ test("advanced stages and workspace art are available offline", async ({
   await expect(
     page.getByText("前面有障碍物。看看哪一步可以改？"),
   ).toBeVisible();
+});
+
+test("disabled command feedback follows running, paused and reset states", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await enter(page, /迷宫森林/);
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const pressDisabled = async (name: string) => {
+    const control = button(name);
+    await expect(control).toHaveAttribute("aria-disabled", "true");
+    const box = (await control.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  for (let i = 0; i < 3; i++) await button("向左转").tap();
+  await button("运行程序").tap();
+  await pressDisabled("向右转");
+  await expect(page.locator(".dialogue p")).toContainText("点「暂停」");
+  await button("暂停").tap();
+  await pressDisabled("向右转");
+  await expect(page.locator(".dialogue p")).toContainText("已暂停。点「单步」");
+  await button("继续").tap();
+  await page.clock.runFor(2500);
+  await pressDisabled("单步");
+  await expect(page.locator(".dialogue p")).toContainText("恢复初始程序");
+  await enter(page, /程序维修站/);
+  await button("运行程序").tap();
+  await page.clock.runFor(4000);
+  await pressDisabled("单步");
+  await expect(page.locator(".dialogue p")).toContainText("恢复最初出错的程序");
 });

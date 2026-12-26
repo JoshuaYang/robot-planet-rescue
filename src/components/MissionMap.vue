@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { GameProgress, LevelId } from "../domain/model";
-import { availableEnergy, type Flight } from "../domain/flight";
+import { hasAllGems, type Flight } from "../domain/flight";
 import { canEnter } from "../domain/classroom";
 import { levelOrder, levels } from "../levels/catalog";
 import { assetUrl } from "../resources/catalog";
@@ -14,7 +14,8 @@ const props = defineProps<{ progress: GameProgress; flight: Flight }>();
 defineEmits<{ back: []; enter: [LevelId]; openFlight: []; teacher: [] }>();
 const art = (id: string) => assetUrl(`mission-map/v2/${id}.webp`);
 const flightReady = computed(
-  () => availableEnergy(props.progress.earnedGems, props.flight).length === 5,
+  () =>
+    props.flight.phase === "success" || hasAllGems(props.progress.earnedGems),
 );
 const focus = computed(() =>
   levelOrder.find(
@@ -29,10 +30,9 @@ function label(id: LevelId) {
   return canEnter(props.progress, id) ? "开始" : "未解锁";
 }
 const message = computed(() => {
-  if (flightReady.value)
-    return props.progress.earnedGems.length === 5
-      ? "五颗能量宝石都找到了！我们去飞船基地吧！"
-      : "教师已补充能源，可以进入飞船基地啦！";
+  if (props.flight.phase === "success")
+    return "救援成功啦！点「查看成果」，再看一次庆典。";
+  if (flightReady.value) return "五颗能量宝石都找到了！我们去飞船基地吧！";
   if (focus.value)
     return `下一站：${levels[focus.value].basic.title}。我们出发吧！`;
   return "还有宝石没找到，回到跳过或演示过的关卡再试试吧！";

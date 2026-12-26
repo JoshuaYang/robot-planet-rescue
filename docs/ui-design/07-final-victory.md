@@ -27,3 +27,7 @@ GSAP 以约 1.8 秒完成入场。各枚勋章按关卡顺序出现，小布跳�
 「返回封面」保留进度，可继续上次救援。「再看任务地图」回到实际课堂地图，基地可重新查看救援成果。「教师」使用 TeacherEntry。仍接受旧版 ended 存档，两个庆典场景共用界面。取消旧版先结束课程再返回的操作步骤。
 
 运行 `npm run build` 后执行 `CELEBRATION_CAPTURE=1 npm run test:e2e -- celebration.spec.ts` 采集 1920×1080 离线实拍。测试覆盖五枚勋章切换和复原、入场后静止、静态布局及教师入口。正式通关、教师跳过与刷新恢复由 course-finale.spec.ts 和 teacher.spec.ts 验证。
+
+## 收尾精修（待人工验收）
+
+勋章按钮通过 aria-description 提供「已获得勋章」或「未获得勋章，仍可回顾」，aria-pressed 只表示是否正在回顾。无额外可见文字，灰章仍可点击。

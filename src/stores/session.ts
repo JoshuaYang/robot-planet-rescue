@@ -11,7 +11,7 @@ import { levelOrder, levels, type PlayableDifficulty } from "../levels/catalog";
 import {
   advanceFlight,
   authorizeEnergy,
-  availableEnergy,
+  hasAllGems,
   energyGems,
   freshFlight,
   installGem,
@@ -224,11 +224,7 @@ export const useSession = defineStore("session", () => {
     if (scene.value !== "map") return;
     if (flight.value.phase === "success")
       scene.value = ended.value ? "ended" : "celebration";
-    else if (
-      availableEnergy(progress.value.earnedGems, flight.value).length ===
-      energyGems.length
-    )
-      send("boardShip");
+    else if (hasAllGems(progress.value.earnedGems)) send("boardShip");
   }
 
   // Teacher replays use temporary slots. Keep the successful flight in the save.
@@ -244,13 +240,13 @@ export const useSession = defineStore("session", () => {
     scene,
     (next) => {
       if (next === "launch" && flight.value.phase === "success")
-        replay.value = { ...freshFlight(), assisted: flight.value.assisted };
+        replay.value = freshFlight();
     },
     { immediate: true, flush: "sync" },
   );
 
   function equip(gem: GemId) {
-    if (scene.value === "launch")
+    if (scene.value === "launch" && hasAllGems(progress.value.earnedGems))
       launchFlight.value = installGem(
         launchFlight.value,
         progress.value.earnedGems,
@@ -259,7 +255,7 @@ export const useSession = defineStore("session", () => {
   }
 
   function launch() {
-    if (scene.value === "launch")
+    if (scene.value === "launch" && hasAllGems(progress.value.earnedGems))
       launchFlight.value = startFlight(
         launchFlight.value,
         progress.value.earnedGems,
@@ -303,10 +299,10 @@ export const useSession = defineStore("session", () => {
     for (const id of levelOrder) complete(id, levels[id].basic.reward);
     flight.value = { ...flight.value, assisted: [] };
   }
-  function prepareTeacherFinale(direct = false) {
+  function prepareTeacherFinale() {
     if (practice) return;
     if (flight.value.phase === "success") {
-      goTeacher(direct ? "celebration" : "launch");
+      goTeacher("celebration");
       return;
     }
     for (const id of levelOrder) {
@@ -314,11 +310,14 @@ export const useSession = defineStore("session", () => {
       authorizeAssistance(id);
     }
     goTeacher("launch");
-    if (direct) {
-      for (const gem of energyGems) equip(gem);
-      launch();
-      flightEvent("skip");
-    }
+    // Only a confirmed celebration shortcut may use assisted energy.
+    const earned = progress.value.earnedGems;
+    const filled = energyGems.reduce(
+      (state, gem) => installGem(state, earned, gem),
+      flight.value,
+    );
+    flight.value = startFlight(filled, earned);
+    flightEvent("skip");
   }
   function resetClassroom() {
     progress.value = freshProgress();

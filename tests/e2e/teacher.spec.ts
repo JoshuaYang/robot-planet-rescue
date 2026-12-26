@@ -53,8 +53,14 @@ test("filling gems completes every mission and persists all awards", async ({
   await tap(page, "教师控制");
   await tap(page, "补齐宝石");
   await tap(page, "取消");
+  await expect(
+    panel(page).getByRole("button", { name: "补齐宝石" }),
+  ).toBeFocused();
   await tap(page, "补齐宝石");
-  await tap(page, "确认");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "补齐宝石" })
+    .tap();
   await expect(
     panel(page).getByRole("button", { name: "宝石已齐" }),
   ).toBeDisabled();
@@ -72,11 +78,11 @@ test("filling gems completes every mission and persists all awards", async ({
   ).toBeEnabled();
   await tap(page, "教师控制");
   await tap(page, "救援庆典");
-  await tap(page, "确认");
+  await tap(page, "进入庆典");
   await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
 });
 
-test("teacher authorization enables a real launch without student awards, and reset clears the session", async ({
+test("empty base stays locked until explicit gem fill, and reset clears the session", async ({
   page,
 }) => {
   await page.goto("./?teacher=true");
@@ -86,30 +92,40 @@ test("teacher authorization enables a real launch without student awards, and re
   await mapSnapshot(page, "teacher");
 
   await tap(page, "飞船基地");
-  await tap(page, "确认");
-  await expect(
-    page.getByRole("heading", { name: "救援飞船基地" }),
-  ).toBeVisible();
-  await expect(page.getByText("教师补能", { exact: true })).toHaveCount(5);
-  expect(await page.getByText("能量宝石 0/5").count()).toBe(1);
-  await tap(page, "返回任务地图");
-  await expect(
-    page.getByRole("button", { name: "进入飞船基地" }),
-  ).toBeEnabled();
+  const load = page.getByRole("button", { name: "装入能量宝石" });
+  await expect(load).toBeDisabled();
+  await expect(page.locator(".rack .missing img")).toHaveCount(5);
+  await expect(page.locator(".rack")).toHaveText("");
+  await load.evaluate((b) => (b as HTMLButtonElement).click());
+  await expect(page.locator(".meter")).toContainText("0/5");
   await expect(page.getByText("能量宝石 0/5")).toBeVisible();
-  await mapSnapshot(page, "base");
-  await tap(page, "进入飞船基地");
+  await tap(page, "返回任务地图");
+  await expect(page.locator(".hangar")).toBeDisabled();
+  await tap(page, "教师控制");
+  await expect(panel(page).getByText("未完成", { exact: true })).toHaveCount(5);
+  await tap(page, "飞船基地");
+  await tap(page, "教师控制");
+  await tap(page, "补齐宝石");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "补齐宝石" })
+    .tap();
+  await tap(page, "关闭");
+  await expect(load).toBeEnabled();
   await tap(page, "装入能量宝石");
   await tap(page, "启动飞船");
   await page.keyboard.press("Control+Shift+M");
   await expect(panel(page)).toBeVisible();
   await tap(page, "关闭");
   await tap(page, "跳过发射动画");
-  await expect(page.locator(".medals button.supplement")).toHaveCount(5);
+  await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
   await expect(page.locator(".medals")).not.toContainText("补充介绍");
   await page.keyboard.press("Control+Shift+M");
   await tap(page, "重置整堂课");
-  await tap(page, "确认");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "重置整堂课" })
+    .tap();
   await expect(page.getByRole("button", { name: "开始救援" })).toBeVisible();
   await expect(page.getByRole("button", { name: "继续上次救援" })).toHaveCount(
     0,
@@ -121,24 +137,35 @@ test("teachers can authorize a direct celebration without recording student comp
 }) => {
   await page.goto("./?teacher=true");
   await tap(page, "救援庆典");
-  await tap(page, "确认");
+  await tap(page, "进入庆典");
   await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
   await expect(page.locator(".medals button.supplement")).toHaveCount(5);
   await expect(page.locator(".medals")).not.toContainText("补充介绍");
+  const gray = page.locator(".medals button").first();
+  await expect(gray).toHaveAccessibleDescription("未获得勋章，仍可回顾");
+  await gray.tap();
+  await expect(gray).toHaveAttribute("aria-pressed", "true");
   await page.reload();
   await tap(page, "关闭");
   await expect(page.locator(".medals button.supplement")).toHaveCount(5);
   await expect(page.locator(".medals")).not.toContainText("补充介绍");
   await tap(page, "教师控制");
   await tap(page, "补齐宝石");
-  await tap(page, "确认");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "补齐宝石" })
+    .tap();
   await tap(page, "关闭");
   await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
+  await expect(
+    page.locator(".medals button").first(),
+  ).toHaveAccessibleDescription("已获得勋章");
   await page.locator(".medals button").first().tap();
   await expect(
     page.getByText("指令：给机器人清楚、准确的命令。"),
   ).toBeVisible();
   await tap(page, "再看任务地图");
+  await expect(page.getByText(/点「查看成果」/)).toBeVisible();
   await expect(page.locator(".planet-stop.complete")).toHaveCount(5);
   await expect(page.getByText("能量宝石 5/5", { exact: true })).toBeVisible();
 });
@@ -237,7 +264,6 @@ test("teacher navigation, fullscreen and reset stay within the stage", async ({
   await open();
   for (const scene of ["课程封面", "开场对白", "飞船基地"]) {
     await action(scene).tap();
-    if (scene === "飞船基地") await action("确认").tap();
     await expect(dialog).toHaveCount(0);
     if (scene === "课程封面")
       await expect(
@@ -278,7 +304,7 @@ test("teacher navigation, fullscreen and reset stay within the stage", async ({
   await expect(page.locator(".launch-stage")).toBeVisible();
   await open();
   await action("救援庆典").tap();
-  await action("确认").tap();
+  await action("进入庆典").tap();
   await open();
   await expect(dialog.locator("small.skipped")).toHaveCount(5);
   await expect(action("救援庆典")).toBeEnabled();
@@ -287,15 +313,9 @@ test("teacher navigation, fullscreen and reset stay within the stage", async ({
   await expect(
     page.getByRole("heading", { name: "救援飞船基地" }),
   ).toBeVisible();
-  await tap(page, "装入能量宝石");
   await expect(
-    page.getByRole("button", { name: "启动飞船", exact: true }),
-  ).toBeEnabled({ timeout: 8000 });
-  await tap(page, "启动飞船");
-  await tap(page, "跳过发射动画");
-  await expect(page.locator(".medals button.supplement")).toHaveCount(5);
-  await open();
-  await action("飞船基地").tap();
+    page.getByRole("button", { name: "装入能量宝石" }),
+  ).toBeDisabled();
   await page.reload();
   await expect(action("救援庆典")).toBeEnabled();
   await action("救援庆典").tap();
@@ -329,6 +349,11 @@ test("student awards are distinct from unfinished missions", async ({
   await tap(page, "教师控制");
   await expect(panel(page).locator("small.completed")).toHaveText("已完成");
   await expect(panel(page).getByText("未完成", { exact: true })).toHaveCount(4);
+  await tap(page, "飞船基地");
+  await expect(page.getByText("能量宝石 1/5")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "装入能量宝石" }),
+  ).toBeDisabled();
 });
 
 test("teacher gear is identical across scenes", async ({ page }, info) => {
@@ -384,4 +409,66 @@ test("teacher gear is identical across scenes", async ({ page }, info) => {
   }
   await page.goto("./?practice=1");
   await check("practice");
+});
+
+test("Escape and cancel restore each teacher trigger", async ({ page }) => {
+  await page.goto("./?teacher=true");
+  for (const [trigger, label] of [
+    ["救援庆典", "进入庆典"],
+    ["补齐宝石", "补齐宝石"],
+    ["重置整堂课", "重置整堂课"],
+  ] as const) {
+    const source = panel(page).getByRole("button", {
+      name: trigger,
+      exact: true,
+    });
+    for (const keyboard of [true, false]) {
+      if (keyboard) await source.press("Enter");
+      else await source.tap();
+      const dialog = page.getByRole("alertdialog");
+      const cancel = dialog.getByRole("button", { name: "取消" });
+      await expect(cancel).toBeFocused();
+      await expect(dialog.getByRole("button", { name: label })).toBeVisible();
+      await expect(dialog.locator(".teacher-danger")).toHaveCount(
+        trigger === "重置整堂课" ? 1 : 0,
+      );
+      if (keyboard) await page.keyboard.press("Escape");
+      else await cancel.tap();
+      await expect(source).toBeFocused();
+    }
+  }
+});
+
+test("keeps earned and missing gems aligned in the base", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "robot-rescue:classroom:v2:" + location.pathname,
+      JSON.stringify({
+        version: 2,
+        schemaVersion: 1,
+        results: { training: "completed", forest: "completed" },
+        scene: "map",
+      }),
+    );
+  });
+  await page.goto("./?teacher=true");
+  await tap(page, "飞船基地");
+  await expect(page.locator(".rack .missing img")).toHaveCount(3);
+  await expect(page.locator(".rack")).toHaveText("");
+  const gems = page.locator(".rack img");
+  await expect(gems).toHaveCount(5);
+  const centers = await gems.evaluateAll(async (images) =>
+    Promise.all(
+      images.map(async (image) => {
+        await (image as HTMLImageElement).decode();
+        const { y, height } = image.getBoundingClientRect();
+        return y + height / 2;
+      }),
+    ),
+  );
+  expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(1);
+  await expect(
+    page.getByRole("button", { name: "装入能量宝石" }),
+  ).toBeDisabled();
+  await page.screenshot({ path: test.info().outputPath("base-partial.png") });
 });

@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { gsap } from "gsap";
 import placement from "../../public/assets/spaceship/placement.json";
 import type { GemId } from "../domain/model";
-import { availableEnergy, energyGems, type Flight } from "../domain/flight";
+import { hasAllGems, energyGems, type Flight } from "../domain/flight";
 import { assetUrl } from "../resources/catalog";
 import FlightShip from "./FlightShip.vue";
 import GemProgress from "./workspace/GemProgress.vue";
@@ -23,8 +23,7 @@ const emit = defineEmits<{
   launch: [];
   flightEvent: ["ignite" | "finish" | "skip"];
 }>();
-const available = computed(() => availableEnergy(props.earned, props.flight));
-const complete = computed(() => available.value.length === energyGems.length);
+const complete = computed(() => hasAllGems(props.earned));
 const count = computed(() => props.flight.installed.length);
 const ready = computed(
   () => complete.value && count.value === energyGems.length,
@@ -255,20 +254,16 @@ onBeforeUnmount(() => motion?.kill());
             v-for="gem in energyGems"
             :key="gem"
             :class="{
-              missing: !available.includes(gem),
+              missing: !earned.includes(gem),
               loaded: flight.installed.includes(gem),
             }"
           >
             <img
+              :aria-description="earned.includes(gem) ? undefined : '未获得'"
               :data-source="gem"
               :src="gemUrl(gem)"
               :alt="names[gem] + '能量宝石'"
             />
-            <small v-if="!available.includes(gem)">未获得</small>
-            <small
-              v-else-if="flight.assisted.includes(gem) && !earned.includes(gem)"
-              >教师补能</small
-            >
           </div>
         </div>
         <div class="meter" role="status">
@@ -304,6 +299,7 @@ onBeforeUnmount(() => motion?.kill());
           <button
             v-else
             class="course-button gold"
+            :class="{ 'needs-gems': !complete }"
             :disabled="charging || !complete"
             @click="charge"
           >

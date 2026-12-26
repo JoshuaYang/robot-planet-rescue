@@ -228,10 +228,6 @@
   filter: drop-shadow(0 0 0.4cqw #00baff);
   opacity: 0.65;
 }
-.launch-stage .rack small {
-  font-size: 1.12cqw;
-  white-space: nowrap;
-}
 .launch-stage .meter {
   inset: 42% 0 auto;
   font-size: 2.1cqw;
@@ -427,4 +423,15 @@
   .launch-stage .planet-header .gem-progress {
     grid-column: auto;
   }
+}
+.launch-stage .action .needs-gems:disabled {
+  background: linear-gradient(#f1f5f8, #c5d3df);
+  border-color: #ecf6ff;
+  color: #435971;
+  box-shadow: var(--button-depth);
+  text-shadow: none;
+}
+.launch-stage .action:has(.needs-gems)::before,
+.launch-stage .action:has(.needs-gems)::after {
+  display: none;
 }

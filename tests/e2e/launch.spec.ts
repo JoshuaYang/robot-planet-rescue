@@ -109,11 +109,12 @@ test("teacher pause, exit and refresh preserve only completed insertions", async
     page.getByRole("button", { name, exact: true }).tap();
   const meter = page.locator(".launch-stage .meter");
   await tap("教师控制");
+  await tap("补齐宝石");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "补齐宝石" })
+    .tap();
   await tap("飞船基地");
-  await expect(page.getByRole("alertdialog")).toContainText("补足能源");
-  await tap("取消");
-  await tap("飞船基地");
-  await tap("确认");
   await tap("装入能量宝石");
   await expect(page.locator("[data-flight=command]")).toBeVisible();
   await expect(meter).toContainText("1/5");
@@ -130,7 +131,7 @@ test("teacher pause, exit and refresh preserve only completed insertions", async
   const saved = await meter.textContent();
   await page.reload();
   await expect(meter).toHaveText(saved!);
-  await expect(page.getByText("教师补能", { exact: true })).toHaveCount(5);
+  await expect(page.getByText("能量宝石 5/5")).toBeVisible();
   await tap("装入能量宝石");
   await expect(
     page.getByRole("button", { name: "启动飞船", exact: true }),

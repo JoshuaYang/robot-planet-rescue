@@ -137,7 +137,9 @@
   outline-offset: 2px;
 }
 .workspace .command {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 4em);
+  text-align: left;
   align-items: center;
   justify-content: center;
   gap: 0.65cqw;
@@ -857,4 +859,11 @@
     justify-self: end;
     width: 36%;
   }
+}
+.program-slot {
+  flex: 1;
+  min-height: 0;
+}
+.program-slot .program-list {
+  height: 100%;
 }

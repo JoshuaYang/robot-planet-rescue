@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { availableEnergy, energyGems } from "../domain/flight";
+import { hasAllGems } from "../domain/flight";
 import { levelOrder, levels } from "../levels/catalog";
 import { useSession } from "../stores/session";
 import { assetUrl } from "../resources/catalog";
@@ -10,16 +10,15 @@ const session = useSession();
 const emit = defineEmits<{ close: [] }>();
 const panel = ref<HTMLDialogElement>();
 const fullscreenMessage = ref("");
-const confirmation = ref<{ text: string; action: () => void }>();
+type Operation = "进入庆典" | "补齐宝石" | "重置整堂课";
+const confirmation = ref<{
+  text: string;
+  label: Operation;
+  action: () => void;
+  trigger: HTMLButtonElement;
+}>();
 const workspace = computed(() => session.scene === "workspace");
-const collected = computed(
-  () => session.progress.earnedGems.length === energyGems.length,
-);
-const ready = computed(
-  () =>
-    availableEnergy(session.progress.earnedGems, session.flight).length ===
-    energyGems.length,
-);
+const collected = computed(() => hasAllGems(session.progress.earnedGems));
 const fullscreen = ref(Boolean(document.fullscreenElement));
 function syncFullscreen() {
   fullscreen.value = Boolean(document.fullscreenElement);
@@ -31,13 +30,25 @@ const status = {
   skipped: "已跳过",
 } as const;
 
-function ask(text: string, action: () => void) {
-  confirmation.value = { text, action };
+function ask(
+  event: MouseEvent,
+  label: Operation,
+  text: string,
+  action: () => void,
+) {
+  if (!(event.currentTarget instanceof HTMLButtonElement)) return;
+  confirmation.value = { text, label, action, trigger: event.currentTarget };
   void nextTick(() =>
     panel.value
       ?.querySelector<HTMLButtonElement>(".teacher-confirm button")
       ?.focus(),
   );
+}
+async function cancelConfirmation() {
+  const trigger = confirmation.value?.trigger;
+  confirmation.value = undefined;
+  await nextTick();
+  if (trigger?.isConnected) trigger.focus({ preventScroll: true });
 }
 function approve() {
   const pending = confirmation.value;
@@ -51,23 +62,16 @@ function choose(id: (typeof levelOrder)[number]) {
 function jump(target: "cover" | "story" | "map" | "launch" | "celebration") {
   if (session.goTeacher(target)) emit("close");
 }
-function enterFinale(target: "launch" | "celebration") {
-  const direct = target === "celebration";
-  if (
-    session.practice ||
-    session.flight.phase === "success" ||
-    (!direct && ready.value)
-  ) {
-    jump(target);
+function enterCelebration(event: MouseEvent) {
+  if (session.flight.phase === "success") {
+    jump("celebration");
     return;
   }
-  const question = direct
-    ? ready.value
-      ? "是否跳过发射演示，直接进入救援庆典？"
-      : "是否跳过剩余任务和飞船发射，直接进入救援庆典？"
-    : "能量宝石尚未集齐，是否补足能源并进入飞船基地？";
-  ask(question, () => {
-    session.prepareTeacherFinale(direct);
+  const question = collected.value
+    ? "是否跳过发射演示，直接进入救援庆典？"
+    : "是否跳过剩余任务和飞船发射，直接进入救援庆典？";
+  ask(event, "进入庆典", question, () => {
+    session.prepareTeacherFinale();
     emit("close");
   });
 }
@@ -94,7 +98,7 @@ onBeforeUnmount(() =>
     ref="panel"
     class="teacher-panel"
     aria-labelledby="teacher-title"
-    @cancel.prevent="confirmation ? (confirmation = undefined) : emit('close')"
+    @cancel.prevent="confirmation ? cancelConfirmation() : emit('close')"
   >
     <header class="teacher-header" :inert="Boolean(confirmation)">
       <h2 id="teacher-title"><UiIcon name="gear" />教师控制面板</h2>
@@ -152,13 +156,13 @@ onBeforeUnmount(() =>
           <button type="button" @click="jump('map')">
             <UiIcon name="levels" />任务地图
           </button>
-          <button type="button" @click="enterFinale('launch')">
+          <button type="button" @click="jump('launch')">
             <UiIcon name="launch" />飞船基地
           </button>
           <button
             type="button"
             :disabled="session.practice && session.flight.phase !== 'success'"
-            @click="enterFinale('celebration')"
+            @click="enterCelebration($event)"
           >
             <UiIcon name="party" />救援庆典
           </button>
@@ -172,6 +176,8 @@ onBeforeUnmount(() =>
             :disabled="session.practice || collected"
             @click="
               ask(
+                $event,
+                '补齐宝石',
                 '是否将五关全部标为已完成，并补齐五颗宝石和五枚勋章？',
                 session.fillEnergy,
               )
@@ -183,10 +189,15 @@ onBeforeUnmount(() =>
             type="button"
             class="teacher-danger"
             @click="
-              ask('重新开始一堂课？五关进度、程序、能源将清除。', () => {
-                session.resetClassroom();
-                emit('close');
-              })
+              ask(
+                $event,
+                '重置整堂课',
+                '重新开始一堂课？五关进度、程序、能源将清除。',
+                () => {
+                  session.resetClassroom();
+                  emit('close');
+                },
+              )
             "
           >
             <UiIcon name="reset" />重置整堂课
@@ -199,13 +210,19 @@ onBeforeUnmount(() =>
       class="teacher-confirm"
       role="alertdialog"
       aria-label="确认教师操作"
+      aria-describedby="teacher-question"
       aria-modal="true"
+      @keydown.esc.stop.prevent="cancelConfirmation"
     >
-      <p>{{ confirmation.text }}</p>
+      <p id="teacher-question">{{ confirmation.text }}</p>
       <div class="teacher-actions">
-        <button type="button" @click="confirmation = undefined">取消</button
-        ><button type="button" class="teacher-danger" @click="approve">
-          确认
+        <button type="button" @click="cancelConfirmation">取消</button
+        ><button
+          type="button"
+          :class="{ 'teacher-danger': confirmation.label === '重置整堂课' }"
+          @click="approve"
+        >
+          {{ confirmation.label }}
         </button>
       </div>
     </div>

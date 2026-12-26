@@ -12,6 +12,7 @@ import RunControls from "./workspace/RunControls.vue";
 import PanelTitle from "./workspace/PanelTitle.vue";
 import CommandToolbox from "./workspace/CommandToolbox.vue";
 import WorkspaceHeader from "./workspace/WorkspaceHeader.vue";
+import { alignProgram } from "./workspace/programScroll";
 import ProgramList from "./ProgramList.vue";
 import GameBoard from "./GameBoard.vue";
 import TeacherEntry from "./TeacherEntry.vue";
@@ -135,6 +136,20 @@ const hasActions = computed(() => {
 });
 const feedback = ref("");
 let feedbackVersion = 0;
+const pausedHint = "已暂停。点「单步」检查，或点「继续」运行。";
+function blockedMessage(target: Element) {
+  if (state.value.status === "success") return "宝石到手啦！稍等一下。";
+  if (walking.value) return "等小布走完这一步。";
+  if (state.value.status === "paused") return pausedHint;
+  if (state.value.status === "running")
+    return "程序正在运行。点「暂停」后可以用「单步」检查。";
+  if (target.getAttribute("aria-label")?.includes("重复次数"))
+    return "重复次数已到上限或下限。";
+  if (!hasActions.value) return "先点左边，添加一条指令。";
+  return props.level.id === "workshop"
+    ? "点「重置小布」会恢复最初出错的程序。"
+    : "点「重置小布」会恢复初始程序。";
+}
 function blockedClick(event: MouseEvent) {
   const target =
     event.target instanceof Element
@@ -143,18 +158,7 @@ function blockedClick(event: MouseEvent) {
   if (!target) return;
   event.preventDefault();
   event.stopPropagation();
-  const message =
-    state.value.status === "success"
-      ? "宝石到手啦！稍等一下。"
-      : walking.value
-        ? "等小布走完这一步。"
-        : busy.value
-          ? "程序还在执行。先暂停单步，或重置后再修改。"
-          : target.getAttribute("aria-label")?.includes("重复次数")
-            ? "重复次数已到上限或下限。"
-            : !hasActions.value
-              ? "先点左边，添加一条指令。"
-              : "先重置小布，再试一次。";
+  const message = blockedMessage(target);
   feedback.value = "";
   const version = ++feedbackVersion;
   void nextTick(() => {
@@ -233,8 +237,9 @@ const status = computed(() => {
     return `已采集 ${current.mined.length}/3。采完矿石，再到宝石那一格。`;
   if (current.status === "incomplete")
     return "指令已经执行完了，还没到宝石。再检查一下路线吧！";
-  if (current.status === "paused") return "已暂停。可以单步检查，或继续运行。";
-  if (current.status === "stopped") return "已停止。按运行程序可从起点再试。";
+  if (current.status === "paused") return pausedHint;
+  if (current.status === "stopped")
+    return "已停止。点「运行程序」可从起点再试。";
   if (current.status === "unsupported") return "这条指令暂时不能执行。";
   return props.level.task;
 });
@@ -267,29 +272,27 @@ function add(kind: Instruction["kind"]) {
   });
   if (next) {
     edit(next);
-    if (list.value) {
-      void nextTick(() => {
-        if (list.value) list.value.scrollTop = list.value.scrollHeight;
-      });
-    }
+    void nextTick(() => {
+      if (list.value) alignProgram(list.value, "end");
+    });
   }
 }
 function changeProgram(program: Program) {
   edit(program);
 }
 watch(
-  () => state.value.location,
-  async () => {
-    await nextTick();
-    const container = list.value;
-    const row = container?.querySelector<HTMLElement>('[aria-current="step"]');
-    if (!container || !row) return;
-    const header = container.querySelector<HTMLElement>(".compound-controls");
-    const top = container.getBoundingClientRect().top;
-    const offset = row.contains(header) ? 0 : (header?.offsetHeight ?? 0);
-    container.scrollTop += row.getBoundingClientRect().top - top - offset - 12;
+  [() => state.value.location, () => state.value.program, signalBranch],
+  () => {
+    if (list.value) alignProgram(list.value, "step");
   },
+  { flush: "post" },
 );
+watch(list, (container, _, cleanup) => {
+  if (!container) return;
+  const observer = new ResizeObserver(() => alignProgram(container, "step"));
+  observer.observe(container.parentElement!);
+  cleanup(() => observer.disconnect());
+});
 </script>
 
 <template>
@@ -385,16 +388,18 @@ watch(
                 条
               </span>
             </div>
-            <div ref="list" class="program-list" :data-status="state.status">
-              <ProgramList
-                v-if="state.program.length"
-                :program="state.program"
-                :prefix="[]"
-                :active="state.location?.path ?? null"
-                :signal-branch="signalBranch"
-                :busy="busy"
-                @change="changeProgram"
-              />
+            <div class="program-slot">
+              <div ref="list" class="program-list" :data-status="state.status">
+                <ProgramList
+                  v-if="state.program.length"
+                  :program="state.program"
+                  :prefix="[]"
+                  :active="state.location?.path ?? null"
+                  :signal-branch="signalBranch"
+                  :busy="busy"
+                  @change="changeProgram"
+                />
+              </div>
             </div>
             <span v-if="demonstration" class="execution-trace"
               >教师演示程序</span

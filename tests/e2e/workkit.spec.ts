@@ -51,3 +51,67 @@ for (const [name, setup] of [
     await capture("step");
   });
 }
+
+for (const [name, width] of [
+  ["迷宫森林", 1280],
+  ["能量矿洞", 1280],
+  ["智能关卡", 1280],
+  ["智能关卡", 1366],
+  ["智能关卡", 1920],
+  ["程序维修站", 1280],
+] as const) {
+  test(
+    name + " " + width + " 长列表自动滚动保留完整删除按钮，允许手动回看",
+    async ({ page }) => {
+      await page.setViewportSize({
+        width,
+        height: Math.round((width * 9) / 16),
+      });
+      await page.goto("./?practice=1");
+      const tap = (label: string) =>
+        page.getByRole("button", { name: label, exact: true }).tap();
+      await tap("开始救援");
+      await page.getByRole("button", { name: new RegExp(name) }).tap();
+      if (name === "智能关卡") await tap("绿灯");
+      const list = page.locator(".program-list");
+      for (let i = 0; i < 10; i++) await tap(i % 2 ? "向左转" : "向右转");
+      const visible = (end: boolean) =>
+        list.evaluate((el, atEnd) => {
+          const viewport = el.getBoundingClientRect();
+          const top =
+            el.querySelector(".compound-controls")?.getBoundingClientRect()
+              .bottom ?? viewport.top;
+          const buttons = Array.from(el.querySelectorAll(".danger-action"));
+          const target = atEnd
+            ? buttons.at(-1)
+            : el.querySelector(
+                'li[aria-current="step"] > .instruction-row > .danger-action',
+              );
+          if (!target) return false;
+          const inside = (rect: DOMRect) =>
+            rect.top >= top - 1 && rect.bottom <= viewport.bottom + 1;
+          return (
+            inside(target.closest("li")!.getBoundingClientRect()) &&
+            buttons.every((button) => {
+              const b = button.getBoundingClientRect();
+              return (
+                b.bottom <= top + 1 || b.top >= viewport.bottom - 1 || inside(b)
+              );
+            })
+          );
+        }, end);
+      await expect.poll(() => visible(true)).toBe(true);
+      await list.hover();
+      await page.mouse.wheel(0, -900);
+      await expect(list.locator(".danger-action").first()).toBeInViewport({
+        ratio: 1,
+      });
+      const steps = name === "程序维修站" ? 2 : name === "迷宫森林" ? 10 : 11;
+      for (let i = 0; i < steps; i++) {
+        await tap("单步");
+        if (i === 0 && (name === "能量矿洞" || name === "智能关卡")) continue;
+        await expect.poll(() => visible(false)).toBe(true);
+      }
+    },
+  );
+}

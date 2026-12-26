@@ -148,6 +148,9 @@ onBeforeUnmount(() => entrance?.kill());
             v-for="item in medals"
             :key="item.id"
             type="button"
+            :aria-description="
+              item.earned ? '已获得勋章' : '未获得勋章，仍可回顾'
+            "
             :aria-pressed="selected === item.id"
             :class="{ supplement: !item.earned }"
             @click="toggle(item.id)"
