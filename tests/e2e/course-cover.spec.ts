@@ -56,3 +56,37 @@ test("formal cover loads offline and preserves teacher, story and resume navigat
     page.getByRole("heading", { name: "星球任务地图" }),
   ).toBeVisible();
 });
+
+test("starting again replaces the previous classroom while resume preserves it", async ({
+  page,
+}) => {
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  await page.goto("./");
+  await tap("开始救援");
+  await tap("继续");
+  await tap("返回封面");
+  await tap("继续上次救援");
+  await expect(page.locator('.story-dots [aria-current="step"]')).toHaveText(
+    "2",
+  );
+  await tap("跳过故事");
+  await tap("教师控制");
+  await tap("补齐宝石");
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "补齐宝石" })
+    .tap();
+  await tap("关闭");
+  await expect(page.locator(".gem-progress")).toHaveText("能量宝石 5/5");
+  await tap("返回封面");
+  await tap("开始救援");
+  await expect(page.locator('.story-dots [aria-current="step"]')).toHaveText(
+    "1",
+  );
+  await tap("跳过故事");
+  await page.reload();
+  await expect(page.locator(".gem-progress")).toHaveText("能量宝石 0/5");
+  await expect(page.locator(".planet-stop.complete")).toHaveCount(0);
+  await expect(page.locator(".hangar")).toBeDisabled();
+});

@@ -64,6 +64,8 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
     ).toEqual([424, 376]);
     if (step > 1) {
       const back = await stage.getByText("上一句").boundingBox();
+      const next = await stage.locator(".story-actions .gold").boundingBox();
+      expect(back!.width).toBe(next!.width);
       previous ??= back;
       expect(back).toEqual(previous);
     }
@@ -73,7 +75,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
         animations: "disabled",
       });
   }
-  await tap("进入任务地图");
+  await tap("开始");
   await expect(
     page.getByRole("heading", { name: "星球任务地图" }),
   ).toBeVisible();

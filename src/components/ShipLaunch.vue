@@ -316,8 +316,8 @@ onBeforeUnmount(() => motion?.kill());
       >
       <footer class="play-footer">
         <RobotDialogue :portrait="portrait" feedback="" :message="message" />
-        <TeacherEntry @open="emit('teacher')" />
       </footer>
+      <TeacherEntry @open="emit('teacher')" />
     </div>
   </main>
 </template>

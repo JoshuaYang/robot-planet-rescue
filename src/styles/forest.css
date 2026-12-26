@@ -13,7 +13,7 @@
 }
 @media (min-width: 901px) {
   .workspace.workkit {
-    padding: min(1.32vw, 2.35svh) min(1.84vw, 3.27svh) min(2.45vw, 4.35svh);
+    padding: min(1.125vw, 2svh) min(2vw, 3.55556svh) min(2.45vw, 4.35svh);
     gap: min(1.7vw, 3.02svh);
     grid-template-rows: 7.5% minmax(0, 1fr) 12.5%;
     background: var(--play-art) center/cover;
@@ -55,8 +55,7 @@
     outline: 0.24cqw solid #ffda22;
     outline-offset: -0.12cqw;
   }
-  .workkit .level-title,
-  .workkit .gem-progress {
+  .workkit .level-title {
     border: 0.16cqw solid #7adfff;
     border-radius: 1.52cqw;
     box-shadow:
@@ -99,24 +98,6 @@
   }
   .workkit .level-title h1 {
     font-size: 2.55cqw;
-  }
-  .workkit .gem-progress {
-    grid-column: 4;
-    gap: 0.42cqw;
-    padding: 0 0.75cqw;
-    justify-content: space-between;
-  }
-  .workkit .gem-progress strong {
-    font-size: 1.47cqw;
-    color: #ffed49;
-  }
-  .workkit .gem-progress img {
-    width: 2.38cqw;
-    filter: drop-shadow(0 0.13em 0.1em #001c42);
-  }
-  .workkit .gem-progress .unearned {
-    filter: grayscale(1) brightness(0.76);
-    opacity: 0.87;
   }
   .workkit .play-columns {
     grid-template-columns: 21% minmax(0, 1fr) 25.2%;
@@ -440,18 +421,6 @@
   .workkit .run-controls .ui-icon {
     fill: currentColor;
   }
-  .workkit .dialogue {
-    margin-inline: 1cqw;
-    border-radius: 1.85cqw;
-    padding: 0 1.35cqw;
-    gap: 0.65cqw;
-    overflow: visible;
-  }
-  .workkit .dialogue img {
-    width: 7cqw;
-    flex-basis: 7cqw;
-    transform: scale(1.13);
-  }
   .workkit .dialogue > div {
     display: flex;
     align-items: center;
@@ -471,15 +440,6 @@
     font-size: 1.64cqw;
     line-height: 1.35;
   }
-  .workkit .play-footer {
-    grid-template-columns: minmax(0, 1fr) 10.5cqw;
-    gap: 1.15cqw;
-    margin-inline: 1cqw;
-  }
-  .workkit .play-footer .dialogue {
-    margin: 0;
-    min-width: 0;
-  }
   .workkit .program-list {
     scrollbar-gutter: stable;
     scroll-snap-type: y proximity;
@@ -494,10 +454,5 @@
     box-shadow: var(--button-depth);
     color: white;
     filter: brightness(1.08);
-  }
-}
-@media (max-width: 900px) {
-  .workkit .play-footer {
-    grid-template-columns: minmax(0, 1fr) auto;
   }
 }

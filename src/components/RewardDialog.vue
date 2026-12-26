@@ -313,11 +313,6 @@ h2 span:last-child {
   height: 7%;
   font-size: 1.22cqw;
 }
-.award .teacher-entry {
-  position: absolute;
-  right: 2%;
-  bottom: 4%;
-}
 .playing h2,
 .playing .cheer,
 .playing .prize,

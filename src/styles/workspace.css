@@ -44,8 +44,7 @@
   background: #0c5092;
   border: 2px solid #8de0ff;
 }
-.level-title,
-.gem-progress {
+.level-title {
   display: flex;
   align-items: center;
   gap: 0.65cqw;
@@ -63,19 +62,6 @@
 .level-title h1 {
   margin: 0;
   font-size: max(1.2rem, 2.35cqw);
-}
-.gem-progress strong {
-  color: #ffe66b;
-  font-size: max(0.875rem, 1.38cqw);
-  white-space: nowrap;
-}
-.gem-progress img {
-  width: max(18px, 2.25cqw);
-  aspect-ratio: 1;
-}
-.gem-progress .unearned {
-  filter: grayscale(1);
-  opacity: 0.5;
 }
 .play-columns {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.65fr) minmax(0, 1.35fr);
@@ -366,9 +352,6 @@
 @media (max-width: 480px) {
   .play-header {
     grid-template-columns: auto 1fr;
-  }
-  .gem-progress {
-    grid-column: 1/-1;
   }
   .program-list li {
     flex-wrap: wrap;
@@ -866,4 +849,42 @@
 }
 .program-slot .program-list {
   height: 100%;
+}
+
+/* The dialogue and gear share a centerline on the 16:9 stage. */
+.workkit .play-footer {
+  --dialogue-height: 12.2%;
+  position: absolute;
+  inset: auto calc(var(--stage-side) + var(--teacher-size) + 1.7%)
+    calc(
+      var(--teacher-bottom) + (var(--teacher-size) - var(--dialogue-height)) / 2
+    )
+    var(--stage-side);
+  height: var(--dialogue-height);
+  margin: 0;
+  z-index: 3;
+}
+.workkit .play-footer .dialogue {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 1.4%;
+  border-radius: 2.2cqw;
+  gap: 0.9cqw;
+}
+.workkit .play-footer .dialogue img {
+  width: 7.5%;
+  flex: 0 0 7.5%;
+  height: 100%;
+}
+.workkit .play-footer .dialogue p {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .workspace.workkit .play-footer {
+    position: static;
+    height: auto;
+    margin-right: calc(4% + var(--teacher-size));
+    min-height: 64px;
+  }
 }

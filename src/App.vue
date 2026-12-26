@@ -260,24 +260,10 @@ function advance() {
             </div>
           </template>
         </section>
+        <TeacherEntry @open="openTeacher" />
         <img v-if="robotReady" class="robot" :src="robot" alt="挥手的小布" />
       </div>
     </main>
   </div>
-  <TeacherEntry
-    v-if="
-      !teacherOpen &&
-      !formalCover &&
-      session.scene !== 'story' &&
-      session.scene !== 'reward-preview' &&
-      session.scene !== 'launch' &&
-      session.scene !== 'celebration' &&
-      session.scene !== 'ended' &&
-      session.scene !== 'workspace' &&
-      session.scene !== 'map'
-    "
-    fixed
-    @open="openTeacher"
-  />
   <TeacherPanel v-if="teacherOpen" @close="teacherOpen = false" />
 </template>

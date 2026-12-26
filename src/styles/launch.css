@@ -148,33 +148,18 @@
   width: 2.4cqw;
   height: 2.4cqw;
 }
-.launch-stage .planet-header .gem-progress {
-  margin-left: auto;
-  width: 38cqw;
-  justify-content: space-between;
-  border-radius: 2.5cqw;
-  padding: 0 1.15cqw;
-  gap: 0.25cqw;
-}
-.launch-stage .planet-header .gem-progress strong {
-  font-size: 1.97cqw;
-  border-right: 0.12cqw solid #78d4f5;
-  padding-right: 1cqw;
-}
-.launch-stage .planet-header .gem-progress img {
-  width: 3.9cqw;
-}
 .launch-stage .console {
   top: 18%;
-  left: 66.3%;
-  width: 32.5%;
+  --console-outline: 0.43cqw;
+  right: calc(var(--stage-side) + var(--console-outline));
+  width: calc(var(--planet-gems-width) - 2 * var(--console-outline));
   height: 61.5%;
   border: 0.68cqw solid #00c7ff;
   border-radius: 2.8cqw;
   background: linear-gradient(120deg, #d2efff, #ecfcff 55%, #bceaff);
   box-shadow:
     0 0 0 0.22cqw #0070d1,
-    0 0 0 0.43cqw #bcffff,
+    0 0 0 var(--console-outline) #bcffff,
     0 0.65cqw 0.85cqw #023e8a,
     inset 0 0 0 0.2cqw #008ded,
     inset 0 0 2cqw #5ccdff;
@@ -317,47 +302,6 @@
 .launch-stage button:active:not(:disabled) {
   transform: translateY(0.1cqw);
 }
-.launch-stage.workkit .play-footer {
-  inset: auto 1.4% 2.1%;
-  height: 12.2%;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  z-index: 3;
-}
-.launch-stage .play-footer .dialogue {
-  width: 100%;
-  height: 100%;
-  border-radius: 2.1cqw;
-  padding: 0 14cqw 0 1.4cqw;
-  gap: 1.1cqw;
-}
-.launch-stage .play-footer .dialogue img {
-  max-width: 7cqw;
-  flex: 0 0 6.95cqw;
-  width: 6.95cqw;
-  height: 96%;
-  object-fit: contain;
-  transform: none;
-}
-.launch-stage .play-footer .dialogue > div {
-  display: flex;
-  align-items: center;
-  gap: 1.6cqw;
-}
-.launch-stage .play-footer .dialogue strong {
-  white-space: nowrap;
-  font-size: 1.95cqw;
-}
-.launch-stage .play-footer .dialogue p {
-  font-size: 2.06cqw;
-  line-height: 1.25;
-  font-weight: 900;
-}
-.launch-stage .play-footer .teacher-entry {
-  position: absolute;
-  right: 1.2%;
-}
 .launch-stage .launch-countdown {
   inset: 13.8% auto auto 36.65%;
   width: 16cqw;
@@ -412,17 +356,6 @@
 }
 .launch-stage .action .skip:disabled {
   filter: none;
-}
-@media (max-width: 900px) {
-  .launch-stage .play-footer .dialogue {
-    margin: 0;
-  }
-  .launch-stage .play-footer .dialogue p {
-    margin: 0;
-  }
-  .launch-stage .planet-header .gem-progress {
-    grid-column: auto;
-  }
 }
 .launch-stage .action .needs-gems:disabled {
   background: linear-gradient(#f1f5f8, #c5d3df);

@@ -466,8 +466,8 @@ watch(list, (container, _, cleanup) => {
           :message="feedback || status"
           :feedback="feedback"
         />
-        <TeacherEntry v-if="!rewardVisible" @open="emit('teacher')" />
       </footer>
+      <TeacherEntry v-if="!rewardVisible" @open="emit('teacher')" />
     </div>
     <RewardDialog
       v-if="rewardVisible"

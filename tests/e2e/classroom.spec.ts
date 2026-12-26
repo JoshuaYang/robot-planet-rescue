@@ -15,7 +15,7 @@ test("opens the story manually, unlocks the map through play, and restores progr
   for (let i = 0; i < 3; i++)
     await page.getByRole("button", { name: "继续", exact: true }).tap();
   await page.screenshot({ path: info.outputPath("story.png") });
-  await page.getByRole("button", { name: "进入任务地图" }).tap();
+  await page.getByRole("button", { name: "开始", exact: true }).tap();
   await expect(
     page.getByRole("heading", { name: "星球任务地图" }),
   ).toBeVisible();

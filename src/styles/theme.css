@@ -1,4 +1,9 @@
 :root {
+  --stage-side: 2%;
+  --planet-gems-width: 32.5cqw;
+  --stage-top: 2%;
+  --teacher-bottom: 4%;
+  --teacher-size: max(48px, min(4.8vw, 8.533svh));
   color-scheme: dark;
   --space: #081b3a;
   --snow: #f5fbff;
@@ -28,6 +33,7 @@ body {
   place-items: center;
 }
 .stage {
+  position: relative;
   width: min(100%, calc(100svh * 16 / 9));
   aspect-ratio: 16 / 9;
   container-type: inline-size;

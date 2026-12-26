@@ -181,8 +181,8 @@ function routeState(i: number) {
           feedback=""
           :message="message"
         />
-        <TeacherEntry @open="$emit('teacher')" />
       </footer>
+      <TeacherEntry @open="$emit('teacher')" />
     </div>
   </main>
 </template>

@@ -128,7 +128,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
             class="course-button gold"
             @click="$emit('done')"
           >
-            进入任务地图<UiIcon name="next" />
+            开始<UiIcon name="next" />
           </button>
         </div>
       </section>
@@ -164,7 +164,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   z-index: -1;
 }
 .course-top {
-  inset: 2% 1.3% auto;
+  inset: var(--stage-top) var(--stage-side) auto;
 }
 .story-stage button {
   font: inherit;
@@ -236,7 +236,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   filter: drop-shadow(0 0 3px cyan);
 }
 .story-stage .course-dialogue {
-  inset: 79% 1.3% auto;
+  inset: 79% var(--stage-side) auto;
   height: 13%;
   padding: 0 1.1cqw;
   gap: 1cqw;
@@ -278,9 +278,8 @@ strong {
 .story-actions button {
   font-size: 1.5cqw;
   min-height: max(44px, 3.55cqw);
-}
-.story-actions .gold {
-  width: max(13cqw, 8.35em);
+  width: max(48px, 11cqw);
+  flex: none;
   padding-inline: 0.45cqw;
 }
 .story-dots {

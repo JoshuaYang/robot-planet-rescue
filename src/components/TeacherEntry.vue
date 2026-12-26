@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import UiIcon from "./UiIcon.vue";
 
-defineProps<{ fixed?: boolean }>();
 defineEmits<{ open: [] }>();
 </script>
 
@@ -9,7 +8,6 @@ defineEmits<{ open: [] }>();
   <button
     type="button"
     class="teacher-entry"
-    :class="{ 'teacher-entry-fixed': fixed }"
     aria-label="教师控制"
     @click="$emit('open')"
   >
@@ -19,7 +17,11 @@ defineEmits<{ open: [] }>();
 
 <style scoped>
 button.teacher-entry[type="button"] {
-  --size: max(48px, min(4.8vw, 8.533svh));
+  position: absolute;
+  right: var(--stage-side);
+  bottom: var(--teacher-bottom);
+  z-index: 4;
+  --size: var(--teacher-size);
   display: grid;
   place-items: center;
   place-self: center;

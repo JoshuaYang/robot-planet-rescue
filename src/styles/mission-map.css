@@ -19,7 +19,7 @@
 }
 .planet-header {
   position: absolute;
-  inset: 1.7% 1.45% auto;
+  inset: var(--stage-top) var(--stage-side) auto;
   display: flex;
   height: 4.15cqw;
   gap: 0.65cqw;
@@ -58,18 +58,6 @@
 .planet-header button svg {
   width: 3.2cqw;
   height: 3.2cqw;
-}
-.mission-stage .gem-progress {
-  margin-left: auto;
-  width: 32.5cqw;
-  padding: 0 1.3cqw;
-  gap: 0.48cqw;
-}
-.mission-stage .gem-progress strong {
-  font-size: 1.97cqw;
-}
-.mission-stage .gem-progress img {
-  width: 2.78cqw;
 }
 .planet-routes g {
   color: #bbf6ff;
@@ -234,26 +222,7 @@
 .planet-stop:enabled:active .stop-title {
   transform: scale(0.94);
 }
-.mission-stage .play-footer {
-  position: absolute;
-  inset: auto 1.55% 2.1%;
-  height: 6.9cqw;
-  margin: 0;
-  grid-template-columns: minmax(0, 1fr) 11cqw;
-  gap: 1.2cqw;
-  align-items: center;
-}
-.mission-stage .play-footer .dialogue {
-  height: 100%;
-  padding: 0 1.25cqw;
-  border-radius: 2.2cqw;
-}
-.mission-stage .dialogue img {
-  width: 6.6cqw;
-  flex-basis: 6.6cqw;
-  transform: none;
-}
-.mission-stage .dialogue p {
+:is(.mission-stage, .launch-stage) .dialogue p {
   font-size: 1.96cqw;
   margin: 0;
 }
@@ -279,21 +248,17 @@
   }
 }
 @media (max-width: 900px) {
-  .mission-stage .dialogue > div {
+  :is(.mission-stage, .launch-stage) .dialogue > div {
     display: flex;
     align-items: center;
     gap: 1cqw;
   }
-  .mission-stage .dialogue strong {
+  :is(.mission-stage, .launch-stage) .dialogue strong {
     white-space: nowrap;
     font-size: 2cqw;
   }
-  .mission-stage .dialogue p {
+  :is(.mission-stage, .launch-stage) .dialogue p {
     line-height: 1.2;
-  }
-  .mission-stage .gem-progress {
-    padding-block: 0;
-    justify-content: space-between;
   }
   .mission-stage .course-button {
     gap: 0.3em;

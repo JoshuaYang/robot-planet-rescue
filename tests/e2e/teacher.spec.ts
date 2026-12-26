@@ -359,10 +359,71 @@ test("student awards are distinct from unfinished missions", async ({
 test("teacher gear is identical across scenes", async ({ page }, info) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   let reference: string[] | undefined;
+  let mapGems: number[] | undefined;
   const check = async (scene: string) => {
     const button = page.getByRole("button", { name: "教师控制", exact: true });
     await expect(button).toBeVisible();
     await expect(button).toHaveText("");
+    const box = (await button.boundingBox())!;
+    expect(
+      Math.abs(1280 - box.x - box.width - 1280 * 0.02),
+      scene,
+    ).toBeLessThan(1);
+    expect(Math.abs(720 - box.y - box.height - 720 * 0.04), scene).toBeLessThan(
+      1,
+    );
+    const dialogue = page.locator(".play-footer .dialogue");
+    if (await dialogue.isVisible()) {
+      const dimensions = await page.locator(".gem-progress").evaluate((bar) => {
+        const icons = [...bar.querySelectorAll("img")];
+        const label = bar.querySelector("strong")!;
+        const { width, height, right } = bar.getBoundingClientRect();
+        if (
+          icons.length !== 5 ||
+          label.getBoundingClientRect().right >=
+            icons[0]!.getBoundingClientRect().left ||
+          icons[4]!.getBoundingClientRect().right > right
+        )
+          throw Error("Gem progress overflow");
+        return [
+          width,
+          height,
+          icons[0]!.getBoundingClientRect().width,
+          parseFloat(getComputedStyle(label).fontSize),
+        ];
+      });
+      if (scene === "map") mapGems = dimensions;
+      if (scene === "launch") {
+        expect(dimensions).toEqual(mapGems);
+        const bar = (await page.locator(".gem-progress").boundingBox())!;
+        const consoleBox = (await page.locator(".console").boundingBox())!;
+        const outline = 1280 * 0.0043;
+        expect(Math.abs(consoleBox.x - outline - bar.x)).toBeLessThan(1);
+        expect(
+          Math.abs(consoleBox.width + 2 * outline - bar.width),
+        ).toBeLessThan(1);
+      }
+      const rect = (await dialogue.boundingBox())!;
+      expect(Math.abs(rect.x - 1280 * 0.02), scene).toBeLessThan(1);
+      expect(
+        Math.abs(box.x - rect.x - rect.width - 1280 * 0.017),
+        scene,
+      ).toBeLessThan(1);
+      expect(
+        Math.abs(rect.y + rect.height / 2 - box.y - box.height / 2),
+        scene,
+      ).toBeLessThan(1);
+      const header = (await page
+        .locator(".planet-header, .play-header")
+        .boundingBox())!;
+      expect(Math.abs(header.x - rect.x), scene).toBeLessThan(1);
+      expect(Math.abs(header.y - 720 * 0.02), scene).toBeLessThan(1);
+      expect(
+        Math.abs(header.x + header.width - box.x - box.width),
+        scene,
+      ).toBeLessThan(1);
+    }
+    await page.screenshot({ path: info.outputPath(scene + "-stage.png") });
     const style = await button.evaluate((el) => {
       const icon = el.querySelector("svg")!;
       const a = el.getBoundingClientRect(),

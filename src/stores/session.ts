@@ -187,6 +187,8 @@ export const useSession = defineStore("session", () => {
     return true;
   }
   function send(event: SceneEvent) {
+    if (!practice && scene.value === "cover" && event === "start")
+      resetClassroom();
     scene.value = transition(scene.value, event, practice);
   }
 
@@ -322,6 +324,7 @@ export const useSession = defineStore("session", () => {
   function resetClassroom() {
     progress.value = freshProgress();
     flight.value = freshFlight();
+    replay.value = freshFlight();
     ended.value = false;
     drafts.value = {};
     teacher.value = defaultTeacher();
