@@ -4,6 +4,8 @@ import { assetUrl, preloadImages, shellArt } from "./resources/catalog";
 import { enterShell } from "./services/motion";
 import { useSession } from "./stores/session";
 
+import TeacherPanel from "./components/TeacherPanel.vue";
+import TeacherEntry from "./components/TeacherEntry.vue";
 import UiIcon from "./components/UiIcon.vue";
 import OpeningStory from "./components/OpeningStory.vue";
 import MissionMap from "./components/MissionMap.vue";
@@ -11,19 +13,38 @@ import ShipLaunch from "./components/ShipLaunch.vue";
 import RescueCelebration from "./components/RescueCelebration.vue";
 import RewardDialog from "./components/RewardDialog.vue";
 import GameWorkspace from "./components/GameWorkspace.vue";
-import {
-  levels,
-  levelOrder,
-  type PlayableDifficulty,
-  type PlayableLevel,
-} from "./levels/catalog";
+import { levels, levelOrder, type PlayableLevel } from "./levels/catalog";
 import type { SceneEvent } from "./scenes/machine";
 import "./styles/workspace.css";
 import "./styles/course.css";
+import "./styles/teacher.css";
 
 const session = useSession();
 const active = computed(() => session.active);
-const difficulty = ref<PlayableDifficulty>("basic");
+const difficulty = computed(() => session.difficulty);
+const teacherOpen = ref(
+  new URLSearchParams(location.search).get("teacher") === "true",
+);
+const suspended = computed(() => teacherOpen.value || session.held);
+const workspace = ref<InstanceType<typeof GameWorkspace>>();
+function openTeacher() {
+  teacherOpen.value = true;
+}
+function shortcut(event: KeyboardEvent) {
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.shiftKey &&
+    event.code === "KeyM"
+  ) {
+    event.preventDefault();
+    teacherOpen.value = !teacherOpen.value;
+  }
+}
+async function demonstrate(mode: "step" | "run") {
+  teacherOpen.value = false;
+  await nextTick();
+  workspace.value?.[mode]();
+}
 const level = computed(() => levels[active.value][difficulty.value]);
 const content = ref<HTMLElement>();
 const heading = ref<HTMLHeadingElement>();
@@ -33,6 +54,7 @@ const robot = assetUrl(shellArt.robot);
 let animation: ReturnType<typeof enterShell>;
 
 onMounted(async () => {
+  window.addEventListener("keydown", shortcut);
   if (content.value) animation = enterShell(content.value);
   const [, result] = await preloadImages([shellArt.background, shellArt.robot]);
   robotReady.value = result?.status === "fulfilled";
@@ -48,7 +70,10 @@ onMounted(async () => {
     ]);
 });
 
-onBeforeUnmount(() => animation?.kill());
+onBeforeUnmount(() => {
+  animation?.kill();
+  window.removeEventListener("keydown", shortcut);
+});
 
 async function navigate(event: SceneEvent) {
   session.send(event);
@@ -57,7 +82,7 @@ async function navigate(event: SceneEvent) {
 }
 
 function enter(id: PlayableLevel) {
-  if (session.selectMission(id)) difficulty.value = "basic";
+  session.selectMission(id);
 }
 
 function advance() {
@@ -69,120 +94,143 @@ function advance() {
 </script>
 
 <template>
-  <GameWorkspace
-    v-if="session.scene === 'workspace'"
-    :key="`${active}-${difficulty}`"
-    :level="level"
-    :gems="session.progress.earnedGems"
-    :classroom-map="!session.practice"
-    :speed="session.teacher.speed"
-    @back="navigate('levels')"
-    @advance="advance"
-    @completed="session.complete(level.id, level.reward)"
-    @difficulty="difficulty = $event"
-  />
-  <OpeningStory
-    v-else-if="session.scene === 'story'"
-    @back="navigate('back')"
-    @done="navigate('finishStory')"
-  />
-  <MissionMap
-    v-else-if="session.scene === 'map'"
-    :progress="session.progress"
-    :flight="session.flight"
-    @open-flight="session.openFlight"
-    @back="navigate('back')"
-    @enter="enter"
-  />
-  <ShipLaunch
-    v-else-if="session.scene === 'launch'"
-    :flight="session.flight"
-    :earned="session.progress.earnedGems"
-    @back="navigate('levels')"
-    @install="session.equip"
-    @launch="session.launch"
-    @flight-event="session.flightEvent"
-  />
-  <RescueCelebration
-    v-else-if="session.scene === 'celebration' || session.scene === 'ended'"
-    :progress="session.progress"
-    :flight="session.flight"
-    :ended="session.scene === 'ended'"
-    @end="session.endClass"
-    @back="navigate('back')"
-  />
-  <main v-else-if="session.scene === 'reward-preview'" class="viewport">
-    <RewardDialog
-      :level="levels.training.basic"
+  <div :inert="suspended" :class="{ 'classroom-held': suspended }">
+    <GameWorkspace
+      v-if="session.scene === 'workspace'"
+      ref="workspace"
+      :key="`${active}-${difficulty}-${session.attempt}`"
+      :level="level"
       :gems="session.progress.earnedGems"
-      classroom-map
-      @back="session.scene = 'map'"
-      @advance="session.scene = 'map'"
-      @retry="session.selectMission('training', 'teacher')"
+      :classroom-map="!session.practice"
+      :speed="1"
+      :saved-draft="session.draft"
+      :suspended="suspended"
+      @back="navigate('levels')"
+      @advance="advance"
+      @draft="session.saveDraft"
+      @teacher="openTeacher"
+      @completed="
+        $event
+          ? session.assistMission(level.id)
+          : session.complete(level.id, level.reward)
+      "
+      @difficulty="session.setDifficulty"
     />
-  </main>
-  <main v-else class="viewport">
-    <div class="stage" :style="{ '--stage-art': `url('${background}')` }">
-      <section ref="content" class="content" aria-labelledby="scene-title">
-        <template v-if="session.scene === 'cover'">
-          <div v-if="!session.practice" class="cover-gems" aria-hidden="true">
-            <img
-              v-for="id in levelOrder"
-              :key="id"
-              :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
-              alt=""
-            />
-          </div>
-          <h1 id="scene-title" key="cover" ref="heading" tabindex="-1">
-            <span>机器人星球</span><span>救援计划</span>
-          </h1>
-          <p>和小布一起，找回五颗能量宝石。</p>
-          <button
-            type="button"
-            class="ui-button cover-cta"
-            @click="navigate('start')"
-          >
-            <UiIcon name="launch" />开始救援
-          </button>
-          <button
-            v-if="
-              !session.practice && Object.keys(session.progress.results).length
-            "
-            type="button"
-            class="ui-button continue-class"
-            @click="session.resumeClassroom()"
-          >
-            继续上次救援
-          </button>
-        </template>
-        <template v-else>
-          <h1 id="scene-title" key="ready" ref="heading" tabindex="-1">
-            救援准备
-          </h1>
-          <p>星际救援队，集合！</p>
-          <div class="level-picker">
+    <OpeningStory
+      v-else-if="session.scene === 'story'"
+      v-model="session.story"
+      @back="navigate('back')"
+      @done="navigate('finishStory')"
+    />
+    <MissionMap
+      v-else-if="session.scene === 'map'"
+      :progress="session.progress"
+      :flight="session.flight"
+      @open-flight="session.openFlight"
+      @back="navigate('back')"
+      @enter="enter"
+    />
+    <ShipLaunch
+      v-else-if="session.scene === 'launch'"
+      :flight="session.flight"
+      :earned="session.progress.earnedGems"
+      :suspended="suspended"
+      @back="navigate('levels')"
+      @install="session.equip"
+      @launch="session.launch"
+      @flight-event="session.flightEvent"
+    />
+    <RescueCelebration
+      v-else-if="session.scene === 'celebration' || session.scene === 'ended'"
+      :progress="session.progress"
+      :flight="session.flight"
+      :ended="session.scene === 'ended'"
+      @end="session.endClass"
+      @back="navigate('back')"
+    />
+    <main v-else-if="session.scene === 'reward-preview'" class="viewport">
+      <RewardDialog
+        :level="levels.training.basic"
+        :gems="session.progress.earnedGems"
+        classroom-map
+        @back="session.scene = 'map'"
+        @advance="session.scene = 'map'"
+        @teacher="openTeacher"
+        @retry="session.selectMission('training', 'teacher')"
+      />
+    </main>
+    <main v-else class="viewport">
+      <div class="stage" :style="{ '--stage-art': `url('${background}')` }">
+        <section ref="content" class="content" aria-labelledby="scene-title">
+          <template v-if="session.scene === 'cover'">
+            <div v-if="!session.practice" class="cover-gems" aria-hidden="true">
+              <img
+                v-for="id in levelOrder"
+                :key="id"
+                :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+                alt=""
+              />
+            </div>
+            <h1 id="scene-title" key="cover" ref="heading" tabindex="-1">
+              <span>机器人星球</span><span>救援计划</span>
+            </h1>
+            <p>和小布一起，找回五颗能量宝石。</p>
             <button
-              v-for="(id, index) in levelOrder"
-              :key="id"
               type="button"
-              class="ui-button"
-              @click="enter(id)"
+              class="ui-button cover-cta"
+              @click="navigate('start')"
             >
-              <UiIcon :name="id" />第{{
-                ["一", "二", "三", "四", "五"][index]
-              }}关 · {{ levels[id].basic.title }}
+              <UiIcon name="launch" />开始救援
             </button>
             <button
+              v-if="session.hasSaved"
               type="button"
-              class="ui-button cover-return"
-              @click="navigate('back')"
+              class="ui-button continue-class"
+              @click="session.resumeClassroom()"
             >
-              <UiIcon name="back" />返回封面
+              继续上次救援
             </button>
-          </div>
-        </template>
-      </section>
-      <img v-if="robotReady" class="robot" :src="robot" alt="挥手的小布" />
-    </div>
-  </main>
+          </template>
+          <template v-else>
+            <h1 id="scene-title" key="ready" ref="heading" tabindex="-1">
+              救援准备
+            </h1>
+            <p>星际救援队，集合！</p>
+            <div class="level-picker">
+              <button
+                v-for="(id, index) in levelOrder"
+                :key="id"
+                type="button"
+                class="ui-button"
+                @click="enter(id)"
+              >
+                <UiIcon :name="id" />第{{
+                  ["一", "二", "三", "四", "五"][index]
+                }}关 · {{ levels[id].basic.title }}
+              </button>
+              <button
+                type="button"
+                class="ui-button cover-return"
+                @click="navigate('back')"
+              >
+                <UiIcon name="back" />返回封面
+              </button>
+            </div>
+          </template>
+        </section>
+        <img v-if="robotReady" class="robot" :src="robot" alt="挥手的小布" />
+      </div>
+    </main>
+  </div>
+  <TeacherEntry v-if="!teacherOpen" fixed @open="openTeacher" />
+  <p v-if="session.held && !teacherOpen" class="classroom-hold" role="status">
+    课堂已暂停。点击「教师」恢复。
+  </p>
+  <TeacherPanel
+    v-if="teacherOpen"
+    @close="teacherOpen = false"
+    @load="workspace?.loadReference()"
+    @step="demonstrate('step')"
+    @run="demonstrate('run')"
+  />
 </template>

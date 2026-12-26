@@ -90,10 +90,9 @@ export interface GameProgress {
   readonly installedGems: readonly GemId[];
   readonly badges: readonly BadgeId[];
 }
-export type AudioChannel = "voice" | "effects" | "music";
+export type AudioChannel = "voice" | "effects";
 export interface TeacherSettings {
   readonly difficulty: Difficulty;
-  readonly speed: 0.5 | 1 | 1.5 | 2;
   readonly audio: Readonly<Record<AudioChannel, boolean>>;
 }
 export type TeacherAction =

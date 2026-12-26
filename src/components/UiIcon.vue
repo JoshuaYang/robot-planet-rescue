@@ -1,6 +1,10 @@
 <script setup lang="ts">
 defineProps<{ name: string }>();
 const paths: Record<string, string> = {
+  settings:
+    "M12 8v-4m0 16v-4M8 12H4m16 0h-4M9 9 6 6m12 12-3-3m0-6 3-3M6 18l3-3m7-3a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+  fullscreen: "M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5",
+
   mine: "M3 19h18M4 16l4-9 4 6 4-10 5 13z",
   checkpoint: "M8 4h8v15H8zm4 3v1m0 3v1m0 3v1",
   workshop: "M14 7a5 5 0 0 1 6-3l-4 4 1 2 2 1 4-4a5 5 0 0 1-6 6l-8 8-3-3 8-8z",

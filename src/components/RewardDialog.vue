@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
+import TeacherEntry from "./TeacherEntry.vue";
 import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
 import { assetUrl } from "../resources/catalog";
@@ -11,7 +12,7 @@ defineProps<{
   gems: readonly GemId[];
   classroomMap?: boolean;
 }>();
-defineEmits<{ back: []; retry: []; advance: [] }>();
+defineEmits<{ back: []; retry: []; advance: []; teacher: [] }>();
 const dialog = ref<HTMLDialogElement>();
 const skipMotion = ref(false);
 onMounted(() => dialog.value?.showModal());
@@ -25,6 +26,7 @@ onMounted(() => dialog.value?.showModal());
     aria-labelledby="reward-title"
     @cancel.prevent="$emit('retry')"
   >
+    <TeacherEntry class="reward-teacher" @open="$emit('teacher')" />
     <h2 id="reward-title">任务完成！</h2>
     <div class="reward-art">
       <img

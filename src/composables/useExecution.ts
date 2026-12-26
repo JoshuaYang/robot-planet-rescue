@@ -10,12 +10,19 @@ import type { TeachingLevel } from "../levels/catalog";
 export function useExecution(
   level: TeachingLevel,
   speed: Ref<number>,
-  reward: () => void,
+  reward: () => boolean,
+  options?: { suspended: Ref<boolean>; program: Program; signal?: SignalColor },
 ) {
   const engine = createExecutor(level);
-  const state = shallowRef(engine.initial(level.initialProgram));
+  const state = shallowRef(
+    engine.initial(
+      options?.program ?? level.initialProgram,
+      options?.signal ? { ...level.signals, main: options.signal } : undefined,
+    ),
+  );
   const walking = ref(false);
   const rewardVisible = ref(false);
+  let eligibleReward = false;
   let rewardTimer: ReturnType<typeof setTimeout> | undefined;
   let tickTimer: ReturnType<typeof setTimeout> | undefined;
   let frameTimer: ReturnType<typeof setTimeout> | undefined;
@@ -25,6 +32,7 @@ export function useExecution(
     clearTimeout(frameTimer);
     clearTimeout(rewardTimer);
     walking.value = false;
+    eligibleReward = false;
   }
 
   function commit(next: ExecutionState) {
@@ -41,16 +49,23 @@ export function useExecution(
       );
     }
     if (next.status === "success") {
-      reward();
-      rewardTimer = setTimeout(() => {
-        if (state.value.status === "success") rewardVisible.value = true;
-      }, 1080);
+      eligibleReward = reward();
+      showRewardLater();
     }
+  }
+
+  function showRewardLater() {
+    if (!eligibleReward || rewardVisible.value || options?.suspended.value)
+      return;
+    clearTimeout(rewardTimer);
+    rewardTimer = setTimeout(() => {
+      if (state.value.status === "success") rewardVisible.value = true;
+    }, 1080);
   }
 
   function schedule() {
     clearTimeout(tickTimer);
-    if (state.value.status === "running") {
+    if (state.value.status === "running" && !options?.suspended.value) {
       tickTimer = setTimeout(
         () => {
           commit(engine.tick(state.value));
@@ -78,10 +93,18 @@ export function useExecution(
     schedule();
   }
 
-  function reset(program = state.value.program) {
+  function reset(program = state.value.program, signal?: SignalColor) {
     cancelTimers();
     rewardVisible.value = false;
-    commit(engine.reset({ ...state.value, program }));
+    commit(
+      engine.reset({
+        ...state.value,
+        program,
+        signals: signal
+          ? { ...state.value.signals, main: signal }
+          : state.value.signals,
+      }),
+    );
   }
 
   function step() {
@@ -109,6 +132,16 @@ export function useExecution(
   }
 
   watch(speed, schedule);
+  if (options)
+    watch(
+      options.suspended,
+      (value) => {
+        schedule();
+        if (value) clearTimeout(rewardTimer);
+        else showRewardLater();
+      },
+      { flush: "sync" },
+    );
   onBeforeUnmount(cancelTimers);
   return {
     state,

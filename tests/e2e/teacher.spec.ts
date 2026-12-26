@@ -1,0 +1,161 @@
+import { expect, test, type Page } from "@playwright/test";
+const tap = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true }).tap();
+const panel = (page: Page) =>
+  page.getByRole("dialog", { name: "教师控制面板" });
+
+test("opens by tap, isolates answers, and restores the draft offline", async ({
+  page,
+  context,
+}, info) => {
+  test.setTimeout(60_000);
+  await page.clock.install();
+  await page.goto("./");
+  await tap(page, "教师控制");
+  await expect(panel(page)).toBeVisible();
+  await panel(page)
+    .getByRole("button", { name: /迷宫森林/ })
+    .tap();
+  await tap(page, "向左转");
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "对白：开");
+  await tap(page, "一级提示");
+  await tap(page, "二级提示");
+  await tap(page, "查看参考答案");
+  await expect(panel(page).getByText(/参考解：/)).toBeVisible();
+  await page.screenshot({ path: info.outputPath("teacher-panel.png") });
+  await tap(page, "关闭");
+  await expect(page.getByRole("list", { name: "指令顺序" })).toContainText(
+    "向左转",
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+    )
+    .toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "迷宫森林" })).toBeVisible();
+  await expect(
+    page.getByRole("list", { name: "指令顺序" }).getByRole("listitem"),
+  ).toHaveCount(1);
+  await page.keyboard.press("Control+Shift+M");
+  await expect(
+    panel(page).getByRole("button", { name: "对白：关" }),
+  ).toBeVisible();
+  await tap(page, "查看参考答案");
+  await tap(page, "载入参考解");
+  await tap(page, "取消");
+  await tap(page, "载入参考解");
+  await tap(page, "确认");
+  await tap(page, "单步演示");
+  await expect(page.locator('[aria-current="step"]')).toBeVisible();
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "查看参考答案");
+  await tap(page, "完整演示");
+  await page.clock.runFor(6500);
+  await expect(
+    page.getByText("教师演示完成。本次不计入学生通关。"),
+  ).toBeVisible();
+  await expect(page.getByText("能量宝石 0/5")).toBeVisible();
+});
+
+test("assistance and skips can enable a real launch without student awards, and reset clears the session", async ({
+  page,
+}) => {
+  await page.goto("./?teacher=true");
+  await panel(page)
+    .getByRole("button", { name: /指令训练基地/ })
+    .tap();
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "教师协助完成");
+  await tap(page, "确认");
+  await expect(
+    page.getByRole("button", { name: /指令训练基地.*已演示/ }),
+  ).toBeVisible();
+  await page.keyboard.press("Control+Shift+M");
+  await panel(page)
+    .getByRole("button", { name: /迷宫森林/ })
+    .tap();
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "跳过当前关");
+  await tap(page, "确认");
+  await expect(
+    page.getByRole("button", { name: /迷宫森林.*已跳过/ }),
+  ).toBeVisible();
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "授权补能并进入结尾");
+  await tap(page, "确认");
+  await expect(
+    page.getByRole("heading", { name: "救援飞船基地" }),
+  ).toBeVisible();
+  await expect(page.getByText("教师补能", { exact: true })).toHaveCount(5);
+  expect(await page.getByText("能量宝石 0/5").count()).toBe(1);
+  for (const name of ["指令", "顺序", "循环", "判断", "调试"])
+    await page
+      .getByRole("button", { name: new RegExp(`${name}能源 装入宝石`) })
+      .tap();
+  await tap(page, "启动救援飞船");
+  await page.keyboard.press("Control+Shift+M");
+  await expect(panel(page)).toBeVisible();
+  await tap(page, "关闭");
+  await tap(page, "跳过发射动画");
+  await expect(page.getByText("补充介绍", { exact: true })).toHaveCount(5);
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "重置整堂课");
+  await tap(page, "确认");
+  await expect(page.getByRole("button", { name: "开始救援" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "继续上次救援" })).toHaveCount(
+    0,
+  );
+});
+
+test("teachers can authorize a direct celebration without recording student completions", async ({
+  page,
+}) => {
+  await page.goto("./?teacher=true");
+  await tap(page, "授权直达庆典");
+  await tap(page, "确认");
+  await expect(
+    page.getByRole("heading", { name: "机器人星球救援成功！" }),
+  ).toBeVisible();
+  await expect(page.getByText("补充介绍", { exact: true })).toHaveCount(5);
+  await expect(page.getByText("能量宝石 0/5", { exact: true })).toBeVisible();
+});
+
+test("invalid storage falls back to a playable cover", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      `robot-rescue:classroom:v2:${location.pathname}`,
+      "{corrupted",
+    ),
+  );
+  await page.goto("./");
+  await tap(page, "开始救援");
+  await expect(page.getByText(/大家好！/)).toBeVisible();
+});
+
+test("freezes running instructions when the panel opens and keeps them frozen during a classroom pause", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("./?practice=1");
+  await tap(page, "开始救援");
+  await page.getByRole("button", { name: /迷宫森林/ }).tap();
+  for (let i = 0; i < 3; i++) await tap(page, "前进一步");
+  await tap(page, "运行程序");
+  const robot = page.getByRole("img", { name: /^小布，第/ });
+  await expect(robot).toHaveAttribute("data-x", "2");
+  await page.keyboard.press("Control+Shift+M");
+  await page.clock.runFor(2100);
+  await tap(page, "暂停课堂交互");
+  await tap(page, "关闭");
+  await page.clock.runFor(2100);
+  await expect(page.getByText(/课堂已暂停/)).toBeVisible();
+  await page.keyboard.press("Control+Shift+M");
+  await tap(page, "恢复课堂交互");
+  await tap(page, "关闭");
+  await expect(robot).toHaveAttribute("data-x", "2");
+  await page.clock.runFor(600);
+  await expect(robot).toHaveAttribute("data-x", "3");
+});

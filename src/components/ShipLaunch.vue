@@ -8,7 +8,11 @@ import FlightShip from "./FlightShip.vue";
 import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
 
-const props = defineProps<{ flight: Flight; earned: readonly GemId[] }>();
+const props = defineProps<{
+  flight: Flight;
+  earned: readonly GemId[];
+  suspended?: boolean;
+}>();
 const emit = defineEmits<{
   back: [];
   install: [GemId];
@@ -27,11 +31,16 @@ const names = {
   condition: "判断",
   debug: "调试",
 };
+let remainingLift = 1800;
 watch(
-  () => props.flight.phase,
-  (phase, _, cleanup) => {
-    if (phase === "countdown") {
+  [() => props.flight.phase, () => props.suspended],
+  ([phase, suspended], previous, cleanup) => {
+    if (phase !== previous?.[0]) {
       countdown.value = 3;
+      remainingLift = 1800;
+    }
+    if (suspended) return;
+    if (phase === "countdown") {
       const timer = setInterval(() => {
         if (countdown.value > 1) countdown.value--;
         else {
@@ -41,8 +50,15 @@ watch(
       }, 1000);
       cleanup(() => clearInterval(timer));
     } else if (phase === "liftoff") {
-      const timer = setTimeout(() => emit("flightEvent", "finish"), 1800);
-      cleanup(() => clearTimeout(timer));
+      const start = Date.now();
+      const timer = setTimeout(
+        () => emit("flightEvent", "finish"),
+        remainingLift,
+      );
+      cleanup(() => {
+        clearTimeout(timer);
+        remainingLift = Math.max(0, remainingLift - (Date.now() - start));
+      });
     }
   },
   { immediate: true },

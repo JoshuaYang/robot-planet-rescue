@@ -45,7 +45,6 @@ test("opens the story manually, unlocks the map through play, and restores progr
     .toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole("button", { name: "继续上次救援" }).tap();
   await expect(page.getByText("能量宝石 1/5")).toBeVisible();
   await page.getByRole("button", { name: /迷宫森林/ }).tap();
   await expect(page.getByRole("heading", { name: "迷宫森林" })).toBeVisible();

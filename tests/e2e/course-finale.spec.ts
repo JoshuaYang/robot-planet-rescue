@@ -102,7 +102,6 @@ test("finishes all five real missions and the full classroom finale", async ({
   await tap(page, "结束课程");
   await expect(page.getByText(/课程已结束/)).toBeVisible();
   await page.reload();
-  await tap(page, "继续上次救援");
   await expect(page.getByText(/课程已结束/)).toBeVisible();
 });
 

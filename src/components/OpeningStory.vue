@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import UiIcon from "./UiIcon.vue";
 import { assetUrl } from "../resources/catalog";
 
 defineEmits<{ back: []; done: [] }>();
-const slide = ref(0);
+const slide = defineModel<number>({ default: 0 });
 const lines = [
   "大家好！我是小布，来自机器人星球。很高兴认识你们！",
   "不好啦！飞船出了故障，五颗能量宝石散落在不同地方。飞船飞不起来了！",

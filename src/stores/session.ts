@@ -1,13 +1,13 @@
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { defineStore } from "pinia";
-import type { GemId, LevelId, Reward, TeacherSettings } from "../domain/model";
+import type { AudioChannel, GemId, LevelId, Reward } from "../domain/model";
 import {
   canEnter,
   freshProgress,
   restoreProgress,
   skipMission,
 } from "../domain/classroom";
-import { levelOrder, levels } from "../levels/catalog";
+import { levelOrder, levels, type PlayableDifficulty } from "../levels/catalog";
 import {
   advanceFlight,
   authorizeEnergy,
@@ -18,6 +18,12 @@ import {
   restoreFlight,
   startFlight,
 } from "../domain/flight";
+import {
+  defaultTeacher,
+  draftKey,
+  restoreClassroomMeta,
+  type Draft,
+} from "../domain/session-record";
 import { grantReward } from "../domain/rewards";
 import { transition, type Scene, type SceneEvent } from "../scenes/machine";
 
@@ -36,10 +42,16 @@ export const useSession = defineStore("session", () => {
           ? "celebration"
           : "cover",
   );
-  const key = "robot-rescue:classroom:v1";
+  const key = `robot-rescue:classroom:v2:${import.meta.env.BASE_URL}`;
   function read() {
     try {
-      return practice ? null : JSON.parse(localStorage.getItem(key) ?? "null");
+      return practice
+        ? null
+        : JSON.parse(
+            localStorage.getItem(key) ??
+              localStorage.getItem("robot-rescue:classroom:v1") ??
+              "null",
+          );
     } catch {
       return null;
     }
@@ -65,22 +77,97 @@ export const useSession = defineStore("session", () => {
       : restoreFlight(saved?.flight, progress.value.earnedGems),
   );
   const ended = ref(flight.value.phase === "success" && saved?.ended === true);
+  const meta = restoreClassroomMeta(
+    saved?.version === 2 ? saved : null,
+    flight.value.phase === "success",
+  );
+  if (!practice) scene.value = meta.scene;
+  const resumeScene = ref<Scene>(meta.resumeScene);
+  const active = ref<LevelId>(meta.active);
+  const difficulty = ref<PlayableDifficulty>(meta.difficulty);
+  const story = ref(meta.story);
+  const drafts = ref(meta.drafts);
+  const teacher = ref(meta.teacher);
+
+  const draft = computed(
+    () => drafts.value[draftKey(active.value, difficulty.value)],
+  );
+  const hasSaved = computed(
+    () =>
+      !practice &&
+      (resumeScene.value !== "cover" ||
+        Object.keys(progress.value.results).length > 0),
+  );
+  const held = ref(false);
+  const attempt = ref(0);
+  watch(
+    scene,
+    (next) => {
+      if (!practice && next !== "cover") resumeScene.value = next;
+    },
+    { flush: "sync" },
+  );
   if (!practice)
     watch(
-      [progress, flight, ended],
-      ([value, ship, finished]) => {
+      [
+        progress,
+        flight,
+        ended,
+        scene,
+        active,
+        difficulty,
+        drafts,
+        teacher,
+
+        story,
+        resumeScene,
+      ],
+      () => {
         try {
           localStorage.setItem(
             key,
-            JSON.stringify({ ...value, flight: ship, ended: finished }),
+            JSON.stringify({
+              ...progress.value,
+              version: 2,
+              flight: flight.value,
+              ended: ended.value,
+              scene: scene.value,
+              resumeScene: resumeScene.value,
+              active: active.value,
+              difficulty: difficulty.value,
+              drafts: drafts.value,
+              teacher: teacher.value,
+
+              story: story.value,
+            }),
           );
         } catch {
-          /* Session remains playable. */
+          /* Storage is optional. */
         }
       },
-      { flush: "sync" },
     );
-  const active = ref<LevelId>("training");
+  function saveDraft(value: Draft) {
+    drafts.value = {
+      ...drafts.value,
+      [draftKey(active.value, difficulty.value)]: value,
+    };
+  }
+  function restartMission() {
+    const key = draftKey(active.value, difficulty.value);
+    const values = { ...drafts.value };
+    delete values[key];
+    drafts.value = values;
+    attempt.value++;
+  }
+  function setDifficulty(value: PlayableDifficulty) {
+    difficulty.value = value;
+  }
+  function setAudio(channel: AudioChannel, enabled: boolean) {
+    teacher.value = {
+      ...teacher.value,
+      audio: { ...teacher.value.audio, [channel]: enabled },
+    };
+  }
   function selectMission(
     id: LevelId,
     source: "classroom" | "teacher" = "classroom",
@@ -94,16 +181,12 @@ export const useSession = defineStore("session", () => {
           ? "workspace"
           : transition(scene.value, "enter", practice);
     if (next !== "workspace") return false;
+    if (active.value !== id || scene.value !== "workspace")
+      difficulty.value = "basic";
     active.value = id;
     scene.value = next;
     return true;
   }
-  const teacher = ref<TeacherSettings>({
-    difficulty: "basic",
-    speed: 1,
-    audio: { voice: true, effects: true, music: false },
-  });
-
   function send(event: SceneEvent) {
     scene.value = transition(scene.value, event, practice);
   }
@@ -112,12 +195,10 @@ export const useSession = defineStore("session", () => {
     progress.value = grantReward(progress.value, level, reward);
   }
 
-  function setSpeed(speed: TeacherSettings["speed"]) {
-    teacher.value = { ...teacher.value, speed };
-  }
-
   function resumeClassroom() {
-    if (!practice)
+    if (!practice && resumeScene.value !== "cover")
+      scene.value = resumeScene.value;
+    else if (!practice)
       scene.value =
         flight.value.phase === "success"
           ? ended.value
@@ -167,6 +248,61 @@ export const useSession = defineStore("session", () => {
     if (flight.value.phase === "success") send("land");
   }
 
+  function assistMission(level: LevelId) {
+    if (progress.value.results[level] === "completed") return;
+    progress.value = {
+      ...progress.value,
+      results: { ...progress.value.results, [level]: "assisted" },
+    };
+  }
+  function goTeacher(
+    target: "cover" | "story" | "map" | "launch" | "celebration",
+  ) {
+    if (target === "celebration" && flight.value.phase !== "success")
+      return false;
+    if (target === "launch") {
+      if (flight.value.phase === "success") target = "celebration";
+      else if (flight.value.phase !== "loading")
+        flight.value = { ...flight.value, phase: "loading" };
+    }
+    if (
+      scene.value === "launch" &&
+      target !== "launch" &&
+      flight.value.phase !== "success"
+    )
+      flight.value = { ...flight.value, phase: "loading" };
+    scene.value = target;
+    return true;
+  }
+  function prepareTeacherFinale(direct = false) {
+    if (practice || flight.value.phase === "success") return;
+    for (const id of levelOrder) {
+      if (!progress.value.results[id]) skipForClassroom(id);
+      authorizeAssistance(id);
+    }
+    goTeacher("launch");
+    if (direct) {
+      for (const gem of energyGems) equip(gem);
+      launch();
+      flightEvent("skip");
+    }
+  }
+  function resetClassroom() {
+    progress.value = freshProgress();
+    flight.value = freshFlight();
+    ended.value = false;
+    drafts.value = {};
+    teacher.value = defaultTeacher();
+
+    story.value = 0;
+    active.value = "training";
+    difficulty.value = "basic";
+    held.value = false;
+    scene.value = "cover";
+    resumeScene.value = "cover";
+    attempt.value++;
+  }
+
   function endClass() {
     if (scene.value !== "celebration" || flight.value.phase !== "success")
       return;
@@ -176,6 +312,21 @@ export const useSession = defineStore("session", () => {
 
   return {
     scene,
+    difficulty,
+    story,
+    draft,
+    hasSaved,
+    attempt,
+    held,
+
+    saveDraft,
+    restartMission,
+    setDifficulty,
+    setAudio,
+    assistMission,
+    goTeacher,
+    prepareTeacherFinale,
+    resetClassroom,
     progress,
     flight,
     equip,
@@ -190,7 +341,6 @@ export const useSession = defineStore("session", () => {
     selectMission,
     send,
     complete,
-    setSpeed,
     skipForClassroom,
     resumeClassroom,
   };

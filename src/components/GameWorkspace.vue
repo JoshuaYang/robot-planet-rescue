@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from "vue";
 import { useExecution } from "../composables/useExecution";
 import { appendAt } from "../domain/program";
+import type { Draft } from "../domain/session-record";
 import type { GemId, Instruction, Program, ProgramPath } from "../domain/model";
 import type { MovementCommand } from "../engine/executor";
 import {
@@ -21,13 +22,18 @@ const props = defineProps<{
   gems: readonly GemId[];
   speed: number;
   classroomMap?: boolean;
+  suspended?: boolean;
+  savedDraft?: Draft;
 }>();
 const emit = defineEmits<{
   back: [];
   advance: [];
-  completed: [];
+  completed: [demonstration: boolean];
+  draft: [Draft];
+  teacher: [];
   difficulty: [PlayableDifficulty];
 }>();
+const demonstration = ref(props.savedDraft?.demonstration ?? false);
 const speed = computed(() => props.speed);
 const {
   state,
@@ -41,7 +47,45 @@ const {
   immediate,
   edit,
   setSignal,
-} = useExecution(props.level, speed, () => emit("completed"));
+} = useExecution(
+  props.level,
+  speed,
+  () => {
+    emit("completed", demonstration.value);
+    return !demonstration.value;
+  },
+  {
+    suspended: computed(() => Boolean(props.suspended)),
+    program: props.savedDraft?.program ?? props.level.initialProgram,
+    signal: props.savedDraft?.signal,
+  },
+);
+watch(
+  [() => state.value.program, () => state.value.signals.main, demonstration],
+  ([program, signal, demo]) =>
+    emit("draft", { program, signal, demonstration: demo }),
+);
+function loadReference() {
+  demonstration.value = true;
+  reset(
+    props.level.reference,
+    props.level.id === "checkpoint" ? "green" : undefined,
+  );
+}
+function resetStudent() {
+  demonstration.value = false;
+  reset(props.level.initialProgram);
+}
+function stepReference() {
+  if (!["idle", "paused"].includes(state.value.status)) reset();
+  step();
+}
+function runReference() {
+  reset();
+  run();
+}
+defineExpose({ loadReference, step: stepReference, run: runReference });
+
 const background = assetUrl(`backgrounds/${props.level.id}-bg.webp`);
 const list = ref<HTMLElement>();
 const activeCommand = ref<MovementCommand>();
@@ -163,7 +207,10 @@ const status = computed(() => {
       ? "前面是地图边缘。换个方向试试！"
       : "前面有障碍物。看看哪一步可以改？";
   }
-  if (current.status === "success") return "找到能量宝石啦！";
+  if (current.status === "success")
+    return demonstration.value
+      ? "教师演示完成。本次不计入学生通关。"
+      : "找到能量宝石啦！";
   if (current.events.some((event) => event.type === "mined"))
     return `挖到矿石啦！已采集 ${current.mined.length}/3。`;
   if (current.events.some((event) => event.type === "emptyOre"))
@@ -353,6 +400,9 @@ watch(
                 @change="changeProgram"
               />
             </div>
+            <span v-if="demonstration" class="execution-trace"
+              >教师演示程序</span
+            >
             <p v-if="trace" class="execution-trace" role="status">
               {{ trace }}
             </p>
@@ -427,7 +477,7 @@ watch(
             </div>
           </template>
           <div class="workspace-actions">
-            <button type="button" @click="reset(level.initialProgram)">
+            <button type="button" @click="resetStudent">
               <UiIcon name="reset" />重置小布
             </button>
           </div>
@@ -453,6 +503,7 @@ watch(
       :classroom-map="classroomMap"
       @back="emit('back')"
       @retry="reset()"
+      @teacher="emit('teacher')"
       @advance="emit('advance')"
     />
   </main>
