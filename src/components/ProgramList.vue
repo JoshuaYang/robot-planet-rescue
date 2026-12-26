@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
 import type { Instruction, Program, ProgramPath } from "../domain/model";
 import { commands, type TeachingLevel } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
@@ -14,26 +13,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ change: [Program] }>();
 
-const selected = ref<number>();
-watch([() => props.program, () => props.busy], () => {
-  selected.value = undefined;
-});
-function reorder(index: number) {
-  if (props.busy) return;
-  const from = selected.value;
-  selected.value = undefined;
-  if (from === undefined) {
-    selected.value = index;
-    return;
-  }
-  if (index === from) return;
-  const next = [...props.program];
-  const [moved] = next.splice(from, 1);
-  if (moved) {
-    next.splice(index, 0, moved);
-    emit("change", next);
-  }
-}
 function match(a: ProgramPath | null, b: ProgramPath) {
   return (
     a?.length === b.length && b.every((value, index) => a[index] === value)
@@ -89,22 +68,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
           <UiIcon :name="instruction.kind" />{{ index + 1 }}.
           {{ commands[instruction.kind].label }}
         </button>
-        <span
-          v-else-if="level.id === 'forest'"
-          class="instruction-name"
-          role="button"
-          tabindex="0"
-          :aria-disabled="busy"
-          :aria-pressed="selected === index"
-          :aria-label="
-            selected === undefined
-              ? `调整第${index + 1}条指令顺序`
-              : `移动到第${index + 1}条`
-          "
-          @click="reorder(index)"
-          @keydown.enter.prevent="reorder(index)"
-          @keydown.space.prevent="reorder(index)"
-        >
+        <span v-else-if="level.id === 'forest'" class="instruction-name">
           <b>{{ index + 1 }}.</b><UiIcon :name="instruction.kind" />{{
             commands[instruction.kind].label
           }}

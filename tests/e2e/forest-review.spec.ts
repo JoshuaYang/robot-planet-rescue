@@ -31,10 +31,11 @@ test("forest V1.1", async ({ page }, info) => {
   expect(assets.every((path) => path?.includes("/forest/v1.2/"))).toBe(true);
   await tap("前进一步");
   await tap("向左转");
-  await tap("调整第1条指令顺序");
-  await tap("移动到第2条");
+  const names = page.locator(".instruction-name");
+  await names.first().tap();
+  await names.nth(1).tap();
   await expect(page.locator(".instruction-row").first()).toContainText(
-    "向左转",
+    "前进一步",
   );
   await tap("删除第2条指令");
   await expect(page.locator(".instruction-row")).toHaveCount(1);

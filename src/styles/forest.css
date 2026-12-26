@@ -199,19 +199,6 @@
     margin-block: 0.46cqw;
   }
 
-  .workkit .instruction-row .instruction-name {
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .workkit .instruction-name[aria-pressed="true"] {
-    color: #00518f;
-    outline: 3px dashed #007dcc;
-    border-radius: 0.6cqw;
-  }
-  .workkit .instruction-name:focus-visible {
-    outline: 3px solid orange;
-  }
-
   .workkit .editor:has(.execution-trace) {
     gap: 0.32cqw;
   }
@@ -222,9 +209,6 @@
 
   .workkit .dialogue .operation-feedback {
     color: #932700;
-  }
-  .workkit .editor .program-list li:has([aria-pressed="true"]) {
-    background: #d8f5ff;
   }
 
   .workkit .workspace-actions {
