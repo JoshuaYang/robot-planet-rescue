@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { GameProgress, LevelId } from "../domain/model";
+import { availableEnergy, type Flight } from "../domain/flight";
 import { canEnter } from "../domain/classroom";
 import { levelOrder, levels } from "../levels/catalog";
 import { assetUrl } from "../resources/catalog";
 import UiIcon from "./UiIcon.vue";
 
-const props = defineProps<{ progress: GameProgress }>();
-defineEmits<{ back: []; enter: [LevelId] }>();
+const props = defineProps<{ progress: GameProgress; flight: Flight }>();
+defineEmits<{ back: []; enter: [LevelId]; openFlight: [] }>();
+const flightReady = computed(
+  () => availableEnergy(props.progress.earnedGems, props.flight).length === 5,
+);
 const focus = computed(() =>
   levelOrder.find(
     (id) => !props.progress.results[id] && canEnter(props.progress, id),
@@ -100,9 +104,17 @@ function label(id: LevelId) {
             <img :src="assetUrl('spaceship/spaceship.png')" alt="" />
           </div>
           <strong>救援飞船基地</strong>
-          <span>{{
-            progress.earnedGems.length === 5 ? "五颗宝石已集齐" : "等待能量宝石"
-          }}</span>
+          <button
+            v-if="flightReady"
+            class="course-button gold"
+            type="button"
+            @click="$emit('openFlight')"
+          >
+            <UiIcon name="launch" />{{
+              flight.phase === "success" ? "查看救援成果" : "进入飞船基地"
+            }}
+          </button>
+          <span v-else>等待能量宝石</span>
         </div>
       </div>
       <div class="course-dialogue map-dialogue">

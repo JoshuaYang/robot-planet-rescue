@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
+import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
 import { assetUrl } from "../resources/catalog";
 
@@ -12,13 +13,15 @@ defineProps<{
 }>();
 defineEmits<{ back: []; retry: []; advance: [] }>();
 const dialog = ref<HTMLDialogElement>();
+const skipMotion = ref(false);
 onMounted(() => dialog.value?.showModal());
 </script>
 
 <template>
   <dialog
     ref="dialog"
-    class="reward"
+    class="reward reward-course"
+    :class="{ 'skip-reward-motion': skipMotion }"
     aria-labelledby="reward-title"
     @cancel.prevent="$emit('retry')"
   >
@@ -38,8 +41,12 @@ onMounted(() => dialog.value?.showModal());
       />
     </div>
     <h3>{{ level.badgeName }} · 能量宝石 {{ gems.length }}/5</h3>
+    <GemProgress :gems="gems" />
     <p>{{ level.recap }}</p>
     <div class="reward-actions">
+      <button v-if="!skipMotion" type="button" @click="skipMotion = true">
+        <UiIcon name="next" />跳过动画
+      </button>
       <button type="button" @click="$emit('back')">
         <UiIcon name="levels" />{{ classroomMap ? "返回任务地图" : "返回选关" }}
       </button>

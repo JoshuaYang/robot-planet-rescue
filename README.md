@@ -25,3 +25,5 @@ pnpm test:e2e
 - `design/` 保留原图、设计稿与归档，`public/assets/` 是正式派生资源，`scripts/` 保留加工脚本。
 
 第四阶段 A 正式入口为应用根路径，按「封面 → 小布对白 → 星球任务地图」进入课堂。独立验收入口为 `/?practice=1`，不写入课堂进度。[第四阶段 A 验收记录](docs/stage-04a.md)
+
+第四阶段 B 接通关卡奖励、飞船发射和集体荣誉。可在入口追加 `?demo=reward`、`?demo=launch` 或 `?demo=celebration` 分别验收，详见[交付记录](docs/stage-04b.md)。

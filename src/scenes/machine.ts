@@ -1,5 +1,22 @@
-export type Scene = "cover" | "story" | "map" | "ready" | "workspace";
-export type SceneEvent = "start" | "back" | "finishStory" | "enter" | "levels";
+export type Scene =
+  | "cover"
+  | "story"
+  | "map"
+  | "ready"
+  | "workspace"
+  | "launch"
+  | "celebration"
+  | "ended"
+  | "reward-preview";
+export type SceneEvent =
+  | "start"
+  | "back"
+  | "finishStory"
+  | "enter"
+  | "levels"
+  | "boardShip"
+  | "land"
+  | "endClass";
 
 export function transition(
   scene: Scene,
@@ -15,5 +32,11 @@ export function transition(
     return "workspace";
   if (scene === "workspace" && event === "levels")
     return practice ? "ready" : "map";
+  if (scene === "map" && event === "boardShip") return "launch";
+  if (scene === "launch" && event === "levels")
+    return practice ? "ready" : "map";
+  if (scene === "launch" && event === "land") return "celebration";
+  if (scene === "celebration" && event === "endClass") return "ended";
+  if (scene === "ended" && event === "back") return "cover";
   return scene;
 }

@@ -7,6 +7,9 @@ import { useSession } from "./stores/session";
 import UiIcon from "./components/UiIcon.vue";
 import OpeningStory from "./components/OpeningStory.vue";
 import MissionMap from "./components/MissionMap.vue";
+import ShipLaunch from "./components/ShipLaunch.vue";
+import RescueCelebration from "./components/RescueCelebration.vue";
+import RewardDialog from "./components/RewardDialog.vue";
 import GameWorkspace from "./components/GameWorkspace.vue";
 import {
   levels,
@@ -86,9 +89,38 @@ function advance() {
   <MissionMap
     v-else-if="session.scene === 'map'"
     :progress="session.progress"
+    :flight="session.flight"
+    @open-flight="session.openFlight"
     @back="navigate('back')"
     @enter="enter"
   />
+  <ShipLaunch
+    v-else-if="session.scene === 'launch'"
+    :flight="session.flight"
+    :earned="session.progress.earnedGems"
+    @back="navigate('levels')"
+    @install="session.equip"
+    @launch="session.launch"
+    @flight-event="session.flightEvent"
+  />
+  <RescueCelebration
+    v-else-if="session.scene === 'celebration' || session.scene === 'ended'"
+    :progress="session.progress"
+    :flight="session.flight"
+    :ended="session.scene === 'ended'"
+    @end="session.endClass"
+    @back="navigate('back')"
+  />
+  <main v-else-if="session.scene === 'reward-preview'" class="viewport">
+    <RewardDialog
+      :level="levels.training.basic"
+      :gems="session.progress.earnedGems"
+      classroom-map
+      @back="session.scene = 'map'"
+      @advance="session.scene = 'map'"
+      @retry="session.selectMission('training', 'teacher')"
+    />
+  </main>
   <main v-else class="viewport">
     <div class="stage" :style="{ '--stage-art': `url('${background}')` }">
       <section ref="content" class="content" aria-labelledby="scene-title">
