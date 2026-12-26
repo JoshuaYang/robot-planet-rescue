@@ -59,3 +59,29 @@ test("can skip the story without unlocking or awarding any mission", async ({
   await expect(page.getByText("能量宝石 0/5")).toBeVisible();
   await expect(page.getByRole("button", { name: /程序维修站/ })).toBeDisabled();
 });
+
+test("map hover keeps the gem above the single mission label", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await page.getByRole("button", { name: "跳过故事" }).tap();
+  const node = page.locator(".planet-stop.training");
+  await expect(page.locator(".stop-title > .stop-action")).toHaveCount(6);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const bounds = async () =>
+    node.evaluate((el) => {
+      const gem = el.querySelector(".planet-gem")!.getBoundingClientRect();
+      const title = el.querySelector(".stop-title")!.getBoundingClientRect();
+      return [gem.bottom, title.top];
+    });
+  const before = await bounds();
+  expect(before[0]!).toBeLessThan(before[1]!);
+  await node.hover();
+  expect(await bounds()).toEqual(before);
+  if (process.env.MISSION_CAPTURE)
+    await page.screenshot({
+      path: "design/review/mission-map-v2/hover.png",
+      animations: "disabled",
+    });
+});

@@ -20,6 +20,7 @@ import "./styles/course.css";
 import "./styles/teacher.css";
 import "./styles/forest.css";
 import "./styles/stage5.css";
+import "./styles/mission-map.css";
 
 const session = useSession();
 const active = computed(() => session.active);
@@ -65,8 +66,10 @@ onMounted(async () => {
       "backgrounds/launch-bg.webp",
       "spaceship/spaceship.png",
       "spaceship/launch-platform.png",
+      "mission-map/v2/sky.webp",
+      "mission-map/v2/base.webp",
       ...levelOrder.flatMap((id) => [
-        `backgrounds/${id}-bg.webp`,
+        `mission-map/v2/${id}.webp`,
         `gems/gems/${levels[id].basic.reward.gem}.png`,
       ]),
     ]);
@@ -128,6 +131,7 @@ function advance() {
       v-else-if="session.scene === 'map'"
       :progress="session.progress"
       :flight="session.flight"
+      @teacher="openTeacher"
       @open-flight="session.openFlight"
       @back="navigate('back')"
       @enter="enter"
@@ -225,7 +229,9 @@ function advance() {
     </main>
   </div>
   <TeacherEntry
-    v-if="!teacherOpen && session.scene !== 'workspace'"
+    v-if="
+      !teacherOpen && session.scene !== 'workspace' && session.scene !== 'map'
+    "
     fixed
     @open="openTeacher"
   />

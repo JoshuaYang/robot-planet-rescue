@@ -65,9 +65,13 @@ test("offline smart gate waits on red and opens on green with the same program",
     "2",
   );
   await expect(
-    page.getByRole("status").filter({ hasText: "否则分支" }),
+    page.getByRole("status").filter({ hasText: "如果红灯" }),
   ).toBeVisible();
+  const branches = page.locator(".branch-summary span");
+  await expect(branches).toHaveText(["如果红灯 · 2 条", "如果绿灯 · 0 条"]);
+  await expect(branches.first()).toHaveAttribute("aria-current", "true");
   await tap(page, "绿灯");
+  await expect(branches.last()).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("heading", { name: "绿灯的程序" })).toBeVisible();
   await expect(page.getByRole("list", { name: "内部指令" })).toHaveCount(0);
   for (let i = 0; i < 6; i++) await tap(page, "前进一步");

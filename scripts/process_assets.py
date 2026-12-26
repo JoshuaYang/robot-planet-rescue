@@ -246,6 +246,8 @@ register_light(index)
 register_foliage(index)
 from workspace_tiles import register_workspace
 register_workspace(index)
+from mission_map import register_mission_map
+register_mission_map(index)
 INDEX.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
 template=(ROOT/'scripts/asset-review.html').read_text()
 (OUT/'review.html').write_text(template.replace('__ASSET_DATA__',json.dumps({'art':records,'ship':ship})))

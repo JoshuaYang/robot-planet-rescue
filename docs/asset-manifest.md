@@ -111,3 +111,9 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 冻结版地图增量 V6
 
 [道具原图](../design/workspace/v6/props.png) 按行依次为机柜、能源罐、电路板，零件箱、齿轮、维修台，工业柜、故障设备、低金粒岩石。[维修站地砖](../design/workspace/v6/floors.png) 按行编号 0–3。运行 `python3 scripts/map_art.py` 独立生成 13 张 128×128 PNG 至 `public/assets/tiles/workspace/v6/` 并登记裁切框和 SHA-256。道具按透明边界居中缩放，常规最长边 99，故障设备 111。资源选择见 `src/resources/workspaceTiles.ts`，旧故障图请求由 `src/resources/catalog.ts` 映射，保留所有 V5 文件。
+
+## 星球任务地图 V2
+
+[七张原图](../design/mission-map/v2/) · [生成提示词与参考路径](../design/mission-map/v2/prompts.json) · [独立素材预览](../design/review/mission-map-v2/assets.jpg)
+
+星空 sky 为 RGB，training、forest、mine、checkpoint、workshop、base 为独立 RGBA 透明浮岛。基地空平台在页面叠加原版 spaceship/spaceship.png。母稿仅作视觉参考。执行 `python3 scripts/mission_map.py`，保留背景分辨率，按 Alpha 边界去除透明外边距，浮岛等比缩至 960×720 内，以质量 94 导出至 public/assets/mission-map/v2/。完整加工入口也包含此步骤。asset-index.json 的 missionMapV2 保存原图哈希，derivatives 登记资源路径、处理框、尺寸、锚点、字节数和哈希，构建自动加入离线缓存。

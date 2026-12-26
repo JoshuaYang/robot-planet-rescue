@@ -1,3 +1,4 @@
+import { mapSnapshot } from "./mission-snapshot";
 import { expect, test, type Page } from "@playwright/test";
 const tap = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).tap();
@@ -83,7 +84,11 @@ test("assistance and skips can enable a real launch without student awards, and 
   await expect(
     page.getByRole("button", { name: /迷宫森林.*已跳过/ }),
   ).toBeVisible();
-  await page.keyboard.press("Control+Shift+M");
+  await mapSnapshot(page, "assisted");
+  await tap(page, "教师控制");
+  await expect(panel(page)).toBeVisible();
+  await mapSnapshot(page, "teacher");
+
   await tap(page, "授权补能并进入结尾");
   await tap(page, "确认");
   await expect(
@@ -91,6 +96,13 @@ test("assistance and skips can enable a real launch without student awards, and 
   ).toBeVisible();
   await expect(page.getByText("教师补能", { exact: true })).toHaveCount(5);
   expect(await page.getByText("能量宝石 0/5").count()).toBe(1);
+  await tap(page, "返回任务地图");
+  await expect(
+    page.getByRole("button", { name: "进入飞船基地" }),
+  ).toBeEnabled();
+  await expect(page.getByText("能量宝石 0/5")).toBeVisible();
+  await mapSnapshot(page, "base");
+  await tap(page, "进入飞船基地");
   for (const name of ["指令", "顺序", "循环", "判断", "调试"])
     await page
       .getByRole("button", { name: new RegExp(`${name}能源 装入宝石`) })

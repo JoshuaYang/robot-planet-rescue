@@ -78,7 +78,7 @@ function describe(program: Program): string {
         item.kind === "repeat"
           ? `重复 ${item.count} 次（${describe(item.body)}）`
           : item.kind === "if"
-            ? `如果绿灯（${describe(item.then)}）；红灯（${describe(item.otherwise)}）`
+            ? `如果红灯（${describe(item.otherwise)}）；如果绿灯（${describe(item.then)}）`
             : commands[item.kind].label,
       )
       .join(" → ") || "不移动"

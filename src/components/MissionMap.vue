@@ -6,9 +6,13 @@ import { canEnter } from "../domain/classroom";
 import { levelOrder, levels } from "../levels/catalog";
 import { assetUrl } from "../resources/catalog";
 import UiIcon from "./UiIcon.vue";
+import TeacherEntry from "./TeacherEntry.vue";
+import GemProgress from "./workspace/GemProgress.vue";
+import RobotDialogue from "./workspace/RobotDialogue.vue";
 
 const props = defineProps<{ progress: GameProgress; flight: Flight }>();
-defineEmits<{ back: []; enter: [LevelId]; openFlight: [] }>();
+defineEmits<{ back: []; enter: [LevelId]; openFlight: []; teacher: [] }>();
+const art = (id: string) => assetUrl(`mission-map/v2/${id}.webp`);
 const flightReady = computed(
   () => availableEnergy(props.progress.earnedGems, props.flight).length === 5,
 );
@@ -19,24 +23,47 @@ const focus = computed(() =>
 );
 function label(id: LevelId) {
   const status = props.progress.results[id];
-  if (status === "completed") return "已完成 · 再玩一次";
-  if (status === "skipped") return "已跳过 · 可以补做";
-  if (status === "assisted") return "已演示 · 可以再试";
-  return canEnter(props.progress, id) ? "开始任务" : "未解锁";
+  if (status === "completed") return "✓ 已完成";
+  if (status === "skipped") return "已跳过";
+  if (status === "assisted") return "已演示";
+  return canEnter(props.progress, id) ? "开始" : "未解锁";
+}
+const message = computed(() => {
+  if (flightReady.value)
+    return props.progress.earnedGems.length === 5
+      ? "五颗能量宝石都找到了！我们去飞船基地吧！"
+      : "教师已补充能源，可以进入飞船基地啦！";
+  if (focus.value)
+    return `下一站：${levels[focus.value].basic.title}。我们出发吧！`;
+  return "还有宝石没找到，回到跳过或演示过的关卡再试试吧！";
+});
+// Coordinates follow the 960 × 540 master. The long lower arc bypasses the base.
+const paths = [
+  "M245 153 Q322 119 401 129",
+  "M558 129 Q640 119 717 154",
+  "M847 177 Q917 226 866 292",
+  "M766 349 C708 474 252 474 194 349",
+  "M235 333 Q304 380 391 322",
+];
+function routeState(i: number) {
+  const target = levelOrder[i + 1];
+  if (!target)
+    return props.flight.phase === "success"
+      ? "done"
+      : flightReady.value
+        ? "open"
+        : "locked";
+  const result = props.progress.results[target];
+  if (result) return result === "completed" ? "done" : "passed";
+  return canEnter(props.progress, target) ? "open" : "locked";
 }
 </script>
-
 <template>
   <main class="viewport">
-    <div
-      class="course-stage mission-stage"
-      :style="{
-        '--course-art': `url('${assetUrl('backgrounds/planet-bg.webp')}')`,
-      }"
-    >
-      <header class="map-top">
+    <div class="mission-stage workkit">
+      <img class="planet-sky" :src="art('sky')" alt="" />
+      <header class="planet-header">
         <button
-          type="button"
           class="course-button"
           aria-label="返回封面"
           @click="$emit('back')"
@@ -44,94 +71,118 @@ function label(id: LevelId) {
           <UiIcon name="back" />
         </button>
         <h1>星球任务地图</h1>
-        <div
-          class="map-gems"
-          :aria-label="`能量宝石 ${progress.earnedGems.length}/5`"
-        >
-          <strong>能量宝石 {{ progress.earnedGems.length }}/5</strong>
-          <img
-            v-for="id in levelOrder"
-            :key="id"
-            :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
-            alt=""
-            :class="{
-              missing: !progress.earnedGems.includes(
-                levels[id].basic.reward.gem,
-              ),
-            }"
-          />
-        </div>
+        <GemProgress :gems="progress.earnedGems" />
       </header>
-      <div class="mission-orbit">
-        <svg
-          viewBox="0 0 1000 470"
-          preserveAspectRatio="none"
-          class="mission-path"
-          aria-hidden="true"
-        >
+      <svg class="planet-routes" viewBox="0 0 960 540" aria-hidden="true">
+        <g v-for="(d, i) in paths" :key="d" :class="routeState(i)">
+          <path :d="d" />
+          <path v-if="routeState(i) === 'open'" class="stream" :d="d" />
           <path
-            d="M142 140 Q330 60 505 70 Q705 55 855 140 Q940 215 855 345 Q700 430 505 347 Q335 435 145 345"
+            class="direction"
+            d="M-5 -6 L3 0 -5 6"
+            :transform="
+              [
+                'translate(322 131) rotate(-9)',
+                'translate(638 131) rotate(9)',
+                'translate(880 235) rotate(85)',
+                'translate(480 443) rotate(180)',
+                'translate(310 352) rotate(-3)',
+              ][i]
+            "
           />
-        </svg>
-        <button
-          v-for="(id, index) in levelOrder"
-          :key="id"
-          type="button"
-          :class="['mission-node', id, { 'current-mission': id === focus }]"
-          :disabled="!canEnter(progress, id)"
-          @click="$emit('enter', id)"
+        </g>
+      </svg>
+      <button
+        v-for="(id, i) in levelOrder"
+        :key="id"
+        :class="[
+          'planet-stop',
+          id,
+          {
+            current: focus === id,
+            complete: progress.results[id] === 'completed',
+          },
+        ]"
+        :disabled="!canEnter(progress, id)"
+        @click="$emit('enter', id)"
+      >
+        <span class="island-art" :style="{ animationDelay: -i * 0.85 + 's' }"
+          ><img :src="art(id)" alt=""
+        /></span>
+        <img
+          class="planet-gem"
+          :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+          alt=""
+        />
+        <span class="stop-title"
+          ><span>{{ i + 1 }} {{ levels[id].basic.title }}</span>
+          <span class="stop-action"
+            ><svg
+              v-if="!canEnter(progress, id)"
+              viewBox="0 0 20 22"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 10V7a5 5 0 0 1 10 0v3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <rect
+                x="1"
+                y="9"
+                width="18"
+                height="13"
+                rx="3"
+                fill="currentColor"
+              />
+              <path d="M10 13v5" stroke="#154577" stroke-width="3" /></svg
+            ><UiIcon v-else-if="id === focus" name="play" />{{
+              label(id)
+            }}</span
+          ></span
         >
-          <span
-            class="mission-island"
-            :style="{
-              '--island-art': `url('${assetUrl(`backgrounds/${id}-bg.webp`)}')`,
-            }"
-          >
-            <img
-              :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
-              alt=""
-            />
-          </span>
-          <span class="mission-name"
-            ><b>{{ index + 1 }}</b
-            >{{ levels[id].basic.title }}</span
-          >
-          <span class="mission-state">{{ label(id) }}</span>
-        </button>
-        <div class="mission-base">
-          <div class="base-art">
-            <img :src="assetUrl('spaceship/launch-platform.png')" alt="" />
-            <img :src="assetUrl('spaceship/spaceship.png')" alt="" />
-          </div>
-          <strong>救援飞船基地</strong>
-          <button
-            v-if="flightReady"
-            class="course-button gold"
-            type="button"
-            @click="$emit('openFlight')"
-          >
-            <UiIcon name="launch" />{{
-              flight.phase === "success" ? "查看救援成果" : "进入飞船基地"
-            }}
-          </button>
-          <span v-else>等待能量宝石</span>
-        </div>
-      </div>
-      <div class="course-dialogue map-dialogue">
-        <img :src="assetUrl('characters/portraits/avatar-happy.png')" alt="" />
-        <div>
-          <strong>小布</strong>
-          <p>
-            {{
-              focus
-                ? `下一站：${levels[focus].basic.title}。我们出发吧！`
-                : progress.earnedGems.length === 5
-                  ? "五颗能量宝石都找到了！谢谢你们，小小程序员！"
-                  : "本轮任务告一段落。想补找宝石，可以返回对应区域。"
-            }}
-          </p>
-        </div>
-      </div>
+      </button>
+      <button
+        class="planet-stop hangar"
+        :class="{ current: flightReady }"
+        :disabled="!flightReady"
+        :aria-label="
+          flightReady
+            ? flight.phase === 'success'
+              ? '查看救援成果'
+              : '进入飞船基地'
+            : '救援飞船基地 等待能量宝石'
+        "
+        @click="$emit('openFlight')"
+      >
+        <span class="island-art"
+          ><img :src="art('base')" alt="" /><img
+            class="parked-ship"
+            :src="assetUrl('spaceship/spaceship.png')"
+            alt=""
+        /></span>
+        <span class="stop-title"
+          ><span>救援飞船基地</span>
+          <span class="stop-action"
+            ><UiIcon v-if="flightReady" name="launch" />{{
+              flightReady
+                ? flight.phase === "success"
+                  ? "查看成果"
+                  : "进入"
+                : "等待能量宝石"
+            }}</span
+          ></span
+        >
+      </button>
+      <footer class="play-footer">
+        <RobotDialogue
+          portrait="characters/portraits/avatar-happy.png"
+          feedback=""
+          :message="message"
+        />
+        <TeacherEntry @open="$emit('teacher')" />
+      </footer>
     </div>
   </main>
 </template>

@@ -159,142 +159,6 @@
   filter: grayscale(1);
   opacity: 0.55;
 }
-.mission-orbit {
-  position: relative;
-  min-height: 0;
-}
-.mission-path {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.mission-path path {
-  stroke: #c5faff;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 8 12;
-  fill: none;
-  filter: drop-shadow(0 0 4px #00bfff);
-}
-.mission-node,
-.mission-base {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  gap: 0.22em;
-  width: 23%;
-  padding: 0;
-  border: 0;
-  min-height: 0;
-  background: none;
-  color: #fff;
-  border-radius: 1em;
-  font-size: clamp(1rem, 1.42cqw, 1.9rem);
-}
-.mission-node:hover {
-  background: none;
-  filter: brightness(1.12);
-}
-.mission-node:disabled {
-  cursor: default;
-}
-.mission-node.training {
-  left: 3%;
-  top: 8%;
-  --region: #1683d7;
-}
-.mission-node.forest {
-  left: 38.5%;
-  top: 0;
-  --region: #248c4e;
-}
-.mission-node.mine {
-  right: 3%;
-  top: 8%;
-  --region: #b26a17;
-}
-.mission-node.checkpoint {
-  right: 2%;
-  top: 54%;
-  --region: #7751b1;
-}
-.mission-node.workshop {
-  left: 2%;
-  top: 54%;
-  --region: #b45c32;
-}
-.mission-island {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: min(7.9cqw, 140px);
-  background:
-    linear-gradient(transparent 55%, #092c51 98%),
-    var(--island-art) center/cover;
-  border: 3px solid color-mix(in srgb, var(--region), white 45%);
-  clip-path: polygon(5% 0, 95% 0, 100% 52%, 84% 93%, 49% 100%, 15% 91%, 0 52%);
-  border-radius: 30%;
-}
-.mission-island img {
-  width: 23%;
-  filter: drop-shadow(0 0 8px #faffec);
-}
-.mission-name,
-.mission-state,
-.mission-base strong,
-.mission-base > span {
-  display: block;
-  padding: 0.18em 0.65em;
-  border-radius: 2em;
-  border: 2px solid #94d9ff;
-  background: #0a3564;
-}
-.mission-name {
-  background: color-mix(in srgb, var(--region), #102858 56%);
-  white-space: nowrap;
-}
-.mission-name b {
-  padding-inline-end: 0.4em;
-  color: #e7f8ff;
-}
-.mission-state,
-.mission-base > span {
-  font-size: 0.74em;
-}
-.mission-node:disabled .mission-state {
-  background: #263d58;
-  color: #e2eaf5;
-}
-.current-mission .mission-state {
-  background: #ffd35c;
-  border-color: #fff1b4;
-  color: #34230a;
-  box-shadow: 0 0 0.55em #ffe77b;
-}
-.mission-base {
-  left: 36%;
-  top: 40%;
-  width: 28%;
-}
-.base-art {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 100%;
-  height: min(11cqw, 195px);
-}
-.base-art img {
-  position: absolute;
-  width: 96%;
-  bottom: 0;
-}
-.base-art img + img {
-  height: 110%;
-  width: auto;
-  bottom: 8%;
-}
 .map-dialogue {
   padding: 0.2em 0.75em;
 }
@@ -308,26 +172,6 @@
     aspect-ratio: auto;
     gap: 0.6rem;
     padding: 0.6rem;
-  }
-  .mission-orbit {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-  .mission-orbit .mission-node,
-  .mission-base {
-    position: static;
-    width: 100%;
-    font-size: 0.94rem;
-  }
-  .mission-path {
-    display: none;
-  }
-  .mission-island {
-    height: clamp(56px, 13vw, 100px);
-  }
-  .base-art {
-    height: clamp(56px, 13vw, 100px);
   }
   .map-top {
     flex-wrap: wrap;
@@ -377,11 +221,6 @@
 }
 .reward-course.skip-reward-motion .reward-art > img {
   animation: none;
-}
-.mission-base .course-button {
-  font-size: 0.75em;
-  min-height: 44px;
-  padding: 0.3em 0.7em;
 }
 .launch-layout {
   display: grid;

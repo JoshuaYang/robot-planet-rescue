@@ -179,10 +179,9 @@ const trace = computed(() => {
     ({ iteration, total }) => `循环第 ${iteration}/${total} 次`,
   );
   for (const branch of location.branches)
-    parts.push(branch === "then" ? "如果分支" : "否则分支");
+    parts.push(branch === "then" ? "如果绿灯" : "如果红灯");
   const decision = events.find((event) => event.type === "branch");
-  if (decision)
-    parts.push(decision.matched ? "条件成立 → 如果" : "条件不成立 → 否则");
+  if (decision) parts.push(decision.matched ? "如果绿灯" : "如果红灯");
   return parts.join(" · ");
 });
 const busy = computed(
@@ -372,12 +371,12 @@ watch(
           <template v-if="level.mode === 'program'">
             <div v-if="level.id === 'checkpoint'" class="branch-summary">
               <span
-                v-for="branch in ['then', 'otherwise'] as const"
+                v-for="branch in ['otherwise', 'then'] as const"
                 :key="branch"
                 :data-branch="branch"
                 :aria-current="signalBranch === branch ? 'true' : undefined"
               >
-                {{ branch === "then" ? "如果绿灯" : "否则红灯" }} ·
+                {{ branch === "then" ? "如果绿灯" : "如果红灯" }} ·
                 {{
                   state.program[0]?.kind === "if"
                     ? state.program[0][branch].length

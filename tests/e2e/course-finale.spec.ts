@@ -1,3 +1,4 @@
+import { mapSnapshot } from "./mission-snapshot";
 import { expect, test, type Page } from "@playwright/test";
 
 const tap = (page: Page, name: string) =>
@@ -26,6 +27,7 @@ test("finishes all five real missions and the full classroom finale", async ({
   await page.goto("./");
   await tap(page, "开始救援");
   await tap(page, "跳过故事");
+  await mapSnapshot(page, "0");
   const missions = [
     "指令训练基地",
     "迷宫森林",
@@ -85,7 +87,11 @@ test("finishes all five real missions and the full classroom finale", async ({
     await expect(
       page.getByText(`能量宝石 ${i + 1}/5`, { exact: true }),
     ).toBeVisible();
+    await mapSnapshot(page, String(i + 1));
   }
+  await expect(
+    page.getByRole("button", { name: "进入飞船基地" }),
+  ).toBeEnabled();
   await tap(page, "进入飞船基地");
   await expect(
     page.getByRole("button", { name: "启动救援飞船" }),

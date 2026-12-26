@@ -14,7 +14,7 @@ export const commands = {
   turnLeft: { label: "向左转" },
   turnRight: { label: "向右转" },
   repeat: { label: "重复执行" },
-  if: { label: "如果 / 否则" },
+  if: { label: "如果红灯 / 如果绿灯" },
   mine: { label: "挖矿" },
   wait: { label: "等待" },
   halt: { label: "停止程序" },

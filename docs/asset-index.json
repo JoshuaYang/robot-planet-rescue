@@ -7149,6 +7149,146 @@
         64,
         64
       ]
+    },
+    {
+      "path": "mission-map/v2/sky.webp",
+      "source": "design/mission-map/v2/sky.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 131954,
+      "sha256": "658e23cfb437cacfdc204ff662ff41111a180e370cdf5d1473a3c3a30666b97a",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        836,
+        470
+      ]
+    },
+    {
+      "path": "mission-map/v2/training.webp",
+      "source": "design/mission-map/v2/training.png",
+      "crop": [
+        0,
+        14,
+        1610,
+        976
+      ],
+      "width": 960,
+      "height": 574,
+      "bytes": 115604,
+      "sha256": "a765e682477c6b72cf521baf409e2a36d49285ffa4bfb6705c048d31c87e3e2e",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        287
+      ]
+    },
+    {
+      "path": "mission-map/v2/forest.webp",
+      "source": "design/mission-map/v2/forest.png",
+      "crop": [
+        0,
+        0,
+        1604,
+        977
+      ],
+      "width": 960,
+      "height": 585,
+      "bytes": 155042,
+      "sha256": "938776c1f45502aaf292289914fb54d0db16d4bc99cb9599ce13cb41507188eb",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        292
+      ]
+    },
+    {
+      "path": "mission-map/v2/mine.webp",
+      "source": "design/mission-map/v2/mine.png",
+      "crop": [
+        0,
+        5,
+        1601,
+        977
+      ],
+      "width": 960,
+      "height": 583,
+      "bytes": 145030,
+      "sha256": "555cb6c3368e0bd44d227283a138e6f0dc77014db13bf3218746f47c8829732c",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        291
+      ]
+    },
+    {
+      "path": "mission-map/v2/checkpoint.webp",
+      "source": "design/mission-map/v2/checkpoint.png",
+      "crop": [
+        0,
+        15,
+        1609,
+        977
+      ],
+      "width": 960,
+      "height": 574,
+      "bytes": 124694,
+      "sha256": "36539f14e13956f9280303b7682e7122b6ddf6fb76266fed0ddf46190c11ed09",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        287
+      ]
+    },
+    {
+      "path": "mission-map/v2/workshop.webp",
+      "source": "design/mission-map/v2/workshop.png",
+      "crop": [
+        0,
+        0,
+        1610,
+        977
+      ],
+      "width": 960,
+      "height": 583,
+      "bytes": 143646,
+      "sha256": "51c4e4a18facec9abd844f7e57a40ef7bfc8d33b56e0201c3c1481df06cc38dd",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        291
+      ]
+    },
+    {
+      "path": "mission-map/v2/base.webp",
+      "source": "design/mission-map/v2/base.png",
+      "crop": [
+        0,
+        17,
+        1590,
+        961
+      ],
+      "width": 960,
+      "height": 570,
+      "bytes": 124026,
+      "sha256": "57370e70f70642f2c2d2d4b40844ed2e8f8f4ff1b225ddc7aea574670965a0c8",
+      "status": "processed",
+      "statusDetail": "mission-map-v2",
+      "anchor": [
+        480,
+        285
+      ]
     }
   ],
   "configuration": {
@@ -7174,5 +7314,14 @@
   "workspaceV6": {
     "props.png": "09298b3d44e0efd17d942743e53d195a589ee1557d84a5d7f322a07a105a1406",
     "floors.png": "1e153e6b412d7d8dca5803a09b2843faf740736cf33b6b1ca5cc9f17d29fbb03"
+  },
+  "missionMapV2": {
+    "sky.png": "8174f757127d59d8788f9240c812f15eb719813dfad7ded2a39317100650eafe",
+    "training.png": "5d5ebb1ec6b432abe87bdf1e1b9480e84133a4b5742f60a259d44fd45ddd99c9",
+    "forest.png": "eebad017a2eaf2b2d5eee991fb9216fa5ca5c9e92b82ac6b4a61a2ea83ef5fbb",
+    "mine.png": "370a183df2e6f13da19ce77903fc69aa91b7c2347676d5a2a0f4d3c810ef6fc4",
+    "checkpoint.png": "b41872d4b62c3d854eae9707fd9ea9c5428753df11c5626debc4c725638ae5eb",
+    "workshop.png": "6170d9960b88c23072f43826711a594eea43a389186f0f4486bc40b516ff1646",
+    "base.png": "0c58b4d05a0e14f4c254e1776b687df3fed2049862a8e95894e4de8e4c2a8d61"
   }
 }
