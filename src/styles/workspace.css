@@ -125,7 +125,7 @@
   padding: 0.45em 0.6em;
   box-shadow: 0 2px 0 #082c58;
 }
-.workspace button:not(:disabled):hover,
+.workspace:not(:where(.workkit)) button:not(:disabled):hover,
 .reward button:hover {
   filter: brightness(1.14);
 }
@@ -443,7 +443,8 @@
     0 2px 0 #082c58;
   text-shadow: 0 1px 1px #052143;
 }
-.workspace button:not(:disabled):not([aria-disabled="true"]):hover,
+.workspace:not(:where(.workkit))
+  button:not(:disabled):not([aria-disabled="true"]):hover,
 .reward button:hover,
 .workspace select:hover {
   background: linear-gradient(#1e6eaa, #093867);
@@ -462,7 +463,7 @@
 .reward .primary {
   background: linear-gradient(#298544, #165624);
 }
-.workspace .primary:not(:disabled):hover,
+.workspace:not(:where(.workkit)) .primary:not(:disabled):hover,
 .reward .primary:hover {
   background: linear-gradient(#297a3d, #123f20);
 }
@@ -499,7 +500,7 @@
     inset 0 1px 0 #ffd0d48a,
     0 2px 0 #591324;
 }
-.workspace .danger-action:not(:disabled):hover {
+.workspace:not(:where(.workkit)) .danger-action:not(:disabled):hover {
   color: #fff;
   background: linear-gradient(#a72c42, #661829);
 }

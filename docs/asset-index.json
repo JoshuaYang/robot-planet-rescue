@@ -5333,10 +5333,777 @@
       "sha256": "dc1ad98f416d2c625eebed6f91cdaf6be2bd23a14077cca69b77256958a4cc8c",
       "status": "processed",
       "statusDetail": "review-glow-edge"
+    },
+    {
+      "path": "tiles/forest/v1.1/bush-a.png",
+      "source": "design/forest/v1.1/shrubs.png",
+      "crop": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 26927,
+      "sha256": "038157a825845d70f27ef113cb7718c70861d0beb63931739eebaf4875ac776e",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/bush-b.png",
+      "source": "design/forest/v1.1/shrubs.png",
+      "crop": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 24815,
+      "sha256": "c0c78d5f2725772009feba07e569797b634e1ae74120e0e628130c3a22a04aba",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/bush-c.png",
+      "source": "design/forest/v1.1/shrubs.png",
+      "crop": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 23748,
+      "sha256": "4105de3d1d20584f32829dc048ebe159172bae64c01275f5a14d9dd61833230c",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/bush-d.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        944,
+        3,
+        1251,
+        311
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 32694,
+      "sha256": "2f1cca39c512258ae4c6e78d7f6f40083c53d45f6449de4590630b4893285f0e",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/flowers-a.png",
+      "source": "design/forest/v1.1/shrubs.png",
+      "crop": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 26230,
+      "sha256": "7c3ec396c822ece4e4cf12c1ec5afbd09d5d7fe9c0db3de958b696a6d9552f17",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/flowers-b.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        317,
+        317,
+        624,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 34214,
+      "sha256": "3a9c79b6e665d2e7b1230a91166b9a21d7a18219f4d465e52cd3431a9a5e45d3",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/tree-a.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        630,
+        317,
+        938,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 30318,
+      "sha256": "715298ee9d59429157b777e8a34d7229a1649be358d9f6dae912ac7bd52d800b",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/tree-b.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        944,
+        317,
+        1251,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 30515,
+      "sha256": "2f05b9a2de567e2c84e9b4230c777efbde88c064be462a82f88636d9875490d3",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/rock-a.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        3,
+        630,
+        311,
+        938
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 33537,
+      "sha256": "9a50462922e56f2024eda34f16345f858d268b3e2b1e1f40157b6b7180218831",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/rock-b.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        317,
+        630,
+        624,
+        938
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 34416,
+      "sha256": "c3e9c416402e04486d27f25cc4ae27ba01cebf3b41323f9adf52cba4529d6996",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-a.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        630,
+        630,
+        938,
+        938
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25669,
+      "sha256": "5f050258daa338ee437c1d1330a31189df65f7822f76661c16d05626bc786b66",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-b.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        944,
+        630,
+        1251,
+        938
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25707,
+      "sha256": "1ec244c610c7d874ca12220d1c43157381c85deb9c22c902fd49f84e568b3645",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-c.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        3,
+        944,
+        311,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25728,
+      "sha256": "fbe626406c409838d02315db2889a9716dcade1893f4cec45c51610d2e5f2e75",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-d.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        317,
+        944,
+        624,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25633,
+      "sha256": "fc17a279eb1803274718fcb6d2dc416b6e837052108995a8aa760c5456a3a56e",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-e.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        630,
+        944,
+        938,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25625,
+      "sha256": "0fe61c5e818274a887aa26a13e687e935ccfe3885bdf2abdb1598ee917cb54f6",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.1/grass-f.png",
+      "source": "design/forest/v1.1/atlas.png",
+      "crop": [
+        944,
+        944,
+        1251,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25489,
+      "sha256": "a635eec3d5145f5d1c403827e8fefd1ba2dbdc47c935a4d85d93aa275f73d653",
+      "status": "processed",
+      "statusDetail": "forest-v1.1",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/bush-a.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        3,
+        3,
+        311,
+        311
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 33029,
+      "sha256": "3eca28c362eddcdb82cabfe2bae24d87ac88348a76d1b93890c1ca42fa1e4cb2",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/bush-b.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        317,
+        3,
+        624,
+        311
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 33105,
+      "sha256": "c255e77d2381799ab0548b28fb1b5a57eb414ec5fc3712f3d58a47a509657e0b",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/bush-c.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        630,
+        3,
+        937,
+        311
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 32781,
+      "sha256": "63985a073a02fb5acce0e7b5972518dd7823279cf5a49d7babe503aafd82a64d",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/bush-d.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        943,
+        3,
+        1251,
+        311
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 32713,
+      "sha256": "1ce5a8349f9f2dd3cee0ec5caee260c95bc9ae998b9a6302d06078da087e9dd4",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/flowers-a.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        3,
+        317,
+        311,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 34245,
+      "sha256": "dc7aea8b44b4e99d18a1090faf161ba7c840136a24e2e2ddd8fcb2f7d80569ba",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/flowers-b.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        317,
+        317,
+        624,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 34214,
+      "sha256": "3a9c79b6e665d2e7b1230a91166b9a21d7a18219f4d465e52cd3431a9a5e45d3",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/tree-a.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        630,
+        317,
+        937,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 30312,
+      "sha256": "6ff3746a6cbd4d4fac57e46eb0ab6143aa5afc76ec9cbbac1c850f4f27b0e075",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/tree-b.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        943,
+        317,
+        1251,
+        624
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 30569,
+      "sha256": "c77b62198debf5cb2e44df7074c952d6aebef864139c23f69f1b52b3ad22c16d",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/rock-a.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        3,
+        630,
+        311,
+        937
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 33567,
+      "sha256": "ef30ff628174508289427366e62d8d92ed983dcbb83de91fd7ff3401b0b39302",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/rock-b.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        317,
+        630,
+        624,
+        937
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 34376,
+      "sha256": "73602ac190e79bb1493caa0882a4ee2cd96a6c2ccc1dc07f55f3c455ff229247",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-a.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        630,
+        630,
+        937,
+        937
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25698,
+      "sha256": "24db4f269796d8dbc0836472ea0058f0bbfc452531158247776faafa4f353dcb",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-b.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        943,
+        630,
+        1251,
+        937
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25704,
+      "sha256": "3c875bea37110ae61722877e5eec836faf6170f923080a35248a45aacb71c2d2",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-c.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        3,
+        943,
+        311,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25677,
+      "sha256": "692a95c4f2b816228ff500dc4f6579d0506e65a75c74ac5f1952b9e83cb74ece",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-d.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        317,
+        943,
+        624,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25634,
+      "sha256": "1a4ce929f1ba64de533339dcaabf6c917d4b7299293f3a2d13fa52a5fbcaad4f",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-e.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        630,
+        943,
+        937,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25675,
+      "sha256": "89ebed57d99dc020192c77a3bf05a839c00d0d5a179e304958ecd321b1b27176",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/grass-f.png",
+      "source": "design/forest/v1.2/atlas.png",
+      "crop": [
+        943,
+        943,
+        1251,
+        1251
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 25542,
+      "sha256": "339068d5e6fca65049ac190facdc393448149e2c15e21080ba1860e15da8fa6e",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": true,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/sprig.png",
+      "source": "design/forest/v1.2/leaves.png",
+      "crop": [
+        0,
+        0,
+        652,
+        724
+      ],
+      "width": 192,
+      "height": 192,
+      "bytes": 23482,
+      "sha256": "f5bd40c31672976049a539d261986b2974270d664a96a734ce74d6b11452e741",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": null,
+      "anchor": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.2/foliage.png",
+      "source": "design/forest/v1.2/leaves.png",
+      "crop": [
+        652,
+        0,
+        2172,
+        724
+      ],
+      "width": 480,
+      "height": 232,
+      "bytes": 106952,
+      "sha256": "310ac96de53f714a557b2541ef67fea685a3e6949f4bd92bdcd0f09395b06c5c",
+      "status": "processed",
+      "statusDetail": "forest-v1.2",
+      "walkable": null,
+      "anchor": [
+        240,
+        116
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.3/sprig.png",
+      "source": "design/forest/v1.3/leaves.png",
+      "crop": [
+        69,
+        144,
+        481,
+        589
+      ],
+      "width": 237,
+      "height": 256,
+      "bytes": 61530,
+      "sha256": "00043ae0e35df6921460d1b98c0355264dea5a7dd55a730ebaf7bcf66d05287a",
+      "status": "processed",
+      "statusDetail": "forest-v1.3-decoration",
+      "walkable": null,
+      "anchor": [
+        118,
+        128
+      ]
+    },
+    {
+      "path": "tiles/forest/v1.3/foliage.png",
+      "source": "design/forest/v1.3/leaves.png",
+      "crop": [
+        1073,
+        120,
+        2122,
+        591
+      ],
+      "width": 540,
+      "height": 242,
+      "bytes": 129070,
+      "sha256": "484fd29c08bb504a05f10a93717752a8abf210997f9e157cf0943b41880e52b6",
+      "status": "processed",
+      "statusDetail": "forest-v1.3-decoration",
+      "walkable": null,
+      "anchor": [
+        270,
+        121
+      ]
     }
   ],
   "configuration": {
     "ship": "public/assets/spaceship/placement.json"
   },
-  "preview": "public/assets/review.html"
+  "preview": "public/assets/review.html",
+  "forestV11": {
+    "source": "design/forest/v1.1/atlas.png",
+    "sha256": "b761ffb0e55f9e4fb132e9355065f2affe40d77ec730aa65abc06ae3b4115ef1",
+    "shrubs": "design/forest/v1.1/shrubs.png",
+    "shrubsHash": "7db84b03ad476a10f45625e05120874a5a184dd5b48bbe183599e0cbf15df127",
+    "reference": "design/ui-mockups/v2/level-workspace-master.png"
+  },
+  "forestV12": {
+    "atlas.png": "137c3a0302b78dacc0d4861d6d678d57a77116c422f6454da23625089bb55075",
+    "leaves.png": "01fbb07ec9360eea7073a780a05d9fe3f6cd16cb76c05abf1cd2067e421d416c"
+  }
 }

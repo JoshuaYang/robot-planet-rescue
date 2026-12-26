@@ -18,6 +18,7 @@ import type { SceneEvent } from "./scenes/machine";
 import "./styles/workspace.css";
 import "./styles/course.css";
 import "./styles/teacher.css";
+import "./styles/forest.css";
 
 const session = useSession();
 const active = computed(() => session.active);
@@ -222,7 +223,13 @@ function advance() {
       </div>
     </main>
   </div>
-  <TeacherEntry v-if="!teacherOpen" fixed @open="openTeacher" />
+  <TeacherEntry
+    v-if="
+      !teacherOpen && !(session.scene === 'workspace' && active === 'forest')
+    "
+    fixed
+    @open="openTeacher"
+  />
   <p v-if="session.held && !teacherOpen" class="classroom-hold" role="status">
     课堂已暂停。点击「教师」恢复。
   </p>

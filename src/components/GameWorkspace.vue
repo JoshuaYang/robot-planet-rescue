@@ -5,15 +5,16 @@ import { appendAt } from "../domain/program";
 import type { Draft } from "../domain/session-record";
 import type { GemId, Instruction, Program, ProgramPath } from "../domain/model";
 import type { MovementCommand } from "../engine/executor";
-import {
-  commands,
-  levelOrder,
-  type PlayableDifficulty,
-  type TeachingLevel,
-} from "../levels/catalog";
+import { type PlayableDifficulty, type TeachingLevel } from "../levels/catalog";
 import { assetUrl, preloadImages } from "../resources/catalog";
+import RobotDialogue from "./workspace/RobotDialogue.vue";
+import RunControls from "./workspace/RunControls.vue";
+import PanelTitle from "./workspace/PanelTitle.vue";
+import CommandToolbox from "./workspace/CommandToolbox.vue";
+import WorkspaceHeader from "./workspace/WorkspaceHeader.vue";
 import ProgramList from "./ProgramList.vue";
 import GameBoard from "./GameBoard.vue";
+import TeacherEntry from "./TeacherEntry.vue";
 import UiIcon from "./UiIcon.vue";
 import RewardDialog from "./RewardDialog.vue";
 
@@ -111,10 +112,6 @@ watch(
   },
   { flush: "sync" },
 );
-const gemOrder = ["command", "sequence", "loop", "condition", "debug"] as const;
-const palette = props.level.allowedCommands
-  .filter((kind) => kind !== "repeat" && kind !== "if")
-  .map((kind) => [kind, commands[kind]] as const);
 const signalBranch = computed(() =>
   state.value.signals.main === "green" ? "then" : "otherwise",
 );
@@ -253,7 +250,14 @@ function add(kind: Instruction["kind"]) {
   const next = appendAt(state.value.program, guidedPath(state.value.program), {
     kind,
   });
-  if (next) edit(next);
+  if (next) {
+    edit(next);
+    if (props.level.id === "forest") {
+      void nextTick(() => {
+        if (list.value) list.value.scrollTop = list.value.scrollHeight;
+      });
+    }
+  }
 }
 function changeProgram(program: Program) {
   edit(program);
@@ -280,66 +284,30 @@ watch(
     :data-theme="level.id"
     @click.capture="blockedClick"
   >
-    <div class="workspace" :style="{ '--play-art': `url('${background}')` }">
-      <header class="play-header">
-        <nav class="level-nav" aria-label="关卡导航">
-          <button type="button" @click="emit('back')">
-            <UiIcon name="levels" />{{ classroomMap ? "任务地图" : "选关" }}
-          </button>
-          <div class="difficulty-controls" role="group" aria-label="练习难度">
-            <button
-              v-for="difficulty in ['basic', 'advanced'] as const"
-              :key="difficulty"
-              type="button"
-              :aria-pressed="level.difficulty === difficulty"
-              @click="emit('difficulty', difficulty)"
-            >
-              {{ difficulty === "basic" ? "基础" : "进阶" }}
-            </button>
-          </div>
-        </nav>
-        <div class="level-title">
-          <span
-            >第{{
-              ["一", "二", "三", "四", "五"][levelOrder.indexOf(level.id)]
-            }}关</span
-          >
-          <h1>{{ level.title }}</h1>
-        </div>
-        <div class="gem-progress" :aria-label="`能量宝石 ${gems.length}/5`">
-          <strong>能量宝石 {{ gems.length }}/5</strong>
-          <img
-            v-for="gem in gemOrder"
-            :key="gem"
-            :src="assetUrl(`gems/gems/${gem}.png`)"
-            alt=""
-            :class="{ unearned: !gems.includes(gem) }"
-          />
-        </div>
-      </header>
+    <div
+      class="workspace"
+      :class="{ workkit: level.id === 'forest' }"
+      :style="{ '--play-art': `url('${background}')` }"
+    >
+      <WorkspaceHeader
+        :level="level"
+        :gems="gems"
+        :classroom-map="classroomMap"
+        @back="emit('back')"
+        @difficulty="emit('difficulty', $event)"
+      />
 
       <div class="play-columns">
-        <aside class="play-panel toolbox" aria-labelledby="toolbox-title">
-          <h2 id="toolbox-title">指令工具箱</h2>
-          <button
-            v-for="[command, details] in palette"
-            :key="command"
-            class="command"
-            :aria-disabled="
-              busy ||
-              state.status === 'success' ||
-              (level.mode === 'immediate' && walking)
-            "
-            :data-active="
-              level.mode === 'immediate' && activeCommand === command
-            "
-            type="button"
-            @click="add(command)"
-          >
-            <UiIcon :name="command === 'mine' ? 'dig' : command" />{{
-              details.label
-            }}
-          </button>
+        <CommandToolbox
+          :level="level"
+          :disabled="
+            busy ||
+            state.status === 'success' ||
+            (level.mode === 'immediate' && walking)
+          "
+          :active-command="activeCommand"
+          @add="add"
+        >
           <template v-if="level.id === 'checkpoint'">
             <div class="signal-controls" role="group" aria-label="信号灯">
               <button
@@ -368,7 +336,7 @@ watch(
               </button>
             </div>
           </template>
-        </aside>
+        </CommandToolbox>
         <GameBoard
           :level="level"
           :state="state"
@@ -376,7 +344,10 @@ watch(
           :speed="speed"
         />
         <section class="play-panel editor" aria-labelledby="editor-title">
-          <h2 id="editor-title">
+          <PanelTitle
+            id="editor-title"
+            :icon="level.id === 'forest' ? 'list' : undefined"
+          >
             {{
               level.id === "checkpoint"
                 ? signalBranch === "then"
@@ -386,7 +357,7 @@ watch(
                   ? "我的程序"
                   : "训练任务"
             }}
-          </h2>
+          </PanelTitle>
           <template v-if="level.mode === 'program'">
             <div ref="list" class="program-list">
               <ProgramList
@@ -406,47 +377,16 @@ watch(
             <p v-if="trace" class="execution-trace" role="status">
               {{ trace }}
             </p>
-            <div class="run-controls">
-              <button
-                v-if="state.status === 'running'"
-                type="button"
-                class="primary"
-                @click="pause"
-              >
-                <UiIcon name="pause" />暂停
-              </button>
-              <button
-                v-else-if="state.status === 'paused'"
-                type="button"
-                class="primary"
-                @click="resume"
-              >
-                <UiIcon name="play" />继续
-              </button>
-              <button
-                v-else
-                type="button"
-                class="primary"
-                :aria-disabled="
-                  (!hasActions && state.signals.main !== 'red') ||
-                  state.status === 'success'
-                "
-                @click="run"
-              >
-                <UiIcon name="play" />运行程序
-              </button>
-              <button
-                type="button"
-                :aria-disabled="
-                  !hasActions ||
-                  walking ||
-                  !['idle', 'paused'].includes(state.status)
-                "
-                @click="step"
-              >
-                <UiIcon name="step" />单步
-              </button>
-            </div>
+            <RunControls
+              :status="state.status"
+              :has-actions="hasActions"
+              :walking="walking"
+              :red="state.signals.main === 'red'"
+              @run="run"
+              @pause="pause"
+              @resume="resume"
+              @step="step"
+            />
           </template>
           <template v-else>
             <div class="training-goal">
@@ -485,15 +425,15 @@ watch(
       </div>
 
       <footer class="play-footer">
-        <div class="dialogue">
-          <img :src="assetUrl(directionMarker)" alt="小布" />
-          <div aria-live="polite">
-            <strong>小布</strong>
-            <p :class="{ 'operation-feedback': feedback }">
-              {{ feedback || status }}
-            </p>
-          </div>
-        </div>
+        <RobotDialogue
+          :portrait="directionMarker"
+          :message="feedback || status"
+          :feedback="feedback"
+        />
+        <TeacherEntry
+          v-if="level.id === 'forest' && !rewardVisible"
+          @open="emit('teacher')"
+        />
       </footer>
     </div>
     <RewardDialog

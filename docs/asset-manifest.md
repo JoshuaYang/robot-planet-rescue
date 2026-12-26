@@ -87,3 +87,19 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 第二阶段界面修订
 
 从已归档的小布动作与头像母版新增三张原像素裁切 PNG，位于 `public/assets/characters/portraits/`。封面使用 `cover-wave.png`，对白使用 `avatar-happy.png` 与 `avatar-confused.png`。各图保留透明留白并登记在 JSON 索引。本次新增后共有 163 张派生图片，之前的 160 张哈希保持一致。
+
+## 第五阶段第二关 · V1.1 新增资源
+
+[工作区母稿](../design/ui-mockups/v2/level-workspace-master.png)是用户确认的视觉参考，仅供对照。独立生成的 [森林图集](../design/forest/v1.1/atlas.png) 和 [灌木图集](../design/forest/v1.1/shrubs.png) 均为 1254×1254，保留在 design/forest/v1.1/。原批次与历史归档继续单独统计。
+
+[森林 V1.1](../public/assets/tiles/forest/v1.1/) 共 16 张 128×128 正交 PNG，中心 (64,64)。四种灌木 bush-a…d、两种花丛 flowers-a…b、两种树 tree-a…b、两种岩石 rock-a…b 对应阻挡格。六种草地 grass-a…f 供通行格使用，起点和终点使用 grass-f 并独立叠加标记和宝石。逻辑通行性取自关卡配置。变体使用 [坐标映射](../src/resources/forest.ts)，不随机。
+
+使用 Pillow 执行 `python3 scripts/forest_tiles.py` 即可从独立图集复现切片及索引。完整加工脚本也调用同一注册函数。每张图的源路径、裁切框、锚点、文件大小、SHA-256 及状态见 [JSON](asset-index.json) 的 derivatives 与 forestV11。运行资源通过 assetUrl 和构建时离线清单解析，设计稿不参与运行渲染。
+
+### 迷宫森林 V1.2
+
+本轮按用户提供的第二张 4×4 独立瓦片表（design/forest/v1.2/atlas.png）重新派生 16 格 128×128 PNG。另生成独立透明装饰图集 leaves.png，输出标题三叶 sprig 和工具箱叶丛 foliage。运行路径 public/assets/tiles/forest/v1.2/，裁切与哈希见 asset-index.json。执行 python3 scripts/forest_tiles.py 可重建 V1.2。旧版保留，装饰不参与地图判定。
+
+### 森林装饰 V1.3
+
+独立生成透明图集 design/forest/v1.3/leaves.png。标题嫩芽 sprig 与工具箱叶丛 foliage 存于 public/assets/tiles/forest/v1.3/，切片位置及 SHA-256 见 asset-index.json。python3 scripts/forest_tiles.py 单独更新本版装饰。地图继续采用 V1.2 瓦片，树、石块和灌木按格宽 95.5% 居中显示。

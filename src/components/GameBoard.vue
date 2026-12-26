@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { Direction } from "../domain/model";
 import type { ExecutionState } from "../engine/executor";
 import type { TeachingLevel } from "../levels/catalog";
+import { forestTile } from "../resources/forest";
 import { assetUrl } from "../resources/catalog";
 
 const props = defineProps<{
@@ -70,13 +71,16 @@ const tiles = computed(() =>
       variants: [
         {
           src: assetUrl(
-            excavated
-              ? "tiles/mine/rock-floor.png"
-              : `tiles/${cell.tile.replace(".", "/")}.png`,
+            props.level.id === "forest"
+              ? forestTile(cell.tile, index, props.level.map.columns)
+              : excavated
+                ? "tiles/mine/rock-floor.png"
+                : `tiles/${cell.tile.replace(".", "/")}.png`,
           ),
           label: cell.ore ? (excavated ? "已挖矿石" : "可挖矿石") : "",
         },
       ],
+      terrain: cell.tile,
       scenery: cell.scenery,
       selected: 0,
       marker: "",
@@ -125,6 +129,7 @@ const gem = computed(() => assetUrl(`gems/gems/${props.level.reward.gem}.png`));
         v-for="(tile, index) in tiles"
         :key="index"
         class="tile-cell"
+        :data-terrain="level.id === 'forest' ? tile.terrain : undefined"
         :class="{ 'tile-scenery': tile.scenery }"
       >
         <img

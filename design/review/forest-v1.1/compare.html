@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>迷宫森林 V1.1 设计对照</title>
+<style>
+body{margin:1vw;background:#102844;color:white;font:18px system-ui}main{display:grid;grid-template-columns:1fr 1fr;gap:1vw}figure{margin:0}img{width:100%;display:block;margin-top:1em}select{font:inherit;padding:6px}a{color:#ccefff}
+</style>
+<main>
+<figure>V1.1 设计基准<a href="../../ui-mockups/v2/level-workspace-master.png"><img src="../../ui-mockups/v2/level-workspace-master.png" alt="正式母稿"></a></figure>
+<figure>Chrome 实拍 <select aria-label="运行状态">
+<option value="02a-four">四条指令</option><option value="01-basic">基础初始</option><option value="02-program">完整程序</option><option value="03-running">运行</option><option value="04-blocked">碰撞</option><option value="05-advanced">进阶</option><option value="06-teacher">教师</option>
+</select><a id="full" href="02a-four.png"><img id="live" src="02a-four.png" alt="运行截图"></a></figure>
+</main>
+<script>
+document.querySelector("select").onchange = event => {
+ document.getElementById("full").href = document.getElementById("live").src = event.target.value + ".png"
+}
+</script>
+</html>

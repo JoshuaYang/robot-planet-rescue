@@ -1,0 +1,533 @@
+/* V1.1 tokens are opt-in. All measurements follow the 16:9 stage. */
+.workkit {
+  --navy: #05316c;
+  --frame: #0a84cf;
+  --shine: inset 0 0 0 0.16cqw #ffffff90, inset 0 0.14cqw 0.15cqw white;
+  --lift: 0 0.23cqw 0 #005495, 0 0.4cqw 0.45cqw #034f8560;
+  --ocean: linear-gradient(#27b7ff, #0085e2 15%, #0064be 64%, #0056aa);
+  --deep: linear-gradient(170deg, #008be2, #005bb1 33%, #004386 85%);
+  --control: 4.65cqw;
+  --curve: 1.16cqw;
+  --caption: 1.45cqw;
+  --action: 1.85cqw;
+  --heading: 2.06cqw;
+}
+@media (min-width: 901px) {
+  .workspace.workkit {
+    padding: min(1.32vw, 2.35svh) min(1.84vw, 3.27svh) min(2.45vw, 4.35svh);
+    gap: min(1.7vw, 3.02svh);
+    grid-template-rows: 7.5% minmax(0, 1fr) 12.5%;
+    background: var(--play-art) center/cover;
+    font-family: var(--display-font);
+    --ink: var(--navy);
+  }
+  .workkit .play-header {
+    grid-template-columns: 23% 29% 1fr 25.2%;
+    gap: 1%;
+    padding: 0;
+  }
+  .workkit .level-nav,
+  .workkit .difficulty-controls {
+    gap: 0.45cqw;
+  }
+  .workkit .level-nav > button {
+    flex: 1.08;
+  }
+  .workkit button {
+    font: 900 var(--caption)/1.1 var(--display-font);
+    padding: 0 0.38em;
+    border: 0.12cqw solid #8ee7ff;
+    border-radius: 0.84cqw;
+    background: var(--ocean);
+    box-shadow: var(--shine), var(--lift);
+    text-shadow: 0 0.1em 0.09em #003367;
+    color: white;
+    min-height: 44px;
+    gap: 0.46em;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .workkit button:not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.08);
+  }
+  .workkit .difficulty-controls button[aria-pressed="true"] {
+    outline: 0.24cqw solid #ffda22;
+    outline-offset: -0.12cqw;
+  }
+  .workkit .level-title,
+  .workkit .gem-progress {
+    border: 0.16cqw solid #7adfff;
+    border-radius: 1.52cqw;
+    box-shadow:
+      var(--shine),
+      0 0.2cqw 0.25cqw #014a8190;
+    background: linear-gradient(161deg, #006fc2, #003674 66%, #00498c);
+    text-shadow: 0 0.1em 0.13em #00204d;
+    gap: 1.32cqw;
+    padding: 0 1.42cqw;
+  }
+  .workkit .level-title {
+    overflow: hidden;
+    position: relative;
+    padding-left: 2.45cqw;
+  }
+  .workkit .level-title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shine);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .workkit .level-title::after {
+    content: "";
+    position: absolute;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'%3E%3Cpath fill='%23279547' d='M80 73Q31 96 4 71Q27 31 80 73M92 70Q85 23 108 18Q110 57 92 70'/%3E%3Cpath fill='%234ec53b' d='M4 71Q30 31 80 73Q40 59 4 71M91 70Q39 48 52 2Q100 19 91 70'/%3E%3Cpath fill='%2385e53f' d='M52 2Q100 19 91 70Q84 34 52 2'/%3E%3C/svg%3E")
+      center/contain no-repeat;
+    pointer-events: none;
+    right: 0;
+    bottom: 0;
+    width: 4.35cqw;
+    height: 81%;
+  }
+  .workkit .level-title span {
+    font-size: 1.62cqw;
+    font-weight: 900;
+  }
+  .workkit .level-title h1 {
+    font-size: 2.55cqw;
+  }
+  .workkit .gem-progress {
+    grid-column: 4;
+    gap: 0.42cqw;
+    padding: 0 0.75cqw;
+    justify-content: space-between;
+  }
+  .workkit .gem-progress strong {
+    font-size: 1.47cqw;
+    color: #ffed49;
+  }
+  .workkit .gem-progress img {
+    width: 2.38cqw;
+    filter: drop-shadow(0 0.13em 0.1em #001c42);
+  }
+  .workkit .gem-progress .unearned {
+    filter: grayscale(1) brightness(0.76);
+    opacity: 0.87;
+  }
+  .workkit .play-columns {
+    grid-template-columns: 21% minmax(0, 1fr) 25.2%;
+    gap: 1.43cqw;
+  }
+  .workkit .play-panel,
+  .workkit .dialogue {
+    border: 0.24cqw solid #93e0ff;
+    background: linear-gradient(120deg, #ffffff, #e5f6ff 45%, #e4f7ff);
+    box-shadow:
+      inset 0 0 0 0.2cqw #fff,
+      inset 0 0 1.6cqw #76d8ff80,
+      0 0 0 0.13cqw var(--frame),
+      0 0.12cqw 0 #025d9c,
+      0 0.8cqw 0.7cqw #00377059;
+    border-radius: 2.55cqw;
+    padding: 0.8cqw;
+    gap: 0.9cqw;
+  }
+  .workkit .play-panel h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9cqw;
+    flex: none;
+    height: 4.1cqw;
+    font-size: var(--heading);
+    border-radius: 2cqw 2cqw 1.42cqw 1.42cqw;
+    background: var(--deep);
+    box-shadow:
+      inset 0 0.12cqw 0.14cqw #79ebff,
+      0 0.18cqw 0.24cqw #085ba53d;
+    text-shadow: 0 0.13em 0.08em #002d64;
+  }
+  .workkit h2 svg {
+    width: 2.85cqw;
+    filter: drop-shadow(0 0.14cqw 0.1cqw #001e65);
+  }
+  .workkit .toolbox {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 290'%3E%3Cpath fill='%23afe0f8' d='M0 290V94L54 115Q64 54 115 41Q163 30 148 92Q274 12 202 137Q292 114 326 203Q394 188 493 251Q568 138 631 199Q674 160 720 159V290Z'/%3E%3Cpath fill='%235bc253' d='M0 107Q74 127 37 236Q134 207 171 290H0Z'/%3E%3Cpath fill='%237cd649' d='M15 268Q46 147 119 165Q111 223 15 268'/%3E%3Cpath fill='%233caa67' d='M0 290Q75 189 144 231L117 277Q244 214 300 290Z'/%3E%3Cpath fill='%2369c950' d='M113 290Q158 206 226 226Q212 272 113 290M153 290Q262 216 300 290'/%3E%3C/svg%3E")
+        bottom center/100% auto no-repeat,
+      linear-gradient(#f6fcff, #d5f1ff);
+    background-clip: padding-box;
+    gap: 1.23cqw;
+  }
+  .workkit .command,
+  .workkit .workspace-actions button,
+  .workkit .run-controls button {
+    font-size: var(--action);
+    height: var(--control);
+    border-radius: var(--curve);
+    border: 0.14cqw solid #53cbff;
+    box-shadow:
+      inset 0 0.1cqw 0.08cqw white,
+      inset 0 0 0 0.22cqw #53ceffbb,
+      var(--lift);
+  }
+  .workkit .toolbox .command:not([aria-disabled="true"]) {
+    background: var(--ocean);
+  }
+  .workkit .command {
+    height: 5.26cqw;
+    font-size: 2cqw;
+    gap: 1.75cqw;
+    margin-inline: 0.24cqw;
+  }
+  .workkit .command:first-of-type {
+    margin-top: 0.54cqw;
+  }
+  .workkit .command .ui-icon {
+    width: 1.55em;
+    height: 1.55em;
+    stroke-width: 3.2;
+    filter: drop-shadow(0 0.09em 0.05em #032f71);
+  }
+
+  .workkit .play-columns {
+    margin-block: 0.46cqw;
+  }
+
+  .workkit .instruction-row .instruction-name {
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .workkit .instruction-name[aria-pressed="true"] {
+    color: #00518f;
+    outline: 3px dashed #007dcc;
+    border-radius: 0.6cqw;
+  }
+  .workkit .instruction-name:focus-visible {
+    outline: 3px solid orange;
+  }
+
+  .workkit .editor:has(.execution-trace) {
+    gap: 0.32cqw;
+  }
+  .workkit .editor .execution-trace {
+    font-size: 1.18cqw;
+    margin: 0;
+  }
+
+  .workkit .dialogue .operation-feedback {
+    color: #932700;
+  }
+  .workkit .editor .program-list li:has([aria-pressed="true"]) {
+    background: #d8f5ff;
+  }
+
+  .workkit .workspace-actions {
+    margin-bottom: 0.3cqw;
+  }
+  .workkit .level-title h1 {
+    white-space: nowrap;
+  }
+
+  .workkit .play-header .level-title {
+    align-items: center;
+  }
+
+  .workkit .program-list .instruction-row {
+    gap: 0;
+  }
+
+  .workkit .board .robot-sprite {
+    transform: scale(1.08);
+  }
+  .workkit .board .gem-piece {
+    z-index: 1;
+  }
+  .workkit .board .robot-piece {
+    z-index: 2;
+  }
+  .workkit .board [data-terrain="forest.start"]::after {
+    background: #00cb5650;
+  }
+
+  .workkit .board {
+    background: #a5dc25;
+    border-radius: 1.05vw;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 0.18vw #edffae,
+      0 0 0 0.41vw #71d949,
+      0 0 0 0.54vw #00836c,
+      0 0.12vw 0 0.52vw #036457,
+      0 0.52vw 0.66vw 0.42vw #00377059;
+  }
+  .workkit .tile-cell {
+    background: #a3dc22;
+    overflow: hidden;
+    border-radius: 0.18vw;
+  }
+  .workkit .tile {
+    filter: brightness(1.025) saturate(0.92);
+    clip-path: inset(1.2%);
+    transform: scale(1.028);
+  }
+  .workkit
+    .tile-cell:is(
+      [data-terrain="forest.bush"],
+      [data-terrain="forest.tree"],
+      [data-terrain="forest.rock"]
+    ) {
+    background: #bcf12e;
+  }
+  .workkit
+    .tile-cell:is(
+      [data-terrain="forest.bush"],
+      [data-terrain="forest.tree"],
+      [data-terrain="forest.rock"]
+    )
+    .tile {
+    clip-path: none;
+    transform: scale(0.955);
+    filter: brightness(1.09) saturate(0.87);
+    mask-image:
+      linear-gradient(to right, transparent, black 3% 97%, transparent),
+      linear-gradient(transparent, black 3% 97%, transparent);
+    mask-composite: intersect;
+  }
+  .workkit .tile-cell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.24vw;
+    box-shadow:
+      inset 0 0 0 0.055vw #64a91580,
+      inset 0.14vw 0.15vw 0.1vw #ffff9f77;
+  }
+  .workkit [data-terrain="forest.goal"] .tile {
+    filter: hue-rotate(-32deg) brightness(1.1);
+  }
+  .workkit .gem-piece img {
+    width: 71%;
+    filter: drop-shadow(0 0.16vw 0.15vw #3d5800);
+  }
+  .workkit .robot-piece:not(.walking)::before,
+  .workkit [data-terrain="forest.goal"]::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    z-index: 1;
+
+    border: 0.31vw solid white;
+    border-radius: 15%;
+    background: none;
+    mask:
+      linear-gradient(90deg, black 28%, transparent 28% 72%, black 72%)
+        intersect,
+      linear-gradient(black 28%, transparent 28% 72%, black 72%);
+    filter: drop-shadow(0 0.1vw 0.12vw #356f00);
+    pointer-events: none;
+  }
+  .workkit .board .facing {
+    width: 32%;
+    font-weight: 900;
+    font-size: 1.6vw;
+    z-index: 2;
+    background: #003b84;
+    box-shadow: 0 0.08vw 0.2vw #0005;
+  }
+  .workkit .editor {
+    gap: 0.56cqw;
+    padding-inline: 0.9cqw;
+  }
+  .workkit .program-list {
+    padding: 0.1cqw 0.15cqw 0.14cqw;
+    scrollbar-width: thin;
+  }
+  .workkit .instruction-list {
+    gap: 0.55cqw;
+  }
+  .workkit .program-list li {
+    background: linear-gradient(white, #e4f0f8);
+    border: 0.13cqw solid #b1cfe2;
+    box-shadow:
+      inset 0 0 0 0.11cqw white,
+      0 0.18cqw 0.15cqw #6e9db778;
+    padding: 0.18cqw 0.4cqw;
+    border-radius: 1.1cqw;
+  }
+  .workkit .instruction-row {
+    flex-wrap: nowrap;
+    height: 3.66cqw;
+  }
+  .workkit .instruction-name {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 1.1cqw;
+    font-size: 1.68cqw;
+    font-weight: 900;
+    padding-left: 0.85cqw;
+  }
+  .workkit .instruction-name b {
+    width: 2.25cqw;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .workkit .instruction-name svg {
+    width: 4cqw;
+    height: 3.2cqw;
+    padding: 0.33cqw;
+    background: var(--ocean);
+    border-radius: 0.75cqw;
+    color: white;
+    stroke-width: 3;
+    margin: 0;
+  }
+  .workkit .instruction-row .danger-action {
+    color: #ed3828;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    border: 0;
+    border-left: 0.15cqw solid #b5cddd;
+    border-radius: 0;
+    width: 4cqw;
+    font-size: 2cqw;
+  }
+  .workkit .instruction-row .danger-action:not([aria-disabled="true"]):hover {
+    color: #ce271c;
+    background: radial-gradient(
+      circle closest-side,
+      #ffd4c5 0%,
+      #ffede5 80%,
+      transparent 85%
+    );
+  }
+  .workkit .danger-action:not([aria-disabled="true"]):hover svg {
+    transform: rotate(-9deg) scale(1.12);
+    filter: drop-shadow(0 2px 1px #ac29182e);
+  }
+  .workkit .danger-action svg {
+    transition: transform 130ms ease-out;
+  }
+  .workkit .program-list li[aria-current="step"] {
+    background: #fff399;
+    border-color: #f19b00;
+    box-shadow: inset 0 0 0 0.1cqw #ffba00;
+  }
+  .workkit .run-controls {
+    gap: 0.65cqw;
+    grid-template-columns: 2fr 1fr;
+    margin-bottom: 0.4cqw;
+  }
+  .workkit .run-controls .primary {
+    background: linear-gradient(#98fc27, #40c507 30%, #008c05 90%);
+    border-color: #63ea10;
+    box-shadow:
+      inset 0 0.12cqw 0.1cqw white,
+      inset 0 0 0 0.22cqw #74ef1d,
+      0 0.25cqw 0 #007013,
+      0 0.4cqw 0.4cqw #08471666;
+    text-shadow: 0 0.12em 0.12em #005318;
+  }
+  .workkit .run-controls button:last-child {
+    background: linear-gradient(#fbffff, #a8daff);
+    color: var(--navy);
+    font-size: 1.6cqw;
+    text-shadow: 0 1px white;
+    border-color: white;
+    box-shadow:
+      inset 0 0 0 0.14cqw #6dc0f5,
+      0 0.24cqw 0 #4192ca;
+  }
+  .workkit .run-controls .primary[aria-disabled="true"] {
+    background: linear-gradient(#bceaa4, #62b747);
+    color: #12450c;
+    text-shadow: 0 1px white;
+    box-shadow:
+      inset 0 0 0 0.15cqw #d5ffbb,
+      0 0.24cqw 0 #45792f;
+  }
+  .workkit .run-controls button[aria-disabled="true"] {
+    filter: saturate(0.55);
+    cursor: default;
+  }
+  .workkit .run-controls .ui-icon {
+    fill: currentColor;
+  }
+  .workkit .dialogue {
+    margin-inline: 1cqw;
+    border-radius: 1.85cqw;
+    padding: 0 1.35cqw;
+    gap: 0.65cqw;
+    overflow: visible;
+  }
+  .workkit .dialogue img {
+    width: 7cqw;
+    flex-basis: 7cqw;
+    transform: scale(1.13);
+  }
+  .workkit .dialogue > div {
+    display: flex;
+    align-items: center;
+    gap: 1.8cqw;
+  }
+  .workkit .dialogue strong {
+    background: linear-gradient(#d4f3ff, #99dcff);
+    padding: 0.2em 0.5em;
+    border-radius: 2em;
+    white-space: nowrap;
+    font-size: 1.8cqw;
+  }
+  .workkit .dialogue p {
+    border-left: 0.16cqw solid #9fd9ff;
+    padding-left: 1.8cqw;
+    font-weight: 800;
+    font-size: 1.64cqw;
+    line-height: 1.35;
+  }
+  .workkit .play-footer {
+    grid-template-columns: minmax(0, 1fr) 10.5cqw;
+    gap: 1.15cqw;
+    margin-inline: 1cqw;
+  }
+  .workkit .play-footer .dialogue {
+    margin: 0;
+    min-width: 0;
+  }
+  .workkit .teacher-entry {
+    align-self: center;
+    height: 5.1cqw;
+    border-radius: 1.65cqw;
+    font-size: 1.75cqw;
+    --ocean: linear-gradient(#0da3ff, #0055ad 78%);
+  }
+  .workkit .program-list {
+    scrollbar-gutter: stable;
+    scroll-snap-type: y proximity;
+  }
+  .workkit .program-list li {
+    scroll-snap-align: start;
+  }
+  .workspace.workkit
+    :is(.workspace-actions, .difficulty-controls, .level-nav)
+    button:not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--ocean);
+    box-shadow: var(--shine), var(--lift);
+    color: white;
+    filter: brightness(1.08);
+  }
+}
+@media (max-width: 900px) {
+  .workkit .play-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .workkit .teacher-entry {
+    align-self: center;
+  }
+}
