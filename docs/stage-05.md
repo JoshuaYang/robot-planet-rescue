@@ -1,6 +1,12 @@
 # 第五阶段 · 五关统一视觉交付
 
-**状态：代码及浏览器自检完成，等待人工视觉验收。** 基准为本轮开始时的第二关运行版。正式课程用根路径，触控逐关验收可用 [本地 5173 选关](http://127.0.0.1:5173/?practice=1)。截图采用隔离练习入口，进度由每次会话实际操作产生。
+**五关统一 UI 已通过初步验收，地图微调后视觉冻结。**
+
+[冻结版地图对照](../design/review/frozen-maps.png)（左基础、右进阶） · [十张 Chrome 全屏截图](../design/review/frozen/)。构建后运行 `MAP_CAPTURE=1 npm run test:e2e -- map-freeze.spec.ts` 可复拍。第一、二关基础全图和进阶地图与上版逐像素一致，进阶全图差异仅位于左下角小布头像区域。第三关两题各保留三簇亮晶石，第四关设备只分布在深色禁行底板，第五关故障红叉与工业设备分开显示。
+
+## 初验版本记录
+
+基准为本轮开始时的第二关运行版。正式课程用根路径，触控逐关验收可用 [本地 5173 选关](http://127.0.0.1:5173/?practice=1)。截图采用隔离练习入口，进度由每次会话实际操作产生。
 
 [五关对照图](../design/review/stage5-comparison.png) · [24 张原始实拍](../design/review/stage5-screenshots.zip) · [图集与加工包](../design/review/stage5-art.zip) · [素材逐项表](../design/review/stage5-assets.csv)
 

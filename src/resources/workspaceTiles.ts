@@ -22,7 +22,18 @@ export function workspaceTile(
         (x + 2 * y + Math.floor(x / 2) + Math.floor(y / 2)) % 4
       ]!;
   }
-  if (scenery && (x + 3 * y) % 5 === 1)
-    name = theme === "checkpoint" ? "terminal" : "tools";
+  if (scenery && (x + 3 * y) % 5 === 1) {
+    const devices =
+      theme === "checkpoint"
+        ? ["server", "reactor", "circuit", "terminal"]
+        : ["parts", "gear", "repair", "locker"];
+    name = devices[(x + y + Math.floor(x / 5)) % devices.length]!;
+    if (name !== "terminal") return `tiles/workspace/v6/${theme}/${name}.png`;
+  }
+  if (
+    (theme === "mine" && name === "gravel") ||
+    (theme === "workshop" && !scenery && name.startsWith("floor-"))
+  )
+    return `tiles/workspace/v6/${theme}/${name}.png`;
   return kitPath(theme + "/" + name);
 }

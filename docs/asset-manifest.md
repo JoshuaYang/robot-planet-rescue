@@ -107,3 +107,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 第五阶段新增三张独立原图集、34 张运行资源及四套拼接预览。[生成提示词和处理记录](../design/workspace/v5/README.md)及[变更清单](../design/review/stage5-assets.csv)。128×128 等格，中心 (64,64)。任务晶体、灯门、维修机状态由运行时选择。docs/asset-index.json 的 workspaceV5 保存源哈希，derivatives 中 tiles/workspace/v5/ 记录切片。旧档案 39 张原图统计保留。构建自动加入离线缓存。
 
 第三至第五关装饰更新：独立透明原图集见 [ornaments-v1/atlas.png](../design/workspace/ornaments-v1/atlas.png)。每关各有一枚标题徽记和一张面板横向小景，运行文件位于 public/assets/ui/workspace/ornaments-v1/。素材索引记录裁区、尺寸和哈希。通过 python3 scripts/workspace_tiles.py 复现切片。
+
+## 冻结版地图增量 V6
+
+[道具原图](../design/workspace/v6/props.png) 按行依次为机柜、能源罐、电路板，零件箱、齿轮、维修台，工业柜、故障设备、低金粒岩石。[维修站地砖](../design/workspace/v6/floors.png) 按行编号 0–3。运行 `python3 scripts/map_art.py` 独立生成 13 张 128×128 PNG 至 `public/assets/tiles/workspace/v6/` 并登记裁切框和 SHA-256。道具按透明边界居中缩放，常规最长边 99，故障设备 111。资源选择见 `src/resources/workspaceTiles.ts`，旧故障图请求由 `src/resources/catalog.ts` 映射，保留所有 V5 文件。

@@ -59,6 +59,8 @@ def register_workspace(index):
     index["workspaceV5"] = {f.name:sha256(f.read_bytes()).hexdigest()
                             for f in (SOURCE/"props.png",SOURCE/"floors.png",lights)}
     register_ornaments(index)
+    from map_art import register_map_art
+    register_map_art(index)
     for level in LEVELS:
         board = Image.new("RGB",(1024,384))
         for i in range(24):

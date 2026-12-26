@@ -12,6 +12,8 @@ export function assetUrl(
   path: string,
   base = import.meta.env.BASE_URL,
 ): string {
+  if (path === "tiles/workspace/v5/workshop/machine-broken.png")
+    path = "tiles/workspace/v6/workshop/machine-broken.png";
   if (!assets.has(path)) throw new Error(`Unknown game asset: ${path}`);
   return `${base}assets/${path}`;
 }
