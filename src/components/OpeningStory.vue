@@ -61,28 +61,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
         alt=""
       />
       <div class="feet"></div>
-      <svg width="0" height="0" aria-hidden="true">
-        <defs>
-          <filter
-            id="story-detail"
-            primitiveUnits="objectBoundingBox"
-            color-interpolation-filters="sRGB"
-          >
-            <feGaussianBlur
-              in="SourceGraphic"
-              stdDeviation="0.0026"
-              result="soft"
-            />
-            <feComposite
-              in="SourceGraphic"
-              in2="soft"
-              operator="arithmetic"
-              k2="1.7"
-              k3="-0.7"
-            />
-          </filter>
-        </defs>
-      </svg>
+
       <img
         v-for="(pose, i) in poses"
         v-show="slide === i"
@@ -232,7 +211,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   height: 14%;
 }
 .sheet-pose {
-  filter: url(#story-detail);
+  filter: url(#bobo-detail);
 }
 .pose {
   left: 30.5%;

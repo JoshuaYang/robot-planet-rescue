@@ -64,10 +64,10 @@ const pose = computed(() =>
   !loading.value
     ? "story/v2/approval.webp"
     : ready.value
-      ? "characters/bobo-actions/celebrate.png"
+      ? "celebration/v2/cheer.webp"
       : charging.value
         ? "story/v2/think.webp"
-        : "story/v2/wave.webp",
+        : "course-cover/v2/bobo-wave-hd.webp",
 );
 const portrait = computed(() =>
   !loading.value
@@ -78,7 +78,7 @@ const portrait = computed(() =>
         ? "story/v2/face-thinking.webp"
         : "story/v2/face-happy.webp",
 );
-const gemUrl = (gem: GemId) => assetUrl(`gems/gems/${gem}.png`);
+const gemUrl = (gem: GemId) => assetUrl(`gems/v2/${gem}.png`);
 let motion: gsap.core.Timeline | undefined;
 
 function charge() {

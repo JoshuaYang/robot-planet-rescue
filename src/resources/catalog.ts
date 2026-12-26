@@ -5,7 +5,7 @@ export const assets = new Map(
 );
 export const shellArt = {
   background: "backgrounds/planet-bg.webp",
-  robot: "characters/portraits/cover-wave.png",
+  robot: "course-cover/v2/bobo-wave-hd.webp",
 } as const;
 
 export function assetUrl(
@@ -19,7 +19,7 @@ export function assetUrl(
 }
 
 export function rewardGemPath(gem: import("../domain/model").GemId) {
-  return gem === "loop" ? "reward/v2/loop.png" : `gems/gems/${gem}.png`;
+  return gem === "loop" ? "reward/v2/loop.png" : `gems/v2/${gem}.png`;
 }
 
 export function preloadImages(paths: readonly string[]) {

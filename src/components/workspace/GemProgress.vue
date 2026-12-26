@@ -10,7 +10,7 @@ const gemOrder = ["command", "sequence", "loop", "condition", "debug"] as const;
     <img
       v-for="gem in gemOrder"
       :key="gem"
-      :src="assetUrl(`gems/gems/${gem}.png`)"
+      :src="assetUrl(`gems/v2/${gem}.png`)"
       alt=""
       :class="{ unearned: !gems.includes(gem) }"
     />

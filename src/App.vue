@@ -114,7 +114,7 @@ onMounted(async () => {
       "mission-map/v2/base.webp",
       ...levelOrder.flatMap((id) => [
         `mission-map/v2/${id}.webp`,
-        `gems/gems/${levels[id].basic.reward.gem}.png`,
+        `gems/v2/${levels[id].basic.reward.gem}.png`,
       ]),
     ]);
 });
@@ -149,6 +149,28 @@ function advance() {
 </script>
 
 <template>
+  <svg style="position: absolute" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter
+        id="bobo-detail"
+        primitiveUnits="objectBoundingBox"
+        color-interpolation-filters="sRGB"
+      >
+        <feGaussianBlur
+          in="SourceGraphic"
+          stdDeviation="0.0026"
+          result="soft"
+        />
+        <feComposite
+          in="SourceGraphic"
+          in2="soft"
+          operator="arithmetic"
+          k2="1.7"
+          k3="-0.7"
+        />
+      </filter>
+    </defs>
+  </svg>
   <div :inert="teacherOpen" :class="{ 'classroom-held': teacherOpen }">
     <GameWorkspace
       v-if="session.scene === 'workspace'"
@@ -227,7 +249,7 @@ function advance() {
           <img
             v-for="(id, i) in levelOrder"
             :key="id"
-            :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+            :src="assetUrl(`gems/v2/${levels[id].basic.reward.gem}.png`)"
             alt=""
             :style="{ animationDelay: -i * 0.65 + 's' }"
           />

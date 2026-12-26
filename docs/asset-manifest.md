@@ -159,3 +159,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 关卡奖励展示图
 
 第三关中央宝石使用 `reward/v2/loop.png`，由 `scripts/process_assets.py` 按原宝石图集的透明间隔取出 406×406 区域，避开小图标左下方过窄的遮罩。五关奖励小布复用 `celebration/v2/cheer.webp`（403×405）。原图和其他场景的游戏图标保留。
+
+## 大屏宝石与小布
+
+`scripts/process_assets.py` 按原图 `design/originals/gems/gems.png` 的透明间隔分离五颗宝石，等比例输出至 `public/assets/gems/v2/`（512 × 512）。保留旧版小图。第三关奖励中央继续用 `reward/v2/loop.png`（406 × 406），保留已校准的尺寸。飞船基地和练习封面复用 `course-cover/v2/bobo-wave-hd.webp`，基地充满后复用 `celebration/v2/cheer.webp`。

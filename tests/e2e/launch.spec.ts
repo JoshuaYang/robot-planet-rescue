@@ -27,7 +27,9 @@ test("offline launch fills five aligned sockets, waits for a tap and lifts off v
   await page.reload();
   await expect(stage.locator(".meter")).toContainText("0/5");
   await expect(stage.locator(".ship-energy-gem")).toHaveCount(0);
+  const pilot = stage.locator(".pilot img");
   await capture("waiting");
+  await expect(pilot).toHaveJSProperty("naturalWidth", 1254);
   await tap("装入能量宝石");
   await expect(stage.locator(".action button")).toBeDisabled();
   await stage
@@ -45,6 +47,7 @@ test("offline launch fills five aligned sockets, waits for a tap and lifts off v
     );
   }
   await expect(stage.locator(".rack .loaded")).toHaveCount(5);
+  await expect(pilot).toHaveJSProperty("naturalWidth", 403);
   await expect(
     stage.getByText("能量充满啦！大家准备好一起倒计时了吗？"),
   ).toBeVisible();

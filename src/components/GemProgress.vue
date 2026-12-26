@@ -11,7 +11,7 @@ defineProps<{ gems: readonly GemId[] }>();
     <img
       v-for="gem in energyGems"
       :key="gem"
-      :src="assetUrl(`gems/gems/${gem}.png`)"
+      :src="assetUrl(`gems/v2/${gem}.png`)"
       :class="{ missing: !gems.includes(gem) }"
       alt=""
     />

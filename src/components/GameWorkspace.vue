@@ -427,7 +427,7 @@ watch(list, (container, _, cleanup) => {
             <div class="training-goal">
               <div class="target-preview">
                 <img
-                  :src="assetUrl('gems/gems/command.png')"
+                  :src="assetUrl('gems/v2/command.png')"
                   alt=""
                 />找到蓝色宝石
               </div>

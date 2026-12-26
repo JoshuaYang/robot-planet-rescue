@@ -113,7 +113,7 @@ function routeState(i: number) {
         /></span>
         <img
           class="planet-gem"
-          :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+          :src="assetUrl(`gems/v2/${levels[id].basic.reward.gem}.png`)"
           alt=""
         />
         <span class="stop-title"

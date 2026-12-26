@@ -29,7 +29,7 @@ const slotWidth = (size: number[]) =>
       )"
       :key="slot.gem"
       class="ship-energy-gem"
-      :src="assetUrl(`gems/gems/${slot.gem}.png`)"
+      :src="assetUrl(`gems/v2/${slot.gem}.png`)"
       alt=""
       :style="{
         ...coordinate(slot.center),

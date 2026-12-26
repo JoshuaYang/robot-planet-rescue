@@ -727,6 +727,11 @@
         "public/assets/gems/gems/loop.png",
         "public/assets/gems/gems/condition.png",
         "public/assets/gems/gems/debug.png",
+        "public/assets/gems/v2/command.png",
+        "public/assets/gems/v2/sequence.png",
+        "public/assets/gems/v2/loop.png",
+        "public/assets/gems/v2/condition.png",
+        "public/assets/gems/v2/debug.png",
         "public/assets/reward/v2/loop.png"
       ],
       "status": "processed"
@@ -5023,6 +5028,106 @@
       "sha256": "04f9816378390030e206400be8094b4f43ed6851b7f804aaa0ebca4d6d42ec97",
       "status": "processed",
       "scale": 0.49107142857142855
+    },
+    {
+      "path": "gems/v2/command.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        60,
+        166,
+        449,
+        590
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 183267,
+      "sha256": "5bfddbcbadbf21905b5b93780e368cc761db4a4cdc0ffcf26fcd80f189513b18",
+      "status": "processed",
+      "scale": 0.9821428571428571
+    },
+    {
+      "path": "gems/v2/sequence.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        467,
+        163,
+        865,
+        588
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 173973,
+      "sha256": "6b21b477e5ddc903a152267a9f15b4aa2e9939138a2a5c7f1e609bfcecfdcf3c",
+      "status": "processed",
+      "scale": 0.9821428571428571
+    },
+    {
+      "path": "gems/v2/loop.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        878,
+        163,
+        1274,
+        565
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 186681,
+      "sha256": "c5a428ca395731018aa4df2e932afe063a05af529eea061c81666284b2a6952f",
+      "status": "processed",
+      "scale": 0.9821428571428571
+    },
+    {
+      "path": "gems/v2/condition.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        1288,
+        152,
+        1690,
+        600
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 180242,
+      "sha256": "21376640bb42887272764407d2304d8f4c80bf22938698d13810917ae44fd748",
+      "status": "processed",
+      "scale": 0.9821428571428571
+    },
+    {
+      "path": "gems/v2/debug.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        1700,
+        162,
+        2118,
+        561
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "width": 512,
+      "height": 512,
+      "bytes": 178787,
+      "sha256": "c14661dbfc557fbaaf0efc82e9893beb6e6b24d7ea2f14a63b8aa604c2616f4c",
+      "status": "processed",
+      "scale": 0.9821428571428571
     },
     {
       "path": "reward/v2/loop.png",

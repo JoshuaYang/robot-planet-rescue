@@ -116,7 +116,7 @@
   width: 22.9%;
   left: 0.25%;
   top: 35.5%;
-  filter: drop-shadow(0 0.65cqw 0.35cqw #08275e55);
+  filter: url(#bobo-detail) drop-shadow(0 0.65cqw 0.35cqw #08275e55);
 }
 .victory .showcase {
   inset: 37.5% 12.5% auto 23.6%;

@@ -59,7 +59,7 @@ def prepared(im, box, threshold=64):
 
 
 def sheet(source, names, cols, rows, size, limit, baseline=False, fixed_scale=None, regions=None,
-          adjust=None, atlas=True):
+          adjust=None, atlas=True, output=None):
     image = load(source)
     regions = regions or boxes(image, cols, rows)
     if source in ('characters/bobo-actions', 'characters/bobo-expressions', 'props/items'):
@@ -74,7 +74,7 @@ def sheet(source, names, cols, rows, size, limit, baseline=False, fixed_scale=No
     atlas_image = Image.new('RGBA', (cols*size, rows*size))
     for i, (name, (im, box)) in enumerate(zip(names, cells)):
         sprite = place(im, (size,size), anchor, scale, baseline)
-        save(sprite, f'{source}/{name}.png', source, box, anchor, scale=scale)
+        save(sprite, f'{output or source}/{name}.png', source, box, anchor, scale=scale)
         atlas_image.alpha_composite(sprite, (i%cols*size, i//cols*size))
     if atlas:
         save(atlas_image, f'{source}/atlas.png', source, anchor=anchor,
@@ -169,8 +169,14 @@ def gem_mask(im, index):
 
 
 gem_regions=[(max(0,(i*144-30)*2172//720),0,min(2172,((i+1)*144+30)*2172//720),724) for i in range(5)]
-sheet('gems/gems',['command','sequence','loop','condition','debug'],5,1,256,220,
+gem_names = ['command','sequence','loop','condition','debug']
+sheet('gems/gems',gem_names,5,1,256,220,
       regions=gem_regions,adjust=gem_mask,atlas=False)
+
+# Transparent gutters isolate each silhouette without clipping the outline.
+gem_edges = [0, 458, 873, 1281, 1695, 2172]
+sheet('gems/gems', gem_names, 5, 1, 512, 440, atlas=False, output='gems/v2',
+      regions=[(a, 0, b, 724) for a, b in zip(gem_edges, gem_edges[1:])])
 
 # Reward display: the original sheet has transparent gutters on both sides of
 # the loop gem. Use the full cell without the small-sprite polygon mask.

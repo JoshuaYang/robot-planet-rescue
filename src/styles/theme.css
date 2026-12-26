@@ -135,6 +135,7 @@ h1:focus-visible {
 }
 .robot {
   justify-self: center;
+  transform: translate(1.2%, 0.6%) scale(1.05);
   width: min(100%, 27cqw, 440px);
   height: auto;
   object-fit: contain;

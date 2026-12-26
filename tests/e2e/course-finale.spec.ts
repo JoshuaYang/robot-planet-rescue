@@ -102,9 +102,12 @@ test("finishes all five real missions and the full classroom finale", async ({
       "naturalWidth",
       403,
     );
+    const prize = reward.locator(".prize");
+    await expect(prize).toHaveJSProperty(
+      "naturalWidth",
+      level.reward.gem === "loop" ? 406 : 512,
+    );
     if (level.reward.gem === "loop") {
-      const prize = reward.locator(".prize");
-      await expect(prize).toHaveJSProperty("naturalWidth", 406);
       const gemBox = (await prize.boundingBox())!;
       const panelBox = (await reward.locator(".panel").boundingBox())!;
       expect(

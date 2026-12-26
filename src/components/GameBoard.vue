@@ -138,7 +138,7 @@ const cheerArt = assetUrl("characters/bobo-actions/celebrate.png");
 const bumpArt = assetUrl("characters/bobo-actions/collision.png");
 const idleAtlas = assetUrl("characters/bobo-idle/atlas.png");
 const walkAtlas = assetUrl("characters/bobo-walk/atlas.png");
-const gem = computed(() => assetUrl(`gems/gems/${props.level.reward.gem}.png`));
+const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
 </script>
 
 <template>
