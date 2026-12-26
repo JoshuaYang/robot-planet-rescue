@@ -154,11 +154,6 @@
   box-shadow: 0 -0.5rem 1.4rem #0828455c;
   color: #412f14;
 }
-.reward .reward-teacher {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-}
 .finale-footer {
   padding-inline-end: max(6.7rem, 8cqw);
 }

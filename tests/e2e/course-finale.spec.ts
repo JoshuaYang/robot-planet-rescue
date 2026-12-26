@@ -1,3 +1,4 @@
+import { levels, levelOrder } from "../../src/levels/catalog";
 import { mapSnapshot } from "./mission-snapshot";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -25,6 +26,13 @@ test("finishes all five real missions and the full classroom finale", async ({
   test.setTimeout(60_000);
   await page.clock.install();
   await page.goto("./");
+  await expect
+    .poll(() =>
+      page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+    )
+    .toBe(true);
+  await page.context().setOffline(true);
+  await page.reload();
   await tap(page, "开始救援");
   await tap(page, "跳过故事");
   await mapSnapshot(page, "0");
@@ -79,23 +87,65 @@ test("finishes all five real missions and the full classroom finale", async ({
     await expect(
       reward.getByRole("heading", { name: "任务完成！" }),
     ).toBeVisible();
-    await expect(
-      reward.getByRole("heading", { name: new RegExp(`能量宝石 ${i + 1}/5`) }),
-    ).toBeVisible();
-    if (i === 0) await tap(page, "跳过动画");
+    const level = levels[levelOrder[i]!].basic;
+    await expect(reward.getByText(`能量宝石 ${i + 1}/5`)).toBeVisible();
+    await expect(reward.getByText(level.badgeName)).toBeVisible();
+    await expect(reward.locator(".recap")).toHaveText(level.recap);
+    await expect(reward.locator(".map-gems img:not(.missing)")).toHaveCount(
+      i + 1,
+    );
+    await reward
+      .locator("img")
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((image) => (image as HTMLImageElement).decode()),
+        ),
+      );
+    await expect(reward.getByText("跳过动画")).toHaveCount(0);
+    await expect(reward.locator(".prize")).toHaveAttribute(
+      "src",
+      new RegExp(level.reward.gem + "\\.png$"),
+    );
+    await expect(reward.locator(".medal")).toHaveAttribute(
+      "src",
+      new RegExp(level.reward.badge + "\\.png$"),
+    );
+    expect(
+      await reward.locator(".panel").evaluate((panel) =>
+        Array.from(panel.querySelectorAll("img, button, p, strong")).every(
+          (el) => {
+            const box = el.getBoundingClientRect(),
+              frame = panel.getBoundingClientRect();
+            return (
+              box.left >= frame.left &&
+              box.right <= frame.right &&
+              box.top >= frame.top &&
+              box.bottom <= frame.bottom &&
+              el.scrollWidth <= el.clientWidth + 1 &&
+              el.scrollHeight <= el.clientHeight + 1
+            );
+          },
+        ),
+      ),
+    ).toBe(true);
+    if (process.env.REWARD_CAPTURE)
+      await page.screenshot({
+        path: `design/review/reward-v2/${i + 1}-${level.id}.png`,
+        animations: "disabled",
+      });
     await tap(page, "继续救援");
+    if (i === 4) break;
     await expect(
       page.getByText(`能量宝石 ${i + 1}/5`, { exact: true }),
     ).toBeVisible();
     await mapSnapshot(page, String(i + 1));
   }
   await expect(
-    page.getByRole("button", { name: "进入飞船基地" }),
-  ).toBeEnabled();
-  await tap(page, "进入飞船基地");
-  await expect(
     page.getByRole("button", { name: "启动救援飞船" }),
   ).toBeDisabled();
+  await tap(page, "返回任务地图");
+  await mapSnapshot(page, "5");
+  await tap(page, "进入飞船基地");
   await equipAll(page);
   await expect(
     page.getByRole("progressbar", { name: "飞船能源" }),
@@ -124,7 +174,8 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
   await page.goto("./?demo=reward");
   await expect(page.getByRole("dialog")).toBeVisible();
   await tap(page, "跳过动画");
-  await expect(page.getByRole("dialog")).toHaveClass(/skip-reward-motion/);
+  await expect(page.getByText("跳过动画")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).not.toHaveClass(/playing/);
   await expect
     .poll(() =>
       page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
@@ -146,4 +197,28 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
   await expect(page.getByRole("button", { name: "继续上次救援" })).toHaveCount(
     0,
   );
+});
+
+test("reward navigation works with reduced motion and does not duplicate gems", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await tap(page, "开始救援");
+  await tap(page, "跳过故事");
+  await page.getByRole("button", { name: /指令训练基地/ }).tap();
+  const reward = page.getByRole("dialog", { name: "任务完成！" });
+  for (const action of ["重新挑战", "返回任务地图"]) {
+    for (let n = 0; n < 3; n++) await tap(page, forward);
+    await expect(reward).toBeVisible();
+    await expect(reward.getByText("跳过动画")).toHaveCount(0);
+    await expect(reward.locator(".map-gems")).toHaveText("能量宝石 1/5");
+    for (const button of await reward.locator(".choices button").all()) {
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+    await tap(page, action);
+    await expect(reward).toHaveCount(0);
+  }
+  await mapSnapshot(page, "1");
 });

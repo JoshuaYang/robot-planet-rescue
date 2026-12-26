@@ -131,3 +131,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 [构图母稿](../design/ui-mockups/v2/story-master.png) 仅供对照。四幕复用 course-cover/v2/background.webp、spaceship/launch-platform.png、spaceship/spaceship.png 和原版表情母图。背景生成提示沿用[封面记录](../design/course-cover/v2/prompts.json)，本轮无新增生成式图片或提示词。
 
 运行 `python3 scripts/story.py` 从原版 bobo-actions.png 提取 wave、surprise、think、approval 四个原尺寸透明区域，在 public/assets/story/v2 输出无损 WebP。裁切区域、脚底坐标与 SHA-256 见 asset-index.json。同一脚本按头部中心从 bobo-expressions.png 提取四张 424×376 的 face-*.webp，保留两耳、天线和表情装饰，检查透明边距。全量加工脚本注册这八项。警告与电流为 OpeningStory.vue 内联 SVG，由剧情状态控制，无外部依赖。
+
+## 关卡奖励弹窗 V2
+
+[设计参考](../design/ui-mockups/v2/reward-v2.png) 仅供对照。运行时复用 characters/bobo-actions/celebrate.png、gems/gems 与 badges/badges 中的五组既有索引项。边框、护角、彩屑、灯带、光芒与底座由 [RewardFrame.vue](../src/components/RewardFrame.vue) 内联 SVG 绘制，无新增运行图片或外部下载。

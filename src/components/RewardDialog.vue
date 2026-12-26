@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
+import RewardFrame from "./RewardFrame.vue";
 import TeacherEntry from "./TeacherEntry.vue";
 import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
@@ -13,58 +14,343 @@ defineProps<{
   classroomMap?: boolean;
 }>();
 defineEmits<{ back: []; retry: []; advance: []; teacher: [] }>();
+const title = "任务完成！";
 const dialog = ref<HTMLDialogElement>();
-const skipMotion = ref(false);
+const colors: Record<GemId, string> = {
+  command: "蓝色",
+  sequence: "绿色",
+  loop: "黄色",
+  condition: "紫色",
+  debug: "橙色",
+};
+const playing = ref(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+const primary = ref<HTMLButtonElement>();
+function finishMotion() {
+  playing.value = false;
+  if (dialog.value?.querySelector(".skip:focus")) primary.value?.focus();
+}
 onMounted(() => dialog.value?.showModal());
 </script>
 
 <template>
   <dialog
     ref="dialog"
-    class="reward reward-course"
-    :class="{ 'skip-reward-motion': skipMotion }"
+    class="award"
+    :class="{ playing }"
     aria-labelledby="reward-title"
     @cancel.prevent="$emit('retry')"
   >
-    <TeacherEntry class="reward-teacher" @open="$emit('teacher')" />
-    <h2 id="reward-title">任务完成！</h2>
-    <div class="reward-art">
+    <section class="panel">
+      <RewardFrame />
+      <h2 id="reward-title">
+        <span aria-hidden="true">{{ title }}</span><span>{{ title }}</span>
+      </h2>
       <img
+        class="cheer"
         :src="assetUrl('characters/bobo-actions/celebrate.png')"
         alt="欢呼的小布"
       />
       <img
+        class="prize"
         :src="assetUrl(`gems/gems/${level.reward.gem}.png`)"
         alt="本关能量宝石"
       />
       <img
+        class="medal"
         :src="assetUrl(`badges/badges/${level.reward.badge}.png`)"
         :alt="level.badgeName"
       />
-    </div>
-    <h3>{{ level.badgeName }} · 能量宝石 {{ gems.length }}/5</h3>
-    <GemProgress :gems="gems" />
-    <p>{{ level.recap }}</p>
-    <div class="reward-actions">
-      <button v-if="!skipMotion" type="button" @click="skipMotion = true">
-        <UiIcon name="next" />跳过动画
+      <strong class="gem-name">{{ colors[level.reward.gem] }}能量宝石</strong>
+      <strong class="badge-name">{{ level.badgeName }}</strong>
+      <GemProgress :gems="gems" />
+      <p class="recap" @animationend.self="finishMotion">{{ level.recap }}</p>
+      <button v-if="playing" type="button" class="skip" @click="finishMotion">
+        <UiIcon name="step" />跳过动画
       </button>
-      <button type="button" @click="$emit('back')">
-        <UiIcon name="levels" />{{ classroomMap ? "返回任务地图" : "返回选关" }}
-      </button>
-      <button type="button" @click="$emit('retry')">
-        <UiIcon name="reset" />重新挑战
-      </button>
-      <button type="button" class="primary" @click="$emit('advance')">
-        <UiIcon name="next" />
-        {{
-          classroomMap
-            ? "继续救援"
-            : level.id !== "workshop"
-              ? "继续下一关"
-              : "完成本次救援"
-        }}
-      </button>
-    </div>
+      <div class="choices">
+        <button type="button" @click="$emit('back')">
+          <UiIcon name="levels" />{{
+            classroomMap ? "返回任务地图" : "返回选关"
+          }}
+        </button>
+        <button type="button" @click="$emit('retry')">
+          <UiIcon name="reset" />重新挑战
+        </button>
+        <button
+          ref="primary"
+          type="button"
+          autofocus
+          class="primary"
+          @click="$emit('advance')"
+        >
+          <UiIcon name="next" />
+          {{
+            classroomMap
+              ? "继续救援"
+              : level.id !== "workshop"
+                ? "继续下一关"
+                : "完成本次救援"
+          }}
+        </button>
+      </div>
+    </section>
+    <TeacherEntry @open="$emit('teacher')" />
   </dialog>
 </template>
+<style scoped>
+.award {
+  width: min(100vw, 177.77778svh);
+  aspect-ratio: 16/9;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #052c69;
+  overflow: visible;
+  font-family: var(--display-font);
+  container-type: inline-size;
+}
+.award::backdrop {
+  background: #001638ba;
+}
+.panel {
+  position: absolute;
+  left: 18.5%;
+  top: 8.5%;
+  width: 63%;
+  height: 85.3333%;
+  isolation: isolate;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 3% 1.5%;
+  border-radius: 3cqw;
+  background: radial-gradient(
+    ellipse at 50% 33%,
+    white 15%,
+    #e5faff 49%,
+    #96deff
+  );
+  box-shadow:
+    inset 0 0 3cqw #0094edaa,
+    0 0.9cqw 2cqw #001040aa;
+}
+.panel > * {
+  position: absolute;
+}
+.award-frame {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+h2 {
+  inset: 6.7% 0 auto;
+  margin: 0;
+  text-align: center;
+  font: 1000 6.05cqw/1.08 var(--display-font);
+  letter-spacing: 0.025em;
+  filter: drop-shadow(0 0.42cqw #8e2900)
+    drop-shadow(0 0.25cqw 0.25cqw #ffb31c88);
+}
+h2 span {
+  display: block;
+  padding-left: 0.49em;
+}
+h2 span:first-child {
+  position: absolute;
+  inset: 0;
+  color: #8f3200;
+  -webkit-text-stroke: 0.68cqw #8f3200;
+}
+h2 span:last-child {
+  position: relative;
+  background: linear-gradient(#fff 6%, #fffba9 30%, #ffdf24 56%, #ffae00 95%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.08cqw #ffdf47;
+}
+.panel img {
+  object-fit: contain;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.cheer {
+  width: 28%;
+  top: 18.2%;
+  left: 9.1%;
+}
+.prize {
+  width: 22.4%;
+  top: 19.6%;
+  left: 38.8%;
+  filter: drop-shadow(0 0.3cqw 0.35cqw #ffd921);
+}
+.medal {
+  width: 21%;
+  left: 66%;
+  top: 23.2%;
+}
+.panel strong,
+.panel .map-gems {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  background: linear-gradient(#027aca, #004385 55%, #003575);
+  border: 0.18cqw solid #64d5ff;
+  border-radius: 4cqw;
+  box-shadow:
+    inset 0 0.12cqw 0.25cqw #77dfff,
+    0 0.18cqw 0.25cqw #00519955;
+  color: white;
+  text-shadow: 0 0.11cqw 0.16cqw #002056;
+}
+.panel strong {
+  top: 50.5%;
+  height: 6.7%;
+  font-size: 1.62cqw;
+  font-weight: 900;
+}
+.gem-name {
+  left: 38.7%;
+  width: 22.6%;
+}
+.badge-name {
+  left: 66%;
+  width: 21%;
+}
+.panel .map-gems {
+  top: 58.6%;
+  left: 15%;
+  width: 70%;
+  height: 10.4%;
+  margin: 0;
+  padding: 0;
+  gap: 0.48cqw;
+  color: #ffdf35;
+  font-size: 2.15cqw;
+}
+.map-gems :deep(img) {
+  width: 4.25cqw;
+  height: 4.25cqw;
+  object-fit: contain;
+}
+.map-gems :deep(.missing) {
+  filter: grayscale(1) brightness(0.86);
+  opacity: 1;
+}
+.recap {
+  inset: 71% 2.8% auto;
+  margin: 0;
+  height: 9.5%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 1.93cqw;
+  font-weight: 900;
+  line-height: 1.1;
+  border: 0.15cqw solid #69caff;
+  border-radius: 1.9cqw;
+  background: linear-gradient(#e0f9ff, #ade9ff 60%, #d5f4ff);
+  box-shadow: inset 0 0 0 0.15cqw white;
+}
+.choices {
+  inset: 83.6% 7.2% auto 4.3%;
+  height: 9.6%;
+  display: grid;
+  grid-template-columns: 32.3% 28% 32.3%;
+  column-gap: 1.3%;
+}
+.award .panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0;
+  color: white;
+  font: 900 1.8cqw/1 var(--display-font);
+  border: 0.18cqw solid #b4faff;
+  border-radius: 4cqw;
+  background: linear-gradient(#1fc5ff, #0078db 40%, #0046a0 80%, #006cca);
+  box-shadow:
+    var(--button-depth),
+    0 0 0 0.1cqw #008aff;
+  text-shadow: 0 0.1cqw 0.16cqw #032c73;
+  touch-action: manipulation;
+}
+.award .panel .primary {
+  position: relative;
+  left: 15%;
+  font-size: 2.2cqw;
+  color: #672400;
+  text-shadow: 0 0.12cqw #fff989;
+  background: linear-gradient(#fffda0, #ffdf25 40%, #ffb000 82%, #ffdb28);
+  border-color: #fffc98;
+  box-shadow:
+    var(--button-depth),
+    0 0 0 0.15cqw #ff9200,
+    0 0 1cqw #ffd83f;
+}
+.award .panel button:hover {
+  filter: brightness(1.09);
+}
+.award .panel button:active {
+  transform: translateY(0.12cqw);
+}
+.award .panel button:focus-visible {
+  outline: 0.28cqw solid #003b87;
+  outline-offset: 0.3cqw;
+}
+.award .panel .skip {
+  right: 5%;
+  top: 7%;
+  width: 15%;
+  height: 7%;
+  font-size: 1.22cqw;
+}
+.award .teacher-entry {
+  position: absolute;
+  bottom: 2%;
+  right: 2%;
+  font-size: 1.45cqw;
+  opacity: 0.72;
+}
+.playing h2,
+.playing .cheer,
+.playing .prize,
+.playing .gem-name,
+.playing .badge-name,
+.playing .medal,
+.playing .recap {
+  animation: reward-pop 0.42s cubic-bezier(0.22, 1.55, 0.46, 1) both;
+}
+.playing .cheer {
+  animation-delay: 0.15s;
+}
+.playing .gem-name,
+.playing .prize {
+  animation-delay: 0.35s;
+}
+.playing .badge-name,
+.playing .medal {
+  animation-delay: 0.57s;
+}
+.playing .recap {
+  animation-delay: 0.83s;
+}
+@keyframes reward-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.7cqw) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>

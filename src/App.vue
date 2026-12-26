@@ -95,7 +95,12 @@ function enter(id: PlayableLevel) {
 }
 
 function advance() {
-  if (!session.practice) return void navigate("levels");
+  if (!session.practice) {
+    session.send("levels");
+    // Reuse the map's energy check, including teacher-authorized energy.
+    if (active.value === "workshop") session.openFlight();
+    return;
+  }
   const next = levelOrder[levelOrder.indexOf(active.value) + 1];
   if (next) enter(next);
   else void navigate("levels");

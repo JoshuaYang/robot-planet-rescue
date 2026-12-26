@@ -37,7 +37,11 @@ test("training touch actions animate, give the blue reward once and continue to 
   await expect(reward).toHaveCount(0);
   await expect(page.getByRole("img", { name: "已获得宝石" })).toBeAttached();
   await expect(page.locator(".robot-cheer")).toBeVisible();
-  await expect(reward).toContainText("指令小达人 · 能量宝石 1/5");
+  await expect(reward).toContainText("指令小达人");
+  await reward.getByRole("button", { name: "跳过动画" }).tap();
+  await expect(reward.getByText("跳过动画")).toHaveCount(0);
+  await expect(reward.locator(".recap")).toHaveCSS("opacity", "1");
+  await expect(reward).toContainText("能量宝石 1/5");
   await reward.getByRole("button", { name: "重新挑战" }).tap();
   await expect(robot).toHaveAttribute("data-x", "1");
   for (let move = 0; move < 3; move++) await forward.tap();
@@ -103,10 +107,10 @@ test("forest keeps a failed program and supports touch editing, stepping, and re
     page.getByText("已暂停。可以单步检查，或继续运行。"),
   ).toBeVisible();
   await add("继续");
-  await expect(page.getByRole("dialog")).toContainText(
-    "路线规划师 · 能量宝石 1/5",
-    { timeout: 10_000 },
-  );
+  await expect(page.getByRole("dialog")).toContainText("路线规划师", {
+    timeout: 10_000,
+  });
+  await expect(page.getByRole("dialog")).toContainText("能量宝石 1/5");
 });
 
 test("advanced stages and workspace art are available offline", async ({

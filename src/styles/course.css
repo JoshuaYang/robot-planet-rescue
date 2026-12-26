@@ -121,38 +121,6 @@
   }
 }
 
-.reward-course {
-  border-color: #81d9ff;
-  background: #edfaff;
-}
-.reward-course h2 {
-  color: #6b3b04;
-  text-shadow: 0 2px #ffdc6d;
-}
-.reward-course .map-gems {
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto;
-  font-size: clamp(0.85rem, 1.6vw, 1.2rem);
-}
-.reward-course .reward-art > img {
-  animation: reward-reveal 0.65s ease-out both;
-}
-.reward-course .reward-art > img:nth-child(2) {
-  animation-delay: 0.12s;
-}
-.reward-course .reward-art > img:nth-child(3) {
-  animation-delay: 0.24s;
-}
-@keyframes reward-reveal {
-  from {
-    opacity: 0.55;
-    transform: translateY(10%) scale(0.86);
-  }
-}
-.reward-course.skip-reward-motion .reward-art > img {
-  animation: none;
-}
 .launch-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -394,7 +362,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reward-course .reward-art > img,
   .launch-ship.lifting,
   .ship-energy-gem {
     animation: none;

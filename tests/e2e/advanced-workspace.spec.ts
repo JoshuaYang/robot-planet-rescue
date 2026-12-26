@@ -29,10 +29,12 @@ test("mine can assemble a repeat by touch, step into it, and earn a yellow gem",
   ).toHaveAttribute("aria-current", "step");
   await page.screenshot({ path: info.outputPath("mine-step.png") });
   await tap(page, "继续");
-  await expect(page.getByRole("dialog")).toContainText(
-    "循环小高手 · 能量宝石 1/5",
-    { timeout: 10000 },
-  );
+  await expect(page.getByRole("dialog").getByText("循环小高手")).toBeVisible({
+    timeout: 10000,
+  });
+  await expect(
+    page.getByRole("dialog").getByText("能量宝石 1/5"),
+  ).toBeVisible();
   await expect(page.locator('img[alt="已挖矿石"]')).toHaveCount(3);
   await tap(page, "继续下一关");
   await expect(page.getByRole("heading", { name: "智能关卡" })).toBeVisible();
@@ -91,9 +93,12 @@ test("offline smart gate waits on red and opens on green with the same program",
   await gate.evaluate((image: HTMLImageElement) => image.decode());
   await page.screenshot({ path: info.outputPath("checkpoint-green.png") });
   await tap(page, "运行程序");
-  await expect(page.getByRole("dialog")).toContainText(
-    "智能判断家 · 能量宝石 1/5",
-  );
+  await expect(page.getByRole("dialog").getByText("智能判断家")).toBeVisible({
+    timeout: 10000,
+  });
+  await expect(
+    page.getByRole("dialog").getByText("能量宝石 1/5"),
+  ).toBeVisible();
 });
 
 test("workshop identifies the bad step, replaces a turn and displays a repaired machine", async ({
@@ -122,9 +127,12 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
   await tap(page, "向右转");
   await tap(page, "前进一步");
   await tap(page, "运行程序");
-  await expect(page.getByRole("dialog")).toContainText(
-    "程序维修师 · 能量宝石 1/5",
-  );
+  await expect(page.getByRole("dialog").getByText("程序维修师")).toBeVisible({
+    timeout: 10000,
+  });
+  await expect(
+    page.getByRole("dialog").getByText("能量宝石 1/5"),
+  ).toBeVisible();
   await expect(page.locator('img[alt="机器已修复"]')).toBeVisible();
   await page.screenshot({ path: info.outputPath("workshop-fixed.png") });
   await tap(page, "重新挑战");
