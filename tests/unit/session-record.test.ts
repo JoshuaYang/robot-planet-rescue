@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   parseProgram,
+  programSize,
   restoreClassroomMeta,
 } from "../../src/domain/session-record";
 
@@ -46,4 +47,22 @@ it("loads safe defaults and ignores retired settings", () => {
     difficulty: "basic",
     audio: { voice: false, effects: true },
   });
+});
+
+it("counts containers and both branches against the same draft budget", () => {
+  const body = Array.from({ length: 497 }, () => ({
+    kind: "forward" as const,
+  }));
+  const program = [
+    {
+      kind: "if" as const,
+      condition: { kind: "frontIsClear" as const },
+      then: [{ kind: "repeat" as const, count: 2, body }],
+      otherwise: [{ kind: "turnLeft" as const }],
+    },
+  ];
+  expect(programSize(program)).toBe(500);
+  expect(parseProgram(program)).toEqual(program);
+  body.push({ kind: "forward" });
+  expect(parseProgram(program)).toBeUndefined();
 });

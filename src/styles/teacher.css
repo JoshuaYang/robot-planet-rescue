@@ -289,3 +289,13 @@ dialog .teacher-missions button {
   margin: 0 0 1em;
   line-height: 1.55;
 }
+
+.teacher-header .offline-state {
+  font-size: 1.32em;
+  color: #cefaff;
+  white-space: nowrap;
+}
+.teacher-panel .teacher-header .retry-cache {
+  font-size: 1.5em;
+  width: 4em;
+}

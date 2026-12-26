@@ -36,7 +36,9 @@ test("production app reloads offline after the worker takes control", async ({
   await expect(page.getByRole("heading", { name: "救援准备" })).toBeVisible();
   expect(
     await page.evaluate(async () => {
-      const response = await fetch("./assets/tiles/mine/rail-curve.png");
+      const response = await fetch(
+        "./assets/tiles/workspace/v5/mine/crystal.png",
+      );
       return [response.ok, response.headers.get("content-type")];
     }),
   ).toEqual([true, "image/png"]);

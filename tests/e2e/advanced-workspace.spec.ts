@@ -112,10 +112,11 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
     .getByRole("listitem");
   await expect(rows.nth(3)).toHaveAttribute("aria-current", "step");
   await expect(
-    page.getByText("前面有障碍物。看看哪一步可以改？"),
+    page.getByText("黄色这一步走不通。刚才转弯后，我朝哪边？"),
   ).toBeVisible();
   await expect(rows).toHaveCount(4);
   await tap(page, "删除第4条指令");
+  await expect(page.locator(".dialogue p")).toContainText("新指令会加在最后");
   await tap(page, "删除第3条指令");
   await tap(page, "向右转");
   await tap(page, "前进一步");
@@ -146,4 +147,67 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
   );
   await expect(rows).toHaveCount(7);
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("mine distinguishes a finished group from an unmined tile and explains reset", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await openLevel(page, /能量矿洞/);
+  const text = page.locator(".dialogue p");
+  const forward = () => tap(page, "前进一步");
+  await forward();
+  await forward();
+  await tap(page, "挖矿");
+  await tap(page, "运行程序");
+  await page.clock.runFor(3000);
+  await expect(text).toContainText("1/3。这组动作跑完了，还要重复吗");
+  await tap(page, "增加重复次数");
+  await expect(text).toContainText("重复次数变回 1");
+  await tap(page, "重置小布");
+  await expect(page.getByLabel("第1条重复次数")).toHaveText("1");
+  await forward();
+  await forward();
+  await forward();
+  await tap(page, "运行程序");
+  await page.clock.runFor(3000);
+  await expect(text).toContainText("脚下还有矿石");
+  await expect(text).toContainText("新指令加在最后");
+  await expect(
+    page.locator('.repeat-body [aria-current="step"]'),
+  ).toContainText("3.");
+});
+
+test("empty red branch waits and reset covers both branches", async ({
+  page,
+}) => {
+  await openLevel(page, /智能关卡/);
+  const text = page.locator(".dialogue p");
+  await tap(page, "运行程序");
+  await expect(text).toContainText("红灯这边没有指令，所以我停在原地");
+  await tap(page, "前进一步");
+  await tap(page, "绿灯");
+  await expect(text).toContainText("绿灯这边还没有指令");
+  await expect(text).toContainText("清空红灯和绿灯两边的指令");
+  await tap(page, "前进一步");
+  await tap(page, "重置小布");
+  await expect(page.locator(".branch-summary span")).toHaveText([
+    "如果红灯 · 0 条",
+    "如果绿灯 · 0 条",
+  ]);
+  await expect(text).not.toContainText("清空");
+});
+
+test("workshop only refers to a turn when one preceded the collision", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await openLevel(page, /程序维修站/);
+  await tap(page, "删除第3条指令");
+  await tap(page, "运行程序");
+  await page.clock.runFor(3000);
+  await expect(page.locator(".dialogue p")).toContainText(
+    "看看前面哪一步可以改",
+  );
+  await expect(page.locator(".dialogue p")).not.toContainText("刚才转弯");
 });

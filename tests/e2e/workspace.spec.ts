@@ -65,7 +65,7 @@ test("forest keeps a failed program and supports touch editing, stepping, and re
   await add("向左转");
   await add("运行程序");
   await expect(
-    page.getByText("前面有障碍物。看看哪一步可以改？"),
+    page.getByText("可以直接改指令，再点「运行程序」。"),
   ).toBeVisible();
   await expect(page.locator(".robot-bump")).toBeVisible();
   await expect(rows).toHaveCount(4);
@@ -216,7 +216,9 @@ test("disabled controls ignore taps while guidance follows the program state", a
   await button("继续").tap();
   await page.clock.runFor(2500);
   await pressDisabled("单步");
-  await expect(page.locator(".dialogue p")).toContainText("恢复初始程序");
+  await expect(page.locator(".dialogue p")).toContainText(
+    "点「重置小布」会清空指令",
+  );
   await enter(page, /程序维修站/);
   await button("运行程序").tap();
   await page.clock.runFor(4000);

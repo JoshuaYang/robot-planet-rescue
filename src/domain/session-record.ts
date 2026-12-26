@@ -21,8 +21,22 @@ export const defaultTeacher = (): TeacherSettings => ({
 export const draftKey = (id: LevelId, difficulty: PlayableDifficulty) =>
   `${id}:${difficulty}`;
 
+export const PROGRAM_LIMIT = 500;
+export function programSize(program: Program): number {
+  return program.reduce(
+    (sum, item) =>
+      sum +
+      1 +
+      (item.kind === "repeat"
+        ? programSize(item.body)
+        : item.kind === "if"
+          ? programSize(item.then) + programSize(item.otherwise)
+          : 0),
+    0,
+  );
+}
 export function parseProgram(raw: unknown): Program | undefined {
-  let budget = 500;
+  let budget = PROGRAM_LIMIT;
   function parse(input: unknown, depth: number): Program | undefined {
     if (!Array.isArray(input) || depth > 5 || input.length > budget) return;
     const program: Instruction[] = [];

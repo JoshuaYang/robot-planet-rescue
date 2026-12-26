@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { assetUrl } from "../../resources/catalog";
-defineProps<{ portrait: string; message: string }>();
+defineProps<{ portrait: string; message: string; reminder?: string }>();
 </script>
 <template>
   <div class="dialogue">
@@ -8,8 +8,15 @@ defineProps<{ portrait: string; message: string }>();
     <div aria-live="polite">
       <strong>小布</strong>
       <p>
-        {{ message }}
+        {{ message
+        }}<span v-if="reminder" class="reminder">{{ reminder }}</span>
       </p>
     </div>
   </div>
 </template>
+<style scoped>
+.reminder {
+  display: inline-block;
+  max-width: 100%;
+}
+</style>

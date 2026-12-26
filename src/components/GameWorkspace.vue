@@ -2,6 +2,7 @@
 import { playEffect } from "../services/audio";
 import { computed, nextTick, ref, watch } from "vue";
 import { useExecution } from "../composables/useExecution";
+import { PROGRAM_LIMIT, programSize } from "../domain/session-record";
 import { appendAt } from "../domain/program";
 import type { Draft } from "../domain/session-record";
 import type { GemId, Instruction, Program, ProgramPath } from "../domain/model";
@@ -177,8 +178,55 @@ const trace = computed(() => {
 const busy = computed(
   () => state.value.status === "running" || state.value.status === "paused",
 );
-const status = computed(() => {
+const workshopEdited = computed(() => {
+  const { program } = state.value;
+  const { initialProgram } = props.level;
+  return (
+    props.level.id === "workshop" &&
+    (program.length !== initialProgram.length ||
+      program.some((item, i) => item.kind !== initialProgram[i]?.kind))
+  );
+});
+const hasBranchCommands = computed(() => {
+  const first = state.value.program[0];
+  return (
+    first?.kind === "if" &&
+    (first.then.length > 0 || first.otherwise.length > 0)
+  );
+});
+const resetHint = computed(() => {
+  const { program, status } = state.value;
+  if (status === "running" || status === "success") return "";
+  const first = program[0];
+  switch (props.level.id) {
+    case "forest":
+      return program.length ? "点「重置小布」会清空指令。" : "";
+    case "mine":
+      return first?.kind === "repeat" &&
+        (first.count !== 1 || first.body.length)
+        ? "「重置小布」会清空指令，重复次数变回 1。"
+        : "";
+    case "checkpoint":
+      return hasBranchCommands.value
+        ? "点「重置小布」会清空红灯和绿灯两边的指令。"
+        : "";
+    case "workshop":
+      return status === "idle" && !workshopEdited.value
+        ? ""
+        : "点「重置小布」会恢复最初出错的程序。";
+    default:
+      return "";
+  }
+});
+const full = computed(
+  () =>
+    props.level.mode === "program" &&
+    programSize(state.value.program) >= PROGRAM_LIMIT,
+);
+const guidance = computed(() => {
   const current = state.value;
+  if (full.value && current.status === "idle")
+    return `程序已达 ${PROGRAM_LIMIT} 个积木，请删除后再添加。`;
   if (current.status === "waiting")
     return "小布停下等待。切换信号灯，再运行同一份程序。";
   if (current.status === "invalid")
@@ -190,21 +238,30 @@ const status = computed(() => {
         (event) => event.type === "collision" && event.reason === "unminedOre",
       )
     )
-      return "这块矿石还没挖！先加一条「挖矿」，再往前走。";
+      return "脚下还有矿石。「挖矿」排在黄色这步之前还是之后？新指令加在最后。";
     if (
       current.events.some(
         (event) => event.type === "collision" && event.reason === "closedGate",
       )
     )
       return "门关着。红灯的程序可以走到门前，别再往前。";
-    const reason = current.events.some(
+    const boundary = current.events.some(
       (event) => event.type === "collision" && event.reason === "boundary",
-    )
+    );
+    if (props.level.id === "workshop") {
+      const previous = current.program[(current.currentIndex ?? 0) - 1]?.kind;
+      return previous === "turnLeft" || previous === "turnRight"
+        ? "黄色这一步走不通。刚才转弯后，我朝哪边？"
+        : "黄色这一步走不通。看看前面哪一步可以改？";
+    }
+    if (props.level.id === "forest")
+      return (
+        (boundary ? "到地图边缘了。" : "前面有障碍物。") +
+        "可以直接改指令，再点「运行程序」。"
+      );
+    return boundary
       ? "前面是地图边缘。换个方向试试！"
       : "前面有障碍物。看看哪一步可以改？";
-    return props.level.id === "workshop"
-      ? reason + "点「重置小布」会恢复最初出错的程序。"
-      : reason;
   }
   if (
     current.status === "success" &&
@@ -216,18 +273,24 @@ const status = computed(() => {
     return demonstration.value
       ? "教师演示完成。本次不计入学生通关。"
       : "找到能量宝石啦！";
-  if (current.events.some((event) => event.type === "mined"))
-    return `挖到矿石啦！已采集 ${current.mined.length}/3。`;
+  if (current.events.some((event) => event.type === "mined")) {
+    const progress = `挖到矿石啦！已采集 ${current.mined.length}/3。`;
+    return current.status === "incomplete" && current.mined.length < 3
+      ? progress + "这组动作跑完了，还要重复吗？"
+      : progress;
+  }
   if (current.events.some((event) => event.type === "emptyOre"))
     return "这格没有可挖的矿石。先走到没挖过的矿石上。";
   if (current.status === "incomplete" && current.signals.main === "red")
-    return "红灯的程序执行完了，小布停在这里。";
+    return hasActions.value
+      ? "红灯的程序执行完了，小布停在这里。"
+      : "红灯这边没有指令，所以我停在原地。换绿灯试试？";
   if (current.status === "incomplete" && props.level.id === "mine")
     return `已采集 ${current.mined.length}/3。采完矿石，再到宝石那一格。`;
   if (current.status === "incomplete")
     return props.level.id === "workshop"
-      ? "还没到宝石，检查转弯方向。点「重置小布」会恢复最初出错的程序。"
-      : "还没到宝石，再检查一下路线。点「重置小布」会恢复初始程序。";
+      ? "还没到宝石，检查一下路线和转弯方向。"
+      : "还没到宝石，可以直接改指令，再点「运行程序」。";
   if (current.status === "running")
     return "程序正在运行。点「暂停」后可以用「单步」检查。";
   if (current.status === "paused")
@@ -235,12 +298,20 @@ const status = computed(() => {
   if (current.status === "stopped")
     return "已停止。点「运行程序」可从起点再试。";
   if (current.status === "unsupported") return "这条指令暂时不能执行。";
+  if (hasBranchCommands.value) {
+    const color = signalBranch.value === "then" ? "绿灯" : "红灯";
+    return hasActions.value
+      ? `现在是${color}。猜猜小布会怎么走？`
+      : `${color}这边还没有指令。先点左边，添加一条指令。`;
+  }
   if (
     props.level.mode !== "immediate" &&
     !hasActions.value &&
     current.signals.main !== "red"
   )
     return props.level.task + "先点左边，添加一条指令。";
+  if (workshopEdited.value)
+    return "新指令会加在最后。检查一下顺序，再点「运行程序」。";
   return props.level.task;
 });
 const directionMarker = computed(() =>
@@ -267,7 +338,7 @@ function add(kind: Instruction["kind"]) {
     immediate(kind);
     return;
   }
-  if (kind === "repeat" || kind === "if") return;
+  if (full.value || kind === "repeat" || kind === "if") return;
   const next = appendAt(state.value.program, guidedPath(state.value.program), {
     kind,
   });
@@ -318,6 +389,7 @@ watch(list, (container, _, cleanup) => {
           :level="level"
           :disabled="
             busy ||
+            full ||
             state.status === 'success' ||
             (level.mode === 'immediate' && walking)
           "
@@ -469,7 +541,11 @@ watch(list, (container, _, cleanup) => {
       </div>
 
       <footer class="play-footer">
-        <RobotDialogue :portrait="directionMarker" :message="status" />
+        <RobotDialogue
+          :portrait="directionMarker"
+          :message="guidance"
+          :reminder="resetHint"
+        />
       </footer>
       <TeacherEntry v-if="!rewardVisible" @open="emit('teacher')" />
     </div>

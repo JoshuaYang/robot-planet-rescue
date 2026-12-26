@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import {
+  checkOffline,
+  offlineStatus,
+  prepareOffline,
+} from "../services/offline";
 import { hasAllGems } from "../domain/flight";
 import { levelOrder, levels } from "../levels/catalog";
 import { useSession } from "../stores/session";
@@ -8,6 +13,13 @@ import UiIcon from "./UiIcon.vue";
 
 const session = useSession();
 const emit = defineEmits<{ close: [] }>();
+const cacheLabel = {
+  unsupported: "离线不可用",
+  installing: "准备离线资源中…",
+  ready: "离线已就绪",
+  failed: "离线未就绪",
+  previous: "旧版可离线使用",
+};
 const panel = ref<HTMLDialogElement>();
 const fullscreenMessage = ref("");
 type Operation = "进入庆典" | "补齐宝石" | "重置整堂课";
@@ -86,6 +98,7 @@ async function toggleFullscreen() {
 }
 onMounted(() => {
   panel.value?.showModal();
+  checkOffline();
   document.addEventListener("fullscreenchange", syncFullscreen);
 });
 onBeforeUnmount(() =>
@@ -105,6 +118,17 @@ onBeforeUnmount(() =>
       <span v-if="fullscreenMessage" role="status">{{
         fullscreenMessage
       }}</span>
+      <span v-else class="offline-state" role="status">{{
+        cacheLabel[offlineStatus]
+      }}</span>
+      <button
+        v-if="offlineStatus === 'failed' || offlineStatus === 'previous'"
+        type="button"
+        class="retry-cache"
+        @click="prepareOffline(true)"
+      >
+        重试
+      </button>
       <button
         type="button"
         aria-label="音效"

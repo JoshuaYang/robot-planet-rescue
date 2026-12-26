@@ -40,6 +40,7 @@ import "./styles/launch.css";
 import "./styles/interaction.css";
 
 const session = useSession();
+const reloadLatest = () => window.location.reload();
 const formalCover = computed(
   () => session.scene === "cover" && !session.practice,
 );
@@ -113,20 +114,10 @@ let animation: ReturnType<typeof enterShell>;
 onMounted(async () => {
   window.addEventListener("keydown", shortcut);
   if (content.value) animation = enterShell(content.value);
-  const [, result] = await preloadImages([shellArt.background, shellArt.robot]);
-  robotReady.value = result?.status === "fulfilled";
-  if (!session.practice)
-    void preloadImages([
-      "backgrounds/launch-bg.webp",
-      "spaceship/spaceship.png",
-      "spaceship/launch-platform.png",
-      "mission-map/v2/sky.webp",
-      "mission-map/v2/base.webp",
-      ...levelOrder.flatMap((id) => [
-        `mission-map/v2/${id}.webp`,
-        `gems/v2/${levels[id].basic.reward.gem}.png`,
-      ]),
-    ]);
+  if (session.practice) {
+    const [result] = await preloadImages([shellArt.robot, shellArt.background]);
+    robotReady.value = result?.status === "fulfilled";
+  }
 });
 
 onBeforeUnmount(() => {
@@ -348,5 +339,41 @@ function advance() {
       </div>
     </main>
   </div>
+  <aside v-if="session.saveIssue" role="alert" class="save-notice">
+    <template v-if="session.saveIssue === 'conflict'"
+      >另一页面已更新课堂，本页已停止保存。<button @click="reloadLatest">
+        放弃本页更改并载入最新进度
+      </button></template
+    >
+    <template v-else
+      >进度未保存，请勿刷新。<button @click="session.retrySave">
+        重试保存
+      </button></template
+    >
+  </aside>
   <TeacherPanel v-if="teacherOpen" @close="teacherOpen = false" />
 </template>
+
+<style scoped>
+.save-notice {
+  position: fixed;
+  z-index: 10000;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff2cc;
+  color: #492400;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  width: max-content;
+  max-width: 95vw;
+}
+.save-notice button {
+  background: #07529b;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+</style>

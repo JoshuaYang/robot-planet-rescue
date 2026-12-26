@@ -1,3 +1,4 @@
+import { classroomSave } from "../services/classroomSave";
 import { computed, ref, watch } from "vue";
 import { defineStore } from "pinia";
 import type { AudioChannel, GemId, LevelId, Reward } from "../domain/model";
@@ -43,15 +44,10 @@ export const useSession = defineStore("session", () => {
           : "cover",
   );
   const key = `robot-rescue:classroom:v2:${import.meta.env.BASE_URL}`;
+  const storage = classroomSave(key, practice);
   function read() {
     try {
-      return practice
-        ? null
-        : JSON.parse(
-            localStorage.getItem(key) ??
-              localStorage.getItem("robot-rescue:classroom:v1") ??
-              "null",
-          );
+      return JSON.parse(storage.read() ?? "null");
     } catch {
       return null;
     }
@@ -117,6 +113,24 @@ export const useSession = defineStore("session", () => {
     },
     { flush: "sync" },
   );
+  function retrySave() {
+    storage.save(() =>
+      JSON.stringify({
+        ...progress.value,
+        version: 2,
+        flight: flight.value,
+        ended: ended.value,
+        scene: scene.value,
+        resumeScene: resumeScene.value,
+        active: active.value,
+        difficulty: difficulty.value,
+        drafts: drafts.value,
+        teacher: teacher.value,
+
+        story: story.value,
+      }),
+    );
+  }
   if (!practice)
     watch(
       [
@@ -132,29 +146,7 @@ export const useSession = defineStore("session", () => {
         story,
         resumeScene,
       ],
-      () => {
-        try {
-          localStorage.setItem(
-            key,
-            JSON.stringify({
-              ...progress.value,
-              version: 2,
-              flight: flight.value,
-              ended: ended.value,
-              scene: scene.value,
-              resumeScene: resumeScene.value,
-              active: active.value,
-              difficulty: difficulty.value,
-              drafts: drafts.value,
-              teacher: teacher.value,
-
-              story: story.value,
-            }),
-          );
-        } catch {
-          /* Storage is optional. */
-        }
-      },
+      retrySave,
     );
   function saveDraft(value: Draft) {
     drafts.value = {
@@ -374,6 +366,8 @@ export const useSession = defineStore("session", () => {
     hasSaved,
     attempt,
 
+    saveIssue: storage.issue,
+    retrySave,
     saveDraft,
     restartMission,
     setDifficulty,
