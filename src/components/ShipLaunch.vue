@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { gsap } from "gsap";
 import placement from "../../public/assets/spaceship/placement.json";
 import type { GemId } from "../domain/model";
 import { availableEnergy, energyGems, type Flight } from "../domain/flight";
 import { assetUrl } from "../resources/catalog";
 import FlightShip from "./FlightShip.vue";
-import GemProgress from "./GemProgress.vue";
+import GemProgress from "./workspace/GemProgress.vue";
+import RobotDialogue from "./workspace/RobotDialogue.vue";
+import TeacherEntry from "./TeacherEntry.vue";
 import UiIcon from "./UiIcon.vue";
 
 const props = defineProps<{
@@ -15,15 +18,24 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   back: [];
+  teacher: [];
   install: [GemId];
   launch: [];
   flightEvent: ["ignite" | "finish" | "skip"];
 }>();
-const countdown = ref(3);
 const available = computed(() => availableEnergy(props.earned, props.flight));
-const energy = computed(() => props.flight.installed.length * 20);
+const complete = computed(() => available.value.length === energyGems.length);
+const count = computed(() => props.flight.installed.length);
+const ready = computed(
+  () => complete.value && count.value === energyGems.length,
+);
 const loading = computed(() => props.flight.phase === "loading");
-const sky = assetUrl(placement.alternatePlatform.background);
+const charging = ref(false);
+const countdown = ref(5);
+const skipEnabled = ref(false);
+const stage = ref<HTMLElement>();
+const rocket = ref<HTMLElement>();
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const names = {
   command: "指令",
   sequence: "顺序",
@@ -31,143 +43,285 @@ const names = {
   condition: "判断",
   debug: "调试",
 };
-let remainingLift = 1800;
+const hint = computed(() => {
+  if (!loading.value)
+    return props.flight.phase === "countdown"
+      ? "一起倒计时！"
+      : "救援飞船，出发！";
+  if (ready.value) return "能量已充满，准备发射！";
+  if (charging.value) return "正在为飞船充能";
+  return complete.value ? "点亮五颗宝石，启动飞船！" : "请先集齐五颗宝石";
+});
+const message = computed(() => {
+  if (!loading.value) return "救援飞船，准备出发！";
+  if (ready.value) return "能量充满啦！大家准备好一起倒计时了吗？";
+  if (charging.value) return "能量正在恢复，飞船就快准备好啦！";
+  if (!complete.value) return "还有宝石没找到，我们回任务地图继续救援吧！";
+  if (count.value) return "还有宝石没有装入，继续给飞船补充能量吧！";
+  return "五颗宝石都找齐啦！快来给飞船补充能量吧！";
+});
+const pose = computed(() =>
+  !loading.value
+    ? "story/v2/approval.webp"
+    : ready.value
+      ? "characters/bobo-actions/celebrate.png"
+      : charging.value
+        ? "story/v2/think.webp"
+        : "story/v2/wave.webp",
+);
+const portrait = computed(() =>
+  !loading.value
+    ? "story/v2/face-confident.webp"
+    : ready.value
+      ? "characters/bobo-expressions/excited.png"
+      : charging.value
+        ? "story/v2/face-thinking.webp"
+        : "story/v2/face-happy.webp",
+);
+const gemUrl = (gem: GemId) => assetUrl(`gems/gems/${gem}.png`);
+let motion: gsap.core.Timeline | undefined;
+
+function charge() {
+  if (
+    !loading.value ||
+    charging.value ||
+    !complete.value ||
+    ready.value ||
+    props.suspended
+  )
+    return;
+  charging.value = true;
+  const rig = rocket.value!.getBoundingClientRect();
+  const timeline = gsap.timeline({
+    onComplete: () => {
+      charging.value = false;
+    },
+  });
+  motion = timeline;
+  // All flight paths use the hull's square coordinate system, including after resizing.
+  for (const gem of energyGems) {
+    if (props.flight.installed.includes(gem)) continue;
+    const slot = placement.slots.find((s) => s.gem === gem)!;
+    const source = stage
+      .value!.querySelector(`[data-source="${gem}"]`)!
+      .getBoundingClientRect();
+    const sprite = stage.value!.querySelector(`[data-flight="${gem}"]`)!;
+    const x = (100 * (source.left + source.width / 2 - rig.left)) / rig.width;
+    const y = (100 * (source.top + source.height / 2 - rig.top)) / rig.height;
+    const targetX = (100 * slot.center[0]!) / placement.canvas[0]!;
+    const targetY = (100 * slot.center[1]!) / placement.canvas[1]!;
+    const size = (100 * slot.displaySize[0]!) / placement.canvas[0]!;
+    if (reduced.matches) timeline.to({}, { duration: 0.16 });
+    else
+      timeline
+        .set(sprite, {
+          left: x + "%",
+          top: y + "%",
+          width: (100 * source.width) / rig.width + "%",
+          visibility: "visible",
+        })
+        .to(sprite, {
+          left: targetX + "%",
+          width: size + "%",
+          duration: 0.55,
+          ease: "power1.inOut",
+        })
+        .to(
+          sprite,
+          {
+            top: Math.min(y, targetY) - 24 + "%",
+            duration: 0.24,
+            ease: "power1.out",
+          },
+          "<",
+        )
+        .to(sprite, { top: targetY + "%", duration: 0.31, ease: "power2.in" })
+        .set(sprite, { visibility: "hidden" });
+    timeline.call(() => emit("install", gem)).to({}, { duration: 0.12 });
+  }
+}
+
 watch(
-  [() => props.flight.phase, () => props.suspended],
-  ([phase, suspended], previous, cleanup) => {
-    if (phase !== previous?.[0]) {
-      countdown.value = 3;
-      remainingLift = 1800;
-    }
-    if (suspended) return;
+  () => props.suspended,
+  (paused) => motion?.paused(!!paused),
+);
+watch(
+  () => props.flight.phase,
+  (phase) => {
+    motion?.kill();
+    charging.value = false;
+    const timeline = gsap.timeline({ paused: props.suspended });
+    motion = timeline;
     if (phase === "countdown") {
-      const timer = setInterval(() => {
-        if (countdown.value > 1) countdown.value--;
-        else {
-          clearInterval(timer);
-          emit("flightEvent", "ignite");
-        }
-      }, 1000);
-      cleanup(() => clearInterval(timer));
-    } else if (phase === "liftoff") {
-      const start = Date.now();
-      const timer = setTimeout(
-        () => emit("flightEvent", "finish"),
-        remainingLift,
+      countdown.value = 5;
+      // Keep a double tap on the launch control from immediately skipping the show.
+      skipEnabled.value = false;
+      timeline.call(
+        () => {
+          skipEnabled.value = true;
+        },
+        [],
+        0.55,
       );
-      cleanup(() => {
-        clearTimeout(timer);
-        remainingLift = Math.max(0, remainingLift - (Date.now() - start));
+      for (let n = 4; n >= 1; n--)
+        timeline.call(
+          () => {
+            countdown.value = n;
+          },
+          [],
+          5 - n,
+        );
+      timeline.call(() => emit("flightEvent", "ignite"), [], 5);
+    } else if (phase === "liftoff") {
+      timeline
+        .to(rocket.value!, {
+          yPercent: reduced.matches ? 0 : -155,
+          opacity: reduced.matches ? 0 : 1,
+          duration: 2.25,
+          ease: "power2.in",
+        })
+        .to(stage.value!, { opacity: 0, duration: 0.34 }, "-=.3")
+        .call(() => emit("flightEvent", "finish"));
+    } else {
+      gsap.set([rocket.value, stage.value], {
+        clearProps: "transform,opacity",
       });
     }
   },
-  { immediate: true },
+  { flush: "post" },
 );
+onBeforeUnmount(() => motion?.kill());
 </script>
-
 <template>
   <main class="viewport">
     <div
-      class="course-stage launch-stage"
-      :style="{ '--course-art': `url('${sky}')` }"
+      ref="stage"
+      class="launch-stage workkit"
+      :class="[flight.phase, { ready, charging, suspended }]"
+      :style="{ '--charge': count / 5 }"
     >
-      <header class="map-top">
+      <img
+        class="deck"
+        :src="assetUrl(placement.alternatePlatform.background)"
+        alt=""
+      />
+      <img
+        class="sky"
+        :src="assetUrl('course-cover/v2/background.webp')"
+        alt=""
+      />
+      <img
+        class="pad"
+        :src="assetUrl(placement.alternatePlatform.layer)"
+        alt="发射平台"
+      />
+      <div class="halo"></div>
+      <div class="pilot"><img :src="assetUrl(pose)" alt="小布" /></div>
+      <div ref="rocket" class="rocket">
+        <FlightShip
+          :installed="flight.installed"
+          :lifting="flight.phase === 'liftoff'"
+          :igniting="flight.phase === 'countdown' && countdown <= 2"
+        />
+        <img
+          v-for="gem in energyGems"
+          :key="gem"
+          :data-flight="gem"
+          :src="gemUrl(gem)"
+          alt=""
+        />
+      </div>
+      <header class="planet-header">
         <button
-          v-if="loading"
           type="button"
           class="course-button"
+          aria-label="返回任务地图"
+          :disabled="!loading"
           @click="emit('back')"
         >
-          <UiIcon name="back" />返回任务地图
+          <UiIcon name="back" />任务地图
         </button>
-        <h1>救援飞船基地</h1>
+        <h1><UiIcon name="launch" />救援飞船基地</h1>
         <GemProgress :gems="earned" />
       </header>
-      <div class="launch-layout">
-        <div class="launch-well">
-          <img
-            class="launch-platform"
-            :src="assetUrl(placement.alternatePlatform.layer)"
-            alt="发射台"
-          />
-          <FlightShip
-            :installed="flight.installed"
-            :lifting="flight.phase === 'liftoff'"
-          />
-          <output
-            v-if="flight.phase === 'countdown' || flight.phase === 'liftoff'"
-            class="launch-countdown"
-            aria-live="polite"
+      <section class="console" aria-labelledby="energy-title">
+        <h2 id="energy-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1h8l-6 8h6L6 23l4-11H4Z" fill="#ffe415" /></svg
+          >能源启动
+        </h2>
+        <div class="rack">
+          <div
+            v-for="gem in energyGems"
+            :key="gem"
+            :class="{
+              missing: !available.includes(gem),
+              loaded: flight.installed.includes(gem),
+            }"
           >
-            {{ flight.phase === "countdown" ? countdown : "发射！" }}
-          </output>
-        </div>
-        <section class="energy-panel" aria-labelledby="energy-title">
-          <h2 id="energy-title">飞船能源控制中心</h2>
-          <div class="energy-rows">
-            <button
-              v-for="gem in energyGems"
-              :key="gem"
-              type="button"
-              class="energy-slot"
-              :disabled="
-                !loading ||
-                !available.includes(gem) ||
-                flight.installed.includes(gem)
-              "
-              @click="emit('install', gem)"
+            <img
+              :data-source="gem"
+              :src="gemUrl(gem)"
+              :alt="names[gem] + '能量宝石'"
+            />
+            <small v-if="!available.includes(gem)">未获得</small>
+            <small
+              v-else-if="flight.assisted.includes(gem) && !earned.includes(gem)"
+              >教师补能</small
             >
-              <img :src="assetUrl(`gems/gems/${gem}.png`)" alt="" />
-              <strong>{{ names[gem] }}能源</strong>
-              <span>{{
-                flight.installed.includes(gem)
-                  ? "已装入"
-                  : !available.includes(gem)
-                    ? "未获得"
-                    : "装入宝石"
-              }}</span>
-              <small
-                v-if="flight.assisted.includes(gem) && !earned.includes(gem)"
-                >教师补能</small
-              >
-            </button>
           </div>
-          <div class="energy-meter" role="status">飞船能源 {{ energy }}%</div>
-          <progress max="100" :value="energy" aria-label="飞船能源"></progress>
+        </div>
+        <div class="meter" role="status">
+          已装入 <b>{{ count }}/5</b>
+        </div>
+        <div
+          class="gauge"
+          role="progressbar"
+          aria-label="飞船能源"
+          :aria-valuenow="count * 20"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div></div>
+          <span v-if="count">{{ count * 20 }}%</span>
+        </div>
+        <div class="action">
           <button
-            v-if="loading"
-            type="button"
-            class="course-button gold"
-            :disabled="energy !== 100"
-            @click="emit('launch')"
-          >
-            <UiIcon name="launch" />启动救援飞船
-          </button>
-          <button
-            v-else
-            type="button"
-            class="course-button"
+            v-if="!loading"
+            class="course-button skip"
+            :disabled="!skipEnabled"
             @click="emit('flightEvent', 'skip')"
           >
             <UiIcon name="next" />跳过发射动画
           </button>
-        </section>
-      </div>
-      <div class="course-dialogue map-dialogue">
-        <img :src="assetUrl('characters/portraits/avatar-happy.png')" alt="" />
-        <div>
-          <strong>小布</strong>
-          <p>
-            {{
-              loading
-                ? energy === 100
-                  ? "能源充满啦！准备和全班一起倒数！"
-                  : "点右边的宝石，把它们装回飞船吧！"
-                : "小小程序员们，和我一起倒数！"
-            }}
-          </p>
+          <button
+            v-else-if="ready"
+            class="course-button gold"
+            @click="emit('launch')"
+          >
+            启动飞船
+          </button>
+          <button
+            v-else
+            class="course-button gold"
+            :disabled="charging || !complete"
+            @click="charge"
+          >
+            {{ charging ? "正在装入…" : "装入能量宝石" }}
+          </button>
         </div>
-      </div>
+        <p>{{ hint }}</p>
+      </section>
+      <output
+        v-if="flight.phase === 'countdown'"
+        class="launch-countdown"
+        aria-live="assertive"
+        ><span :key="countdown">{{ countdown }}</span></output
+      >
+      <footer class="play-footer">
+        <RobotDialogue :portrait="portrait" feedback="" :message="message" />
+        <TeacherEntry @open="emit('teacher')" />
+      </footer>
     </div>
   </main>
 </template>

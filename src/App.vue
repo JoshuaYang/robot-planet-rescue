@@ -22,6 +22,7 @@ import "./styles/forest.css";
 import "./styles/stage5.css";
 import "./styles/mission-map.css";
 import "./styles/course-cover.css";
+import "./styles/launch.css";
 
 const session = useSession();
 const formalCover = computed(
@@ -151,6 +152,7 @@ function advance() {
       :earned="session.progress.earnedGems"
       :suspended="suspended"
       @back="navigate('levels')"
+      @teacher="openTeacher"
       @install="session.equip"
       @launch="session.launch"
       @flight-event="session.flightEvent"
@@ -275,6 +277,7 @@ function advance() {
       !teacherOpen &&
       !formalCover &&
       session.scene !== 'story' &&
+      session.scene !== 'launch' &&
       session.scene !== 'workspace' &&
       session.scene !== 'map'
     "

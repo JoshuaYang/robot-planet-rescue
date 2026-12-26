@@ -135,3 +135,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 关卡奖励弹窗 V2
 
 [设计参考](../design/ui-mockups/v2/reward-v2.png) 仅供对照。运行时复用 characters/bobo-actions/celebrate.png、gems/gems 与 badges/badges 中的五组既有索引项。边框、护角、彩屑、灯带、光芒与底座由 [RewardFrame.vue](../src/components/RewardFrame.vue) 内联 SVG 绘制，无新增运行图片或外部下载。
+
+## 救援飞船基地 V2
+
+[新版参考](../design/ui-mockups/v2/launch-v2.png) 仅作对照。上层星空复用 course-cover/v2/background.webp，下层地面与独立平台复用 spaceship/placement.json 的 alternatePlatform。船体、宝石与 effects/flame-full.png 按此文件的槽位及喷口锚点放置。小布沿用 story/v2 的 wave、think、approval 和对应头像，以及 bobo-actions/celebrate 与 bobo-expressions/excited。发光层由 CSS 绘制，未新增运行图片。

@@ -49,3 +49,22 @@ it("keeps assisted energy distinct and restores only authorized, distinct instal
     installed: ["command", "loop"],
   });
 });
+
+it("resumes only seated gems and never restarts a countdown or liftoff on refresh", () => {
+  const partial = restoreFlight(
+    { phase: "loading", installed: ["sequence", "command", "sequence"] },
+    energyGems,
+  );
+  expect(partial.installed).toEqual(["command", "sequence"]);
+  expect(startFlight(partial, energyGems)).toBe(partial);
+  for (const phase of ["countdown", "liftoff"]) {
+    const resumed = restoreFlight(
+      { phase, installed: [...energyGems] },
+      energyGems,
+    );
+    expect(resumed.phase).toBe("loading");
+    expect(resumed.installed).toEqual(energyGems);
+    expect(advanceFlight(resumed, "finish")).toBe(resumed);
+    expect(startFlight(resumed, energyGems).phase).toBe("countdown");
+  }
+});

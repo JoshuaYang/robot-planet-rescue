@@ -121,26 +121,6 @@
   }
 }
 
-.launch-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  min-height: 0;
-  gap: 1.2cqw;
-}
-.launch-well {
-  position: relative;
-  min-height: 0;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-.launch-platform {
-  position: absolute;
-  width: 85%;
-  bottom: 2%;
-  max-height: 48%;
-  object-fit: contain;
-}
 .launch-ship {
   position: relative;
   width: min(72%, 34cqw);
@@ -167,89 +147,6 @@
   position: absolute;
   width: 21%;
   transform: translate(var(--flame-x), var(--flame-y));
-}
-.launch-ship.lifting {
-  animation: ship-lift 1.8s ease-in both;
-}
-@keyframes ship-lift {
-  0%,
-  10% {
-    transform: translateY(1%);
-  }
-  100% {
-    transform: translateY(-155%);
-  }
-}
-.launch-countdown {
-  position: absolute;
-  z-index: 1;
-  place-self: center;
-  font-size: clamp(3rem, 10cqw, 10rem);
-  font-weight: 950;
-  color: #ffe283;
-  text-shadow:
-    0 4px #693700,
-    0 0 0.18em #031b4c;
-}
-.energy-panel {
-  align-self: center;
-  display: grid;
-  gap: 0.44em;
-  min-width: 0;
-  padding: 0.75em;
-  border: 3px solid #6bcef8;
-  border-radius: 1.15em;
-  background: #edfaff;
-  color: #103d69;
-  font-size: clamp(0.95rem, 1.32cqw, 1.75rem);
-}
-.energy-panel h2 {
-  margin: 0;
-  text-align: center;
-  font-size: 1.32em;
-}
-.energy-rows {
-  display: grid;
-  gap: 0.3em;
-}
-.energy-slot {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  min-width: 0;
-  background: #d5efff;
-  color: #123b62;
-  border: 1px solid #7bbce7;
-  border-radius: 0.65em;
-  font-size: 1em;
-  padding: 0.25em 0.65em;
-  min-height: 44px;
-}
-.energy-slot:hover:not(:disabled) {
-  background: #ffe59a;
-}
-.energy-slot:disabled {
-  cursor: default;
-  background: #d5eafa;
-}
-.energy-slot img {
-  width: 1.5em;
-  flex: none;
-}
-.energy-slot span {
-  margin-inline-start: auto;
-}
-.energy-slot small {
-  color: #743e14;
-}
-.energy-meter {
-  font-weight: 900;
-  text-align: center;
-}
-.energy-panel progress {
-  width: 100%;
-  height: 0.84em;
-  accent-color: #258950;
 }
 .course-button:disabled {
   background: #b8cddd;
@@ -345,12 +242,6 @@
   font-weight: 700;
 }
 @media (max-width: 760px) {
-  .launch-layout {
-    grid-template-columns: 1fr;
-  }
-  .launch-well {
-    min-height: 200px;
-  }
   .launch-ship {
     width: min(45%, 240px);
   }
@@ -362,7 +253,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .launch-ship.lifting,
   .ship-energy-gem {
     animation: none;
   }

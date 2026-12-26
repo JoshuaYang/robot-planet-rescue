@@ -3,7 +3,11 @@ import placement from "../../public/assets/spaceship/placement.json";
 import type { GemId } from "../domain/model";
 import { assetUrl } from "../resources/catalog";
 
-defineProps<{ installed: readonly GemId[]; lifting?: boolean }>();
+defineProps<{
+  installed: readonly GemId[];
+  lifting?: boolean;
+  igniting?: boolean;
+}>();
 const coordinate = (point: number[]) => ({
   left: `${((point[0] ?? 0) / placement.canvas[0]!) * 100}%`,
   top: `${((point[1] ?? 0) / placement.canvas[1]!) * 100}%`,
@@ -32,7 +36,7 @@ const slotWidth = (size: number[]) =>
         width: slotWidth(slot.displaySize),
       }"
     />
-    <template v-if="lifting">
+    <template v-if="lifting || igniting">
       <img
         v-for="(point, index) in placement.thrusters"
         :key="index"

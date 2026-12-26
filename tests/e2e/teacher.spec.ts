@@ -103,11 +103,8 @@ test("assistance and skips can enable a real launch without student awards, and 
   await expect(page.getByText("能量宝石 0/5")).toBeVisible();
   await mapSnapshot(page, "base");
   await tap(page, "进入飞船基地");
-  for (const name of ["指令", "顺序", "循环", "判断", "调试"])
-    await page
-      .getByRole("button", { name: new RegExp(`${name}能源 装入宝石`) })
-      .tap();
-  await tap(page, "启动救援飞船");
+  await tap(page, "装入能量宝石");
+  await tap(page, "启动飞船");
   await page.keyboard.press("Control+Shift+M");
   await expect(panel(page)).toBeVisible();
   await tap(page, "关闭");

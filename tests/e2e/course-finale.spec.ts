@@ -9,15 +9,11 @@ const left = "向左转";
 const right = "向右转";
 
 async function equipAll(page: Page) {
-  for (const name of ["指令", "顺序", "循环", "判断", "调试"]) {
-    const slot = page.getByRole("button", {
-      name: new RegExp(`${name}能源 装入宝石`),
-    });
-    await slot.tap();
-    await expect(
-      page.getByRole("button", { name: new RegExp(`${name}能源 已装入`) }),
-    ).toBeDisabled();
-  }
+  await tap(page, "装入能量宝石");
+  await expect(
+    page.getByRole("button", { name: "启动飞船", exact: true }),
+  ).toBeVisible({ timeout: 8000 });
+  await expect(page.locator(".ship-energy-gem")).toHaveCount(5);
 }
 
 test("finishes all five real missions and the full classroom finale", async ({
@@ -141,21 +137,21 @@ test("finishes all five real missions and the full classroom finale", async ({
     await mapSnapshot(page, String(i + 1));
   }
   await expect(
-    page.getByRole("button", { name: "启动救援飞船" }),
-  ).toBeDisabled();
+    page.getByRole("button", { name: "装入能量宝石" }),
+  ).toBeEnabled();
   await tap(page, "返回任务地图");
   await mapSnapshot(page, "5");
   await tap(page, "进入飞船基地");
   await equipAll(page);
   await expect(
     page.getByRole("progressbar", { name: "飞船能源" }),
-  ).toHaveAttribute("value", "100");
+  ).toHaveAttribute("aria-valuenow", "100");
   await page.screenshot({ path: info.outputPath("energy-ready.png") });
-  await tap(page, "启动救援飞船");
-  await expect(page.locator(".launch-countdown")).toHaveText("3");
-  await page.clock.runFor(3100);
+  await tap(page, "启动飞船");
+  await expect(page.locator(".launch-countdown")).toHaveText("5");
+  await page.clock.runFor(5100);
   await expect(page.locator(".ship-flame")).toHaveCount(2);
-  await page.clock.runFor(1900);
+  await page.clock.runFor(2700);
   await expect(
     page.getByRole("heading", { name: "机器人星球救援成功！" }),
   ).toBeVisible();
@@ -184,7 +180,7 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
   await context.setOffline(true);
   await page.goto("./?demo=launch");
   await equipAll(page);
-  await tap(page, "启动救援飞船");
+  await tap(page, "启动飞船");
   await tap(page, "跳过发射动画");
   await expect(
     page.getByRole("heading", { name: "机器人星球救援成功！" }),
