@@ -18,4 +18,8 @@
 
 五关编程区已冻结。保留森林稳定的方格、卡片与单击教师入口。四套新图集加工见 scripts/workspace_tiles.py，仅负责显示。程序按既有方式添加、删除、嵌套编辑及切换转向，保留已取消点选换序的决定。
 
-当前仅星球任务地图 V2 进入人工验收，等待后续指令。最高参考 design/ui-mockups/v2/mission-map-master.png，规范见 docs/ui-design/03-mission-map.md。七项独立美术由 scripts/mission_map.py 加工，禁止裁切母稿。轻俯视仅用于导航，路线严格按 1→2→3→4→5→基地。
+星球任务地图 V2 已通过人工验收，视觉和功能正式冻结。最高参考 design/ui-mockups/v2/mission-map-master.png，规范见 docs/ui-design/03-mission-map.md。七项独立美术由 scripts/mission_map.py 加工，禁止裁切母稿。轻俯视仅用于导航，路线严格按 1→2→3→4→5→基地。
+
+正式课程封面 V2 已通过人工视觉验收，视觉和功能正式冻结。母稿实际路径 design/ui-mockups/v2/course-cover-master.png，规范见 docs/ui-design/01-title-screen.md。使用独立透明 Logo、独立背景、原版 A 小布的封面专用高清挥手图和五槽飞船。素材由 scripts/course_cover.py 注册。练习入口保持原样。
+
+开场剧情 V2 等待人工验收。四幕统一参考 design/ui-mockups/v2/story-master.png，规范见 docs/ui-design/02-story-dialogue.md。复用封面背景、五槽飞船及原版 A 动作图集，脚底锚点见 scripts/story.py。仅第二幕显示独立故障特效。四幕均不显示教师入口，底部进度居中。保留现有对白与手动推进，验收前暂停后续重构。

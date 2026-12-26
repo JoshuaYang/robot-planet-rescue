@@ -7289,6 +7289,226 @@
         480,
         285
       ]
+    },
+    {
+      "path": "course-cover/v2/background.webp",
+      "source": "design/course-cover/v2/background.png",
+      "crop": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 276800,
+      "sha256": "beb89017a23cfdc26ad3b608a4f5c7a4bdaeee17a7b37fd66e894c32c0fefc31",
+      "status": "processed",
+      "statusDetail": "course-cover-v2",
+      "anchor": [
+        836,
+        470
+      ]
+    },
+    {
+      "path": "course-cover/v2/logo.webp",
+      "source": "design/course-cover/v2/logo.png",
+      "crop": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "width": 1774,
+      "height": 887,
+      "bytes": 1127366,
+      "sha256": "607c7690360361e8437e18b9f7888842b79e8f236424d24cf6ab92d29464b39b",
+      "status": "processed",
+      "statusDetail": "course-cover-v2",
+      "anchor": [
+        887,
+        443
+      ]
+    },
+    {
+      "path": "course-cover/v2/bobo-wave-hd.webp",
+      "source": "design/course-cover/v2/bobo-wave-hd.png",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "width": 1254,
+      "height": 1254,
+      "bytes": 510408,
+      "sha256": "214a8a7681e633849d956c906c2e98e2067a1ab4bcff6071b61e7d830a02061a",
+      "status": "processed",
+      "statusDetail": "course-cover-v2",
+      "anchor": [
+        627,
+        627
+      ]
+    },
+    {
+      "path": "story/v2/wave.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        62,
+        23,
+        462,
+        433
+      ],
+      "width": 400,
+      "height": 410,
+      "bytes": 102706,
+      "sha256": "55f6b6caa0e57893e6b939313d9ee2b2348898b0ca4da160d6bd80cabbccf907",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        198,
+        401
+      ]
+    },
+    {
+      "path": "story/v2/surprise.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        61,
+        454,
+        415,
+        845
+      ],
+      "width": 354,
+      "height": 391,
+      "bytes": 95002,
+      "sha256": "98eb8bcb0000330717c47345418d8cc787f76aba130add5fab7b06d64a56191b",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        191,
+        382
+      ]
+    },
+    {
+      "path": "story/v2/think.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        920,
+        12,
+        1270,
+        440
+      ],
+      "width": 350,
+      "height": 428,
+      "bytes": 98948,
+      "sha256": "ad6ad4574fb437f8c5965cc5430fb7fa5dfccee9294608e36cf6b03bd06dd202",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        177,
+        419
+      ]
+    },
+    {
+      "path": "story/v2/approval.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        915,
+        448,
+        1302,
+        846
+      ],
+      "width": 387,
+      "height": 398,
+      "bytes": 99766,
+      "sha256": "b6ed639191e9dcbdeb819cc5c15b97b825bb3cf3a4f754efa8b8dfa29de644ae",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        180,
+        386
+      ]
+    },
+    {
+      "path": "story/v2/face-happy.webp",
+      "source": "design/originals/characters/bobo-expressions.png",
+      "crop": [
+        43,
+        45,
+        467,
+        421
+      ],
+      "width": 424,
+      "height": 376,
+      "bytes": 84414,
+      "sha256": "1e2b51ee23e58bbee0d4398fc01ecfa514218a7367799af8f17c9e0614dffcd5",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        212,
+        188
+      ]
+    },
+    {
+      "path": "story/v2/face-surprised.webp",
+      "source": "design/originals/characters/bobo-expressions.png",
+      "crop": [
+        46,
+        467,
+        470,
+        843
+      ],
+      "width": 424,
+      "height": 376,
+      "bytes": 100524,
+      "sha256": "56739437c39cc8723a39ec33b2356d9c7adcd9d00fd5667c78afe9bf350e7de9",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        212,
+        188
+      ]
+    },
+    {
+      "path": "story/v2/face-thinking.webp",
+      "source": "design/originals/characters/bobo-expressions.png",
+      "crop": [
+        882,
+        45,
+        1306,
+        421
+      ],
+      "width": 424,
+      "height": 376,
+      "bytes": 96754,
+      "sha256": "072e8b9f579f4411ecc9e6c5302b06703de66b7ce48cc529b6ed0c5730fd87e2",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        212,
+        188
+      ]
+    },
+    {
+      "path": "story/v2/face-confident.webp",
+      "source": "design/originals/characters/bobo-expressions.png",
+      "crop": [
+        1302,
+        467,
+        1726,
+        843
+      ],
+      "width": 424,
+      "height": 376,
+      "bytes": 102784,
+      "sha256": "6974b6799bc5c463a7ed1f1ad96499595c61b4357f49e66f3c5301363ec448fe",
+      "status": "processed",
+      "statusDetail": "story-v2",
+      "anchor": [
+        212,
+        188
+      ]
     }
   ],
   "configuration": {
@@ -7323,5 +7543,10 @@
     "checkpoint.png": "b41872d4b62c3d854eae9707fd9ea9c5428753df11c5626debc4c725638ae5eb",
     "workshop.png": "6170d9960b88c23072f43826711a594eea43a389186f0f4486bc40b516ff1646",
     "base.png": "0c58b4d05a0e14f4c254e1776b687df3fed2049862a8e95894e4de8e4c2a8d61"
+  },
+  "courseCoverV2": {
+    "background.png": "b308b3df1cd105c7617194c78d848ba454954ae745891a531fa92332b6488108",
+    "logo.png": "51dff7b5603ad9236042a4c1a9504134c62a159fab694fd7a5341a9dc676935e",
+    "bobo-wave-hd.png": "02b96d015b95f8051703699b2b22a0ddee816e6211ff2d547345da3191d3088c"
   }
 }

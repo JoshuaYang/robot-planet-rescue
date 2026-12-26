@@ -21,8 +21,12 @@ import "./styles/teacher.css";
 import "./styles/forest.css";
 import "./styles/stage5.css";
 import "./styles/mission-map.css";
+import "./styles/course-cover.css";
 
 const session = useSession();
+const formalCover = computed(
+  () => session.scene === "cover" && !session.practice,
+);
 const active = computed(() => session.active);
 const difficulty = computed(() => session.difficulty);
 const teacherOpen = ref(
@@ -165,18 +169,59 @@ function advance() {
         @retry="session.selectMission('training', 'teacher')"
       />
     </main>
+    <main v-else-if="formalCover" class="viewport">
+      <section class="rescue-cover workkit" aria-labelledby="scene-title">
+        <img
+          class="cover-sky"
+          :src="assetUrl('course-cover/v2/background.webp')"
+          alt=""
+          fetchpriority="high"
+        />
+        <div class="rescue-gems" aria-hidden="true">
+          <img
+            v-for="(id, i) in levelOrder"
+            :key="id"
+            :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+            alt=""
+            :style="{ animationDelay: -i * 0.65 + 's' }"
+          />
+        </div>
+        <h1 id="scene-title" ref="heading" tabindex="-1">
+          <img
+            :src="assetUrl('course-cover/v2/logo.webp')"
+            alt="机器人星球救援计划"
+            fetchpriority="high"
+          />
+        </h1>
+        <p>和小布一起，找回五颗能量宝石。</p>
+        <img
+          class="rescue-ship"
+          :src="assetUrl('spaceship/spaceship.png')"
+          alt="五槽救援飞船"
+        />
+        <img
+          class="rescue-bobo"
+          :src="assetUrl('course-cover/v2/bobo-wave-hd.webp')"
+          alt="挥手的小布"
+        />
+        <button type="button" class="rescue-start" @click="navigate('start')">
+          <UiIcon name="launch" />开始救援
+        </button>
+        <button
+          v-if="session.hasSaved"
+          type="button"
+          class="rescue-resume"
+          @click="session.resumeClassroom()"
+        >
+          <UiIcon name="play" />继续上次救援
+        </button>
+        <TeacherEntry @open="openTeacher" />
+      </section>
+    </main>
     <main v-else class="viewport">
       <div class="stage" :style="{ '--stage-art': `url('${background}')` }">
         <section ref="content" class="content" aria-labelledby="scene-title">
           <template v-if="session.scene === 'cover'">
-            <div v-if="!session.practice" class="cover-gems" aria-hidden="true">
-              <img
-                v-for="id in levelOrder"
-                :key="id"
-                :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
-                alt=""
-              />
-            </div>
             <h1 id="scene-title" key="cover" ref="heading" tabindex="-1">
               <span>机器人星球</span><span>救援计划</span>
             </h1>
@@ -187,14 +232,6 @@ function advance() {
               @click="navigate('start')"
             >
               <UiIcon name="launch" />开始救援
-            </button>
-            <button
-              v-if="session.hasSaved"
-              type="button"
-              class="ui-button continue-class"
-              @click="session.resumeClassroom()"
-            >
-              继续上次救援
             </button>
           </template>
           <template v-else>
@@ -230,7 +267,11 @@ function advance() {
   </div>
   <TeacherEntry
     v-if="
-      !teacherOpen && session.scene !== 'workspace' && session.scene !== 'map'
+      !teacherOpen &&
+      !formalCover &&
+      session.scene !== 'story' &&
+      session.scene !== 'workspace' &&
+      session.scene !== 'map'
     "
     fixed
     @open="openTeacher"

@@ -1,6 +1,6 @@
 # 03 星球任务地图 V2
 
-五个编程关卡已冻结。本页等待人工验收。[正式母稿](../../design/ui-mockups/v2/mission-map-master.png) · [左母稿、右实拍](../../design/review/mission-map-v2/comparison.jpg) · [素材预览](../../design/review/mission-map-v2/assets.jpg)
+五个编程关卡已冻结。本页已通过人工验收，视觉与功能冻结。[正式母稿](../../design/ui-mockups/v2/mission-map-master.png) · [左母稿、右实拍](../../design/review/mission-map-v2/comparison.jpg) · [素材预览](../../design/review/mission-map-v2/assets.jpg)
 
 ## 构图与操作
 

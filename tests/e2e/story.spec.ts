@@ -1,0 +1,80 @@
+import { test, expect } from "@playwright/test";
+test("four offline story scenes stay synchronized during touch navigation", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await expect
+    .poll(() =>
+      page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+    )
+    .toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  await tap("开始救援");
+  await tap("返回封面");
+  await tap("开始救援");
+  const stage = page.locator(".story-stage");
+  await expect(stage.getByText("上一句")).toHaveCount(0);
+  const layout = () =>
+    stage
+      .locator("section, .face, strong, .gold, .story-dots")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON()),
+      );
+  let initial: Awaited<ReturnType<typeof layout>> | undefined;
+  let previous;
+  for (let step = 1; step <= 4; step++) {
+    if (step > 1) await tap("继续");
+    if (step === 2) {
+      await tap("上一句");
+      await expect(stage.locator(".fault")).toHaveCount(0);
+      await tap("继续");
+    }
+    await expect(stage.locator('[aria-current="step"]')).toHaveText(
+      String(step),
+    );
+    await expect(stage.locator(".fault")).toHaveCount(step === 2 ? 1 : 0);
+    await expect(stage.locator(".pose:visible")).toHaveCount(1);
+    await stage
+      .locator("img")
+      .evaluateAll((nodes) =>
+        Promise.all(nodes.map((n) => (n as HTMLImageElement).decode())),
+      );
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByRole("button", { name: "教师控制" })).toHaveCount(0);
+    await expect(stage.locator(".story-actions button:active")).toHaveCount(0);
+    const current = await layout();
+    initial ??= current;
+    expect(current).toEqual(initial);
+    const dots = await stage.locator(".story-dots").boundingBox();
+    expect(dots!.x + dots!.width / 2).toBeCloseTo(
+      page.viewportSize()!.width / 2,
+      1,
+    );
+    const face = stage.locator(".face");
+    await expect(face).toHaveCSS("object-fit", "contain");
+    expect(
+      await face.evaluate((img: HTMLImageElement) => [
+        img.naturalWidth,
+        img.naturalHeight,
+      ]),
+    ).toEqual([424, 376]);
+    if (step > 1) {
+      const back = await stage.getByText("上一句").boundingBox();
+      previous ??= back;
+      expect(back).toEqual(previous);
+    }
+    if (process.env.STORY_CAPTURE)
+      await page.screenshot({
+        path: `design/review/story-v2/act-${step}.png`,
+        animations: "disabled",
+      });
+  }
+  await tap("进入任务地图");
+  await expect(
+    page.getByRole("heading", { name: "星球任务地图" }),
+  ).toBeVisible();
+});

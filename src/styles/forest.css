@@ -3,7 +3,6 @@
   --navy: #05316c;
   --frame: #0a84cf;
   --shine: inset 0 0 0 0.16cqw #ffffff90, inset 0 0.14cqw 0.15cqw white;
-  --lift: 0 0.23cqw 0 #005495, 0 0.4cqw 0.45cqw #034f8560;
   --ocean: linear-gradient(#27b7ff, #0085e2 15%, #0064be 64%, #0056aa);
   --deep: linear-gradient(170deg, #008be2, #005bb1 33%, #004386 85%);
   --control: 4.65cqw;
@@ -39,7 +38,7 @@
     border: 0.12cqw solid #8ee7ff;
     border-radius: 0.84cqw;
     background: var(--ocean);
-    box-shadow: var(--shine), var(--lift);
+    box-shadow: var(--button-depth);
     text-shadow: 0 0.1em 0.09em #003367;
     color: white;
     min-height: 44px;
@@ -172,9 +171,8 @@
     border-radius: var(--curve);
     border: 0.14cqw solid #53cbff;
     box-shadow:
-      inset 0 0.1cqw 0.08cqw white,
       inset 0 0 0 0.22cqw #53ceffbb,
-      var(--lift);
+      var(--button-depth);
   }
   .workkit .toolbox .command:not([aria-disabled="true"]) {
     background: var(--ocean);
@@ -413,10 +411,8 @@
     background: linear-gradient(#98fc27, #40c507 30%, #008c05 90%);
     border-color: #63ea10;
     box-shadow:
-      inset 0 0.12cqw 0.1cqw white,
       inset 0 0 0 0.22cqw #74ef1d,
-      0 0.25cqw 0 #007013,
-      0 0.4cqw 0.4cqw #08471666;
+      var(--button-depth);
     text-shadow: 0 0.12em 0.12em #005318;
   }
   .workkit .run-controls button:last-child {
@@ -427,7 +423,7 @@
     border-color: white;
     box-shadow:
       inset 0 0 0 0.14cqw #6dc0f5,
-      0 0.24cqw 0 #4192ca;
+      var(--button-depth);
   }
   .workkit .run-controls .primary[aria-disabled="true"] {
     background: linear-gradient(#bceaa4, #62b747);
@@ -435,7 +431,7 @@
     text-shadow: 0 1px white;
     box-shadow:
       inset 0 0 0 0.15cqw #d5ffbb,
-      0 0.24cqw 0 #45792f;
+      var(--button-depth);
   }
   .workkit .run-controls button[aria-disabled="true"] {
     filter: saturate(0.55);
@@ -502,7 +498,7 @@
     :is(.workspace-actions, .difficulty-controls, .level-nav)
     button:not(:disabled):not([aria-disabled="true"]):hover {
     background: var(--ocean);
-    box-shadow: var(--shine), var(--lift);
+    box-shadow: var(--button-depth);
     color: white;
     filter: brightness(1.08);
   }

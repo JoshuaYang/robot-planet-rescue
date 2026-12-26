@@ -1,18 +1,3 @@
-.cover-gems {
-  display: flex;
-  width: min(95%, 28cqw);
-  justify-content: space-around;
-  margin-block-end: 1cqw;
-}
-.cover-gems img {
-  width: 17%;
-  filter: drop-shadow(0 0 0.55rem #81eaff);
-}
-.continue-class {
-  margin-inline-start: 0.6em;
-  margin-block-start: 0.5em;
-  font-size: clamp(1rem, 1.4cqw, 2rem);
-}
 .course-stage {
   width: min(100%, calc(100svh * 16 / 9));
   aspect-ratio: 16 / 9;
@@ -42,9 +27,7 @@
   background: linear-gradient(#1387db, #0a4e94);
   color: white;
   border: 2px solid #8ce5ff;
-  box-shadow:
-    inset 0 2px 0 #ffffff45,
-    0 3px 0 #093365;
+  box-shadow: var(--button-depth);
   border-radius: 1em;
   min-height: 48px;
   font-size: clamp(1rem, 1.4cqw, 2rem);
@@ -59,27 +42,6 @@
 }
 .course-button.gold:hover {
   background: #ffd658;
-}
-.story-stage {
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-}
-.story-art {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  min-height: 0;
-  justify-items: center;
-}
-.story-art img {
-  display: block;
-  width: min(82%, 34cqw);
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 0.45rem 0.6rem #08203aac);
-}
-.story-art img:first-child {
-  width: min(75%, 30cqw);
 }
 .course-dialogue {
   border: solid clamp(3px, 0.35cqw, 7px) #6bcfff;
@@ -106,31 +68,6 @@
   margin: 0.2em 0;
   line-height: 1.4;
   font-weight: 700;
-}
-.story-actions {
-  display: flex;
-  gap: 0.4em;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.story-dots {
-  display: flex;
-  gap: 0.65em;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-weight: 800;
-}
-.story-dots li {
-  border-radius: 50%;
-  padding: 0.15em 0.48em;
-  background: #0e477b;
-  color: #e7f6ff;
-}
-.story-dots [aria-current] {
-  background: #ffd65a;
-  color: #382505;
 }
 .map-top {
   justify-content: flex-start;
@@ -181,12 +118,6 @@
   }
   .course-dialogue {
     flex-wrap: wrap;
-  }
-  .story-art img {
-    width: 95%;
-  }
-  .story-art img:first-child {
-    width: 88%;
   }
 }
 

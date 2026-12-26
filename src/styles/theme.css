@@ -2,6 +2,10 @@
   color-scheme: dark;
   --space: #081b3a;
   --snow: #f5fbff;
+  /* Model the bevel inside the border so the button has one silhouette. */
+  --button-depth:
+    inset 0 0.09em 0.18em #ffffff38, inset 0 -0.12em 0.2em #00183c33,
+    0 0.12em 0.23em #001e5152;
   --signal: #ffd54d;
   --blue: #438fe6;
   --green: #51b978;
@@ -143,10 +147,7 @@ h1:focus-visible {
     #0b437a 50%,
     #12568b 100%
   );
-  box-shadow:
-    inset 0 2px 0 #fff7,
-    0 4px 0 #082e5b,
-    0 8px 15px #02152b70;
+  box-shadow: var(--button-depth);
   text-shadow: 0 1px 2px #001c3a;
 }
 .stage .ui-button:hover {
@@ -166,10 +167,7 @@ h1:focus-visible {
   text-shadow: 0 1px 0 #fff9;
   box-shadow:
     inset 0 0 0 2px #eba526,
-    inset 0 3px 0 #fff9,
-    0 0.2em 0 #a65504,
-    0 0.34em 0 #5c310d,
-    0 0.42em 0.65em #031c3b99;
+    var(--button-depth);
 }
 .stage .cover-cta:hover {
   background: linear-gradient(#fff6c0, #ffbf3c);

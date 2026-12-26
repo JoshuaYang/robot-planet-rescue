@@ -1,0 +1,58 @@
+import { test, expect } from "@playwright/test";
+
+test("formal cover loads offline and preserves teacher, story and resume navigation", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await expect
+    .poll(() =>
+      page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+    )
+    .toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  const stage = page.locator(".rescue-cover");
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  const capture = async (name: string) => {
+    await stage
+      .locator("img")
+      .evaluateAll((nodes) =>
+        Promise.all(nodes.map((n) => (n as HTMLImageElement).decode())),
+      );
+    await page.evaluate(() => document.fonts.ready);
+    if (process.env.COVER_CAPTURE)
+      await page.screenshot({
+        path: `design/review/course-cover-v2/${name}.png`,
+        animations: "disabled",
+      });
+  };
+  await expect(
+    stage.getByRole("heading", { name: "机器人星球救援计划" }),
+  ).toBeVisible();
+  await expect(stage.locator(".rescue-gems img")).toHaveCount(5);
+  await expect(stage.locator("img")).toHaveCount(9);
+  await capture("cover");
+  expect(
+    await stage
+      .locator(".rescue-bobo")
+      .evaluate((img: HTMLImageElement) => img.naturalWidth / img.clientWidth),
+  ).toBeGreaterThan(2);
+  await tap("教师控制");
+  await expect(
+    page.getByRole("dialog", { name: "教师控制面板" }),
+  ).toBeVisible();
+  await capture("teacher");
+  await tap("关闭");
+  await tap("开始救援");
+  await expect(page.getByRole("region", { name: "小布的故事" })).toBeVisible();
+  await tap("跳过故事");
+  await tap("返回封面");
+  await expect(stage.getByRole("heading")).toBeFocused();
+  await capture("resume");
+  await tap("继续上次救援");
+  await expect(
+    page.getByRole("heading", { name: "星球任务地图" }),
+  ).toBeVisible();
+});

@@ -117,3 +117,17 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 [七张原图](../design/mission-map/v2/) · [生成提示词与参考路径](../design/mission-map/v2/prompts.json) · [独立素材预览](../design/review/mission-map-v2/assets.jpg)
 
 星空 sky 为 RGB，training、forest、mine、checkpoint、workshop、base 为独立 RGBA 透明浮岛。基地空平台在页面叠加原版 spaceship/spaceship.png。母稿仅作视觉参考。执行 `python3 scripts/mission_map.py`，保留背景分辨率，按 Alpha 边界去除透明外边距，浮岛等比缩至 960×720 内，以质量 94 导出至 public/assets/mission-map/v2/。完整加工入口也包含此步骤。asset-index.json 的 missionMapV2 保存原图哈希，derivatives 登记资源路径、处理框、尺寸、锚点、字节数和哈希，构建自动加入离线缓存。
+
+## 正式课程封面 V2
+
+[生成记录](../design/course-cover/v2/prompts.json) · [透明标题](../design/course-cover/v2/logo.png) · [背景原图](../design/course-cover/v2/background.png)
+
+母稿只作生成参考。运行 `python3 scripts/course_cover.py` 将标题（1774×887，RGBA，无损 WebP）及背景（1672×941，RGB，WebP 质量 95）按原尺寸导出至 public/assets/course-cover/v2/。完整素材构建也调用该步骤。asset-index.json 的 courseCoverV2 保存原图 SHA-256，derivatives 登记路径、尺寸、处理框、字节数与哈希。生产构建自动加入离线缓存。角色、飞船与宝石沿用原有资源索引。
+
+封面专用[高清挥手立绘](../design/course-cover/v2/bobo-wave-hd.png)以原始 403×419 挥手图为参考生成，详见[生成记录](../design/course-cover/v2/bobo-wave-hd.json)。同一脚本将 1254×1254 RGBA 原图无损导出为 bobo-wave-hd.webp，其他场景继续使用原素材。
+
+## 开场剧情 V2
+
+[构图母稿](../design/ui-mockups/v2/story-master.png) 仅供对照。四幕复用 course-cover/v2/background.webp、spaceship/launch-platform.png、spaceship/spaceship.png 和原版表情母图。背景生成提示沿用[封面记录](../design/course-cover/v2/prompts.json)，本轮无新增生成式图片或提示词。
+
+运行 `python3 scripts/story.py` 从原版 bobo-actions.png 提取 wave、surprise、think、approval 四个原尺寸透明区域，在 public/assets/story/v2 输出无损 WebP。裁切区域、脚底坐标与 SHA-256 见 asset-index.json。同一脚本按头部中心从 bobo-expressions.png 提取四张 424×376 的 face-*.webp，保留两耳、天线和表情装饰，检查透明边距。全量加工脚本注册这八项。警告与电流为 OpeningStory.vue 内联 SVG，由剧情状态控制，无外部依赖。

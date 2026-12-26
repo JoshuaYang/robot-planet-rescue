@@ -1,31 +1,40 @@
 <script setup lang="ts">
 import UiIcon from "./UiIcon.vue";
-import { assetUrl } from "../resources/catalog";
+import { assets, assetUrl } from "../resources/catalog";
 
 defineEmits<{ back: []; done: [] }>();
 const slide = defineModel<number>({ default: 0 });
 const lines = [
   "大家好！我是小布，来自机器人星球。很高兴认识你们！",
-  "不好啦！飞船出了故障，五颗能量宝石散落在不同地方。飞船飞不起来了！",
+  "不好啦！飞船出了故障，五颗能量宝石散落在不同地方。\n飞船飞不起来了！",
   "我需要正确的指令才能行动。你们愿意当我的小小程序员吗？",
   "太棒了！我们一起找回五颗能量宝石，帮飞船恢复能量吧！",
 ];
-const portraits = [
-  "characters/portraits/cover-wave.png",
-  "characters/bobo-actions/surprise.png",
-  "characters/bobo-actions/think.png",
-  "characters/bobo-actions/celebrate.png",
-] as const;
+const poses = ["wave", "surprise", "think", "approval"].map((name) => {
+  const path = `story/v2/${name}.webp`;
+  const { anchor, width, height } = assets.get(path)!;
+  const [x = width / 2, y = height] = anchor ?? [];
+  return {
+    src: assetUrl(path),
+    style: {
+      width: `${width / 15}%`,
+      transform: `translate(${(-100 * x) / width}%,${(-100 * y) / height}%)`,
+    },
+  };
+});
+const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
+  assetUrl(`story/v2/face-${name}.webp`),
+);
 </script>
 
 <template>
   <main class="viewport">
-    <div
-      class="course-stage story-stage"
-      :style="{
-        '--course-art': `url('${assetUrl('backgrounds/launch-bg.webp')}')`,
-      }"
-    >
+    <div class="story-stage">
+      <img
+        class="sky"
+        :src="assetUrl('course-cover/v2/background.webp')"
+        alt=""
+      />
       <header class="course-top">
         <button type="button" class="course-button" @click="$emit('back')">
           <UiIcon name="back" />返回封面
@@ -34,17 +43,67 @@ const portraits = [
           跳过故事<UiIcon name="next" />
         </button>
       </header>
-      <div class="story-art">
-        <img :src="assetUrl(portraits[slide] ?? portraits[0])" alt="小布" />
+
+      <img
+        class="pad"
+        :src="assetUrl('spaceship/launch-platform.png')"
+        alt=""
+      />
+      <div class="feet"></div>
+      <img
+        v-for="(pose, i) in poses"
+        v-show="slide === i"
+        :key="pose.src"
+        class="pose"
+        :style="pose.style"
+        :src="pose.src"
+        alt="小布"
+      />
+      <div class="craft">
         <img
           :src="assetUrl('spaceship/spaceship.png')"
           alt="能量耗尽的救援飞船"
         />
+        <svg
+          v-if="slide === 1"
+          class="fault"
+          viewBox="0 0 320 320"
+          role="img"
+          aria-label="飞船故障"
+        >
+          <g stroke="#ffab18" stroke-width="4" stroke-linejoin="round">
+            <path d="M231 92h16l18-20h15v-9" fill="none" />
+            <path
+              d="M274 25q6-10 12 0l18 30q4 9-6 9h-36q-10 0-6-9Z"
+              fill="#d55309"
+            />
+          </g>
+          <path
+            d="M280 34v13m0 8v.5"
+            stroke="#fff9a4"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M231 92h16l18-20h15v-9"
+            stroke="#fff9a4"
+            stroke-width="1.6"
+            fill="none"
+          />
+          <path
+            class="spark"
+            d="M54 127l-7-15-9 3-7-17-9 1m36 4-2-12-10-3m222 44 9-15 9 3 10-13h8m-26 37 10-8 6 3"
+            fill="none"
+            stroke="white"
+            stroke-width="2.6"
+          />
+        </svg>
       </div>
       <section class="course-dialogue" aria-label="小布的故事">
+        <img class="face" :src="faces[slide]" alt="" />
+        <strong>小布</strong>
         <div aria-live="polite">
-          <strong>小布</strong>
-          <p>{{ lines[slide] }}</p>
+          <p :key="slide">{{ lines[slide] }}</p>
         </div>
         <div class="story-actions">
           <button
@@ -69,7 +128,7 @@ const portraits = [
             class="course-button gold"
             @click="$emit('done')"
           >
-            查看任务<UiIcon name="next" />
+            进入任务地图<UiIcon name="next" />
           </button>
         </div>
       </section>
@@ -85,3 +144,190 @@ const portraits = [
     </div>
   </main>
 </template>
+<style scoped>
+.story-stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 177.77778svh);
+  aspect-ratio: 16/9;
+  background: linear-gradient(#3971db, #445fc0);
+  font-family: var(--display-font);
+  isolation: isolate;
+}
+.story-stage > * {
+  position: absolute;
+}
+.sky {
+  width: 100%;
+  height: 89%;
+  mask-image: linear-gradient(black 95%, transparent);
+  z-index: -1;
+}
+.course-top {
+  inset: 2% 1.3% auto;
+}
+.story-stage button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  font-weight: 900;
+  font-size: 1.65cqw;
+  min-height: max(44px, 3.75cqw);
+  padding: 0 1.5cqw;
+  border-radius: 5em;
+  border-width: 0.2cqw;
+  background: linear-gradient(#1db9ff, #006fd1 42%, #004eae);
+  white-space: nowrap;
+}
+.story-stage button:active {
+  transform: translateY(0.16cqw);
+}
+.story-stage button.gold {
+  background: linear-gradient(#fff878, #ffdc24 45%, #ffa908);
+}
+.story-stage button:hover {
+  filter: brightness(1.08);
+}
+.story-stage :deep(button svg) {
+  width: 1.3em;
+  height: 1.3em;
+}
+.pad {
+  left: 16%;
+  top: 61%;
+  width: 29%;
+  height: 14%;
+}
+.pose {
+  left: 30.5%;
+  top: 67.1%;
+}
+.feet,
+.craft:before {
+  background: radial-gradient(ellipse, #03104fcc, transparent 70%);
+  width: 17%;
+  height: 4%;
+  left: 22%;
+  top: 65.2%;
+}
+.craft {
+  width: 31%;
+  left: 56.8%;
+  top: 18.5%;
+}
+.craft img {
+  width: 100%;
+  display: block;
+}
+.craft:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 9%;
+  top: 87%;
+  width: 82%;
+  height: 10%;
+}
+.fault {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 0.45cqw orange);
+}
+.spark {
+  filter: drop-shadow(0 0 3px cyan);
+}
+.story-stage .course-dialogue {
+  inset: 79% 1.3% auto;
+  height: 13%;
+  padding: 0 1.1cqw;
+  gap: 1cqw;
+  flex-wrap: nowrap;
+  border-radius: 2.2cqw;
+  background: linear-gradient(#f1fdff, #c5edff);
+  font-size: 1.8cqw;
+  color: #082d68;
+}
+.face {
+  flex: 0 0 7.8%;
+  width: 7.8%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center;
+  margin-right: -0.7cqw;
+}
+strong {
+  white-space: nowrap;
+  background: linear-gradient(#c2f6ff, #65d6ff);
+  padding: 0.18em 0.55em;
+  border-radius: 2em;
+}
+.course-dialogue div[aria-live] {
+  flex: 1;
+  border-left: 0.18cqw solid #73ccf3;
+  padding-left: 1cqw;
+}
+.course-dialogue p {
+  font-weight: 900;
+  line-height: 1.36;
+  white-space: pre-line;
+}
+.story-actions,
+.story-dots {
+  display: flex;
+  gap: 0.85cqw;
+}
+.story-actions button {
+  font-size: 1.5cqw;
+  min-height: max(44px, 3.55cqw);
+}
+.story-actions .gold {
+  width: max(13cqw, 8.35em);
+  padding-inline: 0.45cqw;
+}
+.story-dots {
+  bottom: 4%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-dots li {
+  display: grid;
+  place-items: center;
+  width: 2.35cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #053572;
+  color: white;
+  font-size: 1.5cqw;
+  font-weight: 900;
+}
+.story-dots [aria-current] {
+  background: #ffda41;
+  color: #522a09;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fault {
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    to {
+      opacity: 0.72;
+    }
+  }
+  .course-dialogue p {
+    animation: read-in 0.18s ease-out;
+  }
+  @keyframes read-in {
+    from {
+      opacity: 0.55;
+      transform: translateY(0.2em);
+    }
+  }
+}
+@container (width < 1000px) {
+  .story-stage button {
+    font-size: max(12px, 1.6cqw);
+  }
+}
+</style>
