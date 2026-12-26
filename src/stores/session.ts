@@ -98,7 +98,6 @@ export const useSession = defineStore("session", () => {
       (resumeScene.value !== "cover" ||
         Object.keys(progress.value.results).length > 0),
   );
-  const held = ref(false);
   const attempt = ref(0);
   watch(
     scene,
@@ -232,20 +231,46 @@ export const useSession = defineStore("session", () => {
       send("boardShip");
   }
 
+  // Teacher replays use temporary slots. Keep the successful flight in the save.
+  const replay = ref(freshFlight());
+  const launchFlight = computed({
+    get: () => (flight.value.phase === "success" ? replay.value : flight.value),
+    set: (next) => {
+      if (flight.value.phase === "success") replay.value = next;
+      else flight.value = next;
+    },
+  });
+  watch(
+    scene,
+    (next) => {
+      if (next === "launch" && flight.value.phase === "success")
+        replay.value = { ...freshFlight(), assisted: flight.value.assisted };
+    },
+    { immediate: true, flush: "sync" },
+  );
+
   function equip(gem: GemId) {
     if (scene.value === "launch")
-      flight.value = installGem(flight.value, progress.value.earnedGems, gem);
+      launchFlight.value = installGem(
+        launchFlight.value,
+        progress.value.earnedGems,
+        gem,
+      );
   }
 
   function launch() {
     if (scene.value === "launch")
-      flight.value = startFlight(flight.value, progress.value.earnedGems);
+      launchFlight.value = startFlight(
+        launchFlight.value,
+        progress.value.earnedGems,
+      );
   }
 
   function flightEvent(event: "ignite" | "finish" | "skip") {
     if (scene.value !== "launch") return;
-    flight.value = advanceFlight(flight.value, event);
-    if (flight.value.phase === "success") send("land");
+    const next = advanceFlight(launchFlight.value, event);
+    launchFlight.value = next;
+    if (next.phase === "success") send("land");
   }
 
   function assistMission(level: LevelId) {
@@ -261,9 +286,8 @@ export const useSession = defineStore("session", () => {
     if (target === "celebration" && flight.value.phase !== "success")
       return false;
     if (target === "launch") {
-      if (flight.value.phase === "success") target = "celebration";
-      else if (flight.value.phase !== "loading")
-        flight.value = { ...flight.value, phase: "loading" };
+      if (launchFlight.value.phase !== "loading")
+        launchFlight.value = { ...launchFlight.value, phase: "loading" };
     }
     if (
       scene.value === "launch" &&
@@ -274,8 +298,17 @@ export const useSession = defineStore("session", () => {
     scene.value = target;
     return true;
   }
+  function fillEnergy() {
+    if (practice) return;
+    for (const id of levelOrder) complete(id, levels[id].basic.reward);
+    flight.value = { ...flight.value, assisted: [] };
+  }
   function prepareTeacherFinale(direct = false) {
-    if (practice || flight.value.phase === "success") return;
+    if (practice) return;
+    if (flight.value.phase === "success") {
+      goTeacher(direct ? "celebration" : "launch");
+      return;
+    }
     for (const id of levelOrder) {
       if (!progress.value.results[id]) skipForClassroom(id);
       authorizeAssistance(id);
@@ -297,7 +330,6 @@ export const useSession = defineStore("session", () => {
     story.value = 0;
     active.value = "training";
     difficulty.value = "basic";
-    held.value = false;
     scene.value = "cover";
     resumeScene.value = "cover";
     attempt.value++;
@@ -317,7 +349,6 @@ export const useSession = defineStore("session", () => {
     draft,
     hasSaved,
     attempt,
-    held,
 
     saveDraft,
     restartMission,
@@ -325,10 +356,12 @@ export const useSession = defineStore("session", () => {
     setAudio,
     assistMission,
     goTeacher,
+    fillEnergy,
     prepareTeacherFinale,
     resetClassroom,
     progress,
     flight,
+    launchFlight,
     equip,
     launch,
     openFlight,

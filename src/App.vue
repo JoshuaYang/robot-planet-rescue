@@ -33,8 +33,6 @@ const difficulty = computed(() => session.difficulty);
 const teacherOpen = ref(
   new URLSearchParams(location.search).get("teacher") === "true",
 );
-const suspended = computed(() => teacherOpen.value || session.held);
-const workspace = ref<InstanceType<typeof GameWorkspace>>();
 function openTeacher() {
   teacherOpen.value = true;
 }
@@ -47,11 +45,6 @@ function shortcut(event: KeyboardEvent) {
     event.preventDefault();
     teacherOpen.value = !teacherOpen.value;
   }
-}
-async function demonstrate(mode: "step" | "run") {
-  teacherOpen.value = false;
-  await nextTick();
-  workspace.value?.[mode]();
 }
 const level = computed(() => levels[active.value][difficulty.value]);
 const content = ref<HTMLElement>();
@@ -109,17 +102,16 @@ function advance() {
 </script>
 
 <template>
-  <div :inert="suspended" :class="{ 'classroom-held': suspended }">
+  <div :inert="teacherOpen" :class="{ 'classroom-held': teacherOpen }">
     <GameWorkspace
       v-if="session.scene === 'workspace'"
-      ref="workspace"
       :key="`${active}-${difficulty}-${session.attempt}`"
       :level="level"
       :gems="session.progress.earnedGems"
       :classroom-map="!session.practice"
       :speed="1"
       :saved-draft="session.draft"
-      :suspended="suspended"
+      :suspended="teacherOpen"
       @back="navigate('levels')"
       @advance="advance"
       @draft="session.saveDraft"
@@ -148,9 +140,9 @@ function advance() {
     />
     <ShipLaunch
       v-else-if="session.scene === 'launch'"
-      :flight="session.flight"
+      :flight="session.launchFlight"
       :earned="session.progress.earnedGems"
-      :suspended="suspended"
+      :suspended="teacherOpen"
       @back="navigate('levels')"
       @teacher="openTeacher"
       @install="session.equip"
@@ -286,14 +278,5 @@ function advance() {
     fixed
     @open="openTeacher"
   />
-  <p v-if="session.held && !teacherOpen" class="classroom-hold" role="status">
-    课堂已暂停。点击「教师」恢复。
-  </p>
-  <TeacherPanel
-    v-if="teacherOpen"
-    @close="teacherOpen = false"
-    @load="workspace?.loadReference()"
-    @step="demonstrate('step')"
-    @run="demonstrate('run')"
-  />
+  <TeacherPanel v-if="teacherOpen" @close="teacherOpen = false" />
 </template>

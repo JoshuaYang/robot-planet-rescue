@@ -12,145 +12,289 @@
 .classroom-held * {
   animation-play-state: paused !important;
 }
-.classroom-hold {
-  position: fixed;
-  inset: auto auto 1rem 1rem;
-  z-index: 18;
-  margin: 0;
-  padding: 0.55em 0.8em;
-  border-radius: 0.65em;
-  color: #fff;
-  background: #0c3661;
-  font-size: 1rem;
-}
 .teacher-panel {
+  --u: min(1vw, 1.777778vh);
+  --rim: calc(0.16 * var(--u));
   position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
+  inset: 0;
+  margin: auto;
+  font: 800 var(--u)/1.2 var(--display-font, "PingFang SC", sans-serif);
+  width: 73em;
+  max-width: none;
   max-height: none;
-  height: 100%;
-  max-width: 100%;
-  width: min(760px, 96vw);
   padding: 0;
   overflow: hidden;
-  border: 2px solid #8ad6ff;
-  border-radius: 16px 0 0 16px;
-  background: #edfaff;
-  color: #113759;
-}
-.teacher-panel[open] {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  color: #08285a;
+  border: 0.26em solid #efffff;
+  border-radius: 2.55em;
+  background: linear-gradient(115deg, #c8f4ff, #edfaff 50%, #adeaff);
+  box-shadow:
+    0 0 0 0.32em cyan,
+    0 0 0 0.52em #007dff,
+    0 0.9em 1.5em #001534dc,
+    inset 0 0 0.85em #00afff;
 }
 .teacher-panel::backdrop {
-  background: #071729a0;
+  background: #00112ec2;
+}
+dialog.teacher-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: min(48px, calc(3.75 * var(--u)));
+  padding: 0 0.4em;
+  border: var(--rim) solid #0083fb;
+  border-radius: calc(1.22 * var(--u));
+  background: linear-gradient(#008aff, #0049ba 49%, #00338c);
+  color: white;
+  font: inherit;
+  font-size: calc(1.68 * var(--u));
+  text-shadow: 0 0.08em 0.13em #00184f;
+  box-shadow:
+    inset 0 0 0 var(--rim) #8fffff,
+    inset 0 0.14em 0.24em white,
+    inset 0 -0.16em 0.35em #008dff,
+    var(--button-depth);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.teacher-panel button:enabled:hover {
+  filter: brightness(1.12);
+}
+.teacher-panel button:enabled:active {
+  filter: brightness(0.88);
+  transform: translateY(0.08em);
+}
+.teacher-panel button:focus-visible {
+  outline: calc(0.21 * var(--u)) solid #ffbd16;
+  outline-offset: 1px;
 }
 .teacher-header {
   display: flex;
-  justify-content: space-between;
-  gap: 0.55rem;
   align-items: center;
-  padding: 0.6rem 0.85rem;
-  background: #0a477d;
-  color: #fff;
+  gap: 1em;
+  height: 5.2em;
+  padding: 0 1.55em 0 2.25em;
+  border-radius: 2.05em;
+  background: linear-gradient(#0063dc, #003793 42%, #00266e);
+  color: white;
+  box-shadow:
+    inset 0 0 0.6em 0.13em #00dfff,
+    0 0.14em white,
+    0 0.34em #0376dc;
 }
 .teacher-header h2 {
-  margin: 0;
-  font-size: clamp(1.2rem, 1.8vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0 auto 0 0;
+  font-size: 2.66em;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0.075em 0.1em #00153e;
+}
+.teacher-header h2 svg {
+  fill: currentColor;
+  fill-rule: evenodd;
+  stroke-width: 0.6;
+}
+.teacher-panel .teacher-header button {
+  width: 1.85em;
+  height: 1.63em;
+  font-size: 2.35em;
+  padding: 0;
+  border-radius: 0.45em;
+}
+.teacher-header button svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 3.1;
 }
 .teacher-body {
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0.65rem 0.85rem 1rem;
-  font-size: clamp(0.94rem, 1.12vw, 1.25rem);
+  display: grid;
+  gap: 1.3em;
+  padding: 2em 0.9em 1em;
 }
 .teacher-body section {
-  border-top: 1px solid #a7c8de;
-  margin-top: 0.68rem;
-  padding-top: 0.4rem;
+  position: relative;
+  padding: 2.3em 0.68em 0.86em;
+  border: 0.12em solid #84cfff;
+  border-radius: 1.5em;
+  background: #ffffff32;
+  box-shadow:
+    inset 0 0 0 0.12em white,
+    inset 0 0 1.45em #48c9ff4d,
+    0 0 0 0.1em #fff;
 }
 .teacher-body h3 {
-  margin: 0.12rem 0 0.42rem;
-  color: #084c7e;
+  position: absolute;
+  top: -0.6em;
+  left: 0.23em;
+  margin: 0;
+  color: white;
+  font-size: 1.8em;
+  letter-spacing: 0.06em;
+  padding: 0.12em 1.65em 0.16em 0.82em;
+  isolation: isolate;
+  filter: drop-shadow(0 0 0.035em #56cfff);
+  text-shadow: 0 0.07em 0.15em #001035;
 }
-.teacher-body p,
-.teacher-confirm p {
-  margin: 0.26rem 0;
-  font-size: inherit;
-  line-height: 1.45;
-}
-.teacher-status {
-  font-weight: 850;
+.teacher-body h3::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.07em -0.34em -0.07em -0.07em;
+  border-radius: 0.72em 0 0 0.3em;
+  background: url("./teacher-tab.svg") right center / 20.25em 100% no-repeat;
+  border-left: 0.05em solid white;
+  box-shadow: inset 0.13em 0 0.13em -0.09em #76eaff;
 }
 .teacher-actions,
 .teacher-missions {
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-  margin: 0.4rem 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.65em;
 }
-.teacher-actions button,
-.teacher-actions select,
-.teacher-missions button {
-  font: inherit;
-  font-weight: 700;
-  background: #d7edfb;
-  color: #133e66;
-  min-height: 44px;
-  padding: 0.35em 0.64em;
-  border: 1px solid #6ca9cc;
-  border-radius: 0.5em;
+.teacher-actions button {
+  height: calc(4.38 * var(--u));
 }
-.teacher-actions select {
-  color-scheme: light;
-  padding: 0.2em;
+.teacher-actions .ui-icon {
+  width: 1.43em;
+  height: 1.43em;
+  filter: drop-shadow(0 0.07em 0.06em #0016385c);
 }
-.teacher-actions label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-}
-.teacher-actions button:hover,
-.teacher-missions button:hover {
-  background: #b7def5;
-}
-.teacher-actions button[aria-pressed="true"] {
-  color: #fff;
-  background: #11679e;
-}
-.teacher-actions button:disabled {
-  border-color: #b5c4cf;
-  background: #e0e8ee;
-  color: #425a69;
-  cursor: default;
-}
-.teacher-actions .teacher-danger {
-  background: #912745;
-  color: #fff;
-  border-color: #7b1a36;
-}
-.teacher-actions .teacher-danger:hover {
-  background: #75223a;
-}
-.teacher-missions button {
+dialog .teacher-missions button {
   display: grid;
   justify-items: center;
-  gap: 0.1em;
-  flex: 1 0 90px;
+  grid-template-rows: minmax(0, 1fr) 2.4em 1.43em;
+  gap: 0.12em;
+  height: 9.25em;
+  padding: 0.28em 0.24em 0.46em;
+  font-size: 1.65em;
+  background: radial-gradient(ellipse, #fff 5%, #d8f7ff 55%, #99ddff);
+  color: #061752;
+  text-shadow: 0 0.08em white;
+  border-color: #54b9ff;
+  box-shadow:
+    inset 0 0 0 var(--rim) white,
+    var(--button-depth);
 }
-.teacher-answer {
-  white-space: normal;
-  background: #dbf0ff;
-  border-radius: 0.4em;
-  padding: 0.5em;
+.teacher-missions button[aria-current] {
+  border-color: #0054dc;
+  box-shadow:
+    inset 0 0 0 0.12em #008fff,
+    var(--button-depth);
+}
+.teacher-missions img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.teacher-missions strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
+  line-height: 1.08;
+  font-weight: 900;
+}
+.teacher-missions strong span {
+  white-space: nowrap;
+}
+.teacher-missions b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.94em;
+  font-size: 1.1em;
+  color: white;
+  text-shadow: 0 0.06em 0.1em #001433;
+  background: linear-gradient(#57dfff, #005aff 48%, #002b83);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.teacher-missions button:nth-child(2) b {
+  background: linear-gradient(#9cec20, #17ae00, #00512b);
+}
+.teacher-missions button:nth-child(3) b {
+  background: linear-gradient(#ffe737, #ff9800, #bc4100);
+}
+.teacher-missions button:nth-child(4) b {
+  background: linear-gradient(#df84ff, #920cf5, #42028b);
+}
+.teacher-missions button:nth-child(5) b {
+  background: linear-gradient(#ffb842, #ff5500, #b71e00);
+}
+.teacher-missions small {
+  font-size: 0.79em;
+  line-height: 1.45;
+  width: 6em;
+  border-radius: 2em;
+  border: 0.09em solid #899eb3;
+  background: linear-gradient(#f8fcff, #c5d3e0);
+  color: #42566a;
+  text-shadow: none;
+  box-shadow: inset 0 0.08em 0.12em white;
+}
+.teacher-missions .completed {
+  background: linear-gradient(#a6ff91, #47dc72);
+  border-color: #12a451;
+  color: #004523;
+}
+.teacher-missions .skipped {
+  background: linear-gradient(#fff589, #ffc128);
+  border-color: #ff9200;
+  color: #743000;
+}
+.teacher-missions .assisted {
+  background: #cddcff;
+  color: #103694;
+  border-color: #6196ed;
+}
+.teacher-actions.teacher-emergency {
+  grid-template-columns: repeat(2, 19em);
+  justify-content: space-between;
+}
+.teacher-emergency button {
+  height: calc(3.9 * var(--u));
+}
+.teacher-panel .teacher-danger {
+  background: linear-gradient(#ff4444, #ef0012 48%, #be0000);
+  border-color: #d60002;
+  box-shadow:
+    inset 0 0.11em 0.15em #ffb697,
+    var(--button-depth);
+  text-shadow: 0 0.08em 0.12em #750000;
+}
+.teacher-panel button:disabled {
+  cursor: default;
+  background: linear-gradient(#f1f3f5, #ccd1d6);
+  color: #515b63;
+  text-shadow: 0 0.05em white;
+  border-color: #a7b0b9;
+  box-shadow:
+    inset 0 0.08em 0.15em white,
+    var(--button-depth);
 }
 .teacher-confirm {
   position: absolute;
-  inset: auto 0 0;
-  padding: 1rem;
-  background: #fff6db;
-  border-top: 2px solid #c9872e;
-  box-shadow: 0 -0.5rem 1.4rem #0828455c;
-  color: #412f14;
+  inset: 0;
+  margin: auto;
+  width: 32em;
+  height: fit-content;
+  border: 0.2em solid #64eaff;
+  border-radius: 1.6em;
+  padding: 1.45em;
+  font-size: 1.55em;
+  background: linear-gradient(white, #c1eeff);
+  box-shadow:
+    0 0 0 0.16em #007aff,
+    0 0 0 100vmax #00143ac9;
+}
+.teacher-confirm p {
+  font-size: inherit;
+  margin: 0 0 1em;
+  line-height: 1.55;
 }
