@@ -180,7 +180,6 @@ function routeState(i: number) {
       <footer class="play-footer">
         <RobotDialogue
           portrait="characters/portraits/avatar-happy.png"
-          feedback=""
           :message="message"
         />
       </footer>

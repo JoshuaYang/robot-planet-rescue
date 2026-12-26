@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
+import { watch } from "vue";
 import UiIcon from "./UiIcon.vue";
 import { assets, assetUrl } from "../resources/catalog";
 
 defineEmits<{ back: []; done: [] }>();
 const slide = defineModel<number>({ default: 0 });
+watch(slide, (index) => {
+  if (index === 1) playEffect("fault");
+});
 const lines = [
   "大家好！我是小布，来自机器人星球。很高兴认识你们！",
   "不好啦！飞船出了故障，五颗能量宝石散落在不同地方。\n飞船飞不起来了！",

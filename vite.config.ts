@@ -19,6 +19,7 @@ function offlineAssets(): Plugin {
           "index.html",
           ...Object.keys(bundle),
           ...index.derivatives.map(({ path }) => `assets/${path}`),
+          "assets/audio/effects.wav",
           "assets/spaceship/placement.json",
           "assets/review.html",
         ]),

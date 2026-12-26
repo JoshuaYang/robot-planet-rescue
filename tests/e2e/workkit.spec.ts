@@ -55,6 +55,7 @@ for (const [name, setup] of [
 for (const [name, width] of [
   ["迷宫森林", 1280],
   ["能量矿洞", 1280],
+  ["能量矿洞", 1920],
   ["智能关卡", 1280],
   ["智能关卡", 1366],
   ["智能关卡", 1920],
@@ -101,11 +102,24 @@ for (const [name, width] of [
           );
         }, end);
       await expect.poll(() => visible(true)).toBe(true);
+      const header = page.locator(".compound-controls");
+      const fixed = name === "能量矿洞" ? await header.boundingBox() : null;
+      if (fixed) {
+        await expect(list.locator(".compound-controls")).toHaveCount(0);
+        const box = (await list.boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(fixed.y + fixed.height - 1);
+        const run = (await page.locator(".run-controls").boundingBox())!;
+        expect(run.y - box.y - box.height).toBeLessThan(width * 0.01);
+        await expect(list.locator(".danger-action").nth(6)).toBeInViewport({
+          ratio: 1,
+        });
+      }
       await list.hover();
       await page.mouse.wheel(0, -900);
       await expect(list.locator(".danger-action").first()).toBeInViewport({
         ratio: 1,
       });
+      if (fixed) expect(await header.boundingBox()).toEqual(fixed);
       const steps = name === "程序维修站" ? 2 : name === "迷宫森林" ? 10 : 11;
       for (let i = 0; i < steps; i++) {
         await tap("单步");

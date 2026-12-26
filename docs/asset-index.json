@@ -726,7 +726,8 @@
         "public/assets/gems/gems/sequence.png",
         "public/assets/gems/gems/loop.png",
         "public/assets/gems/gems/condition.png",
-        "public/assets/gems/gems/debug.png"
+        "public/assets/gems/gems/debug.png",
+        "public/assets/reward/v2/loop.png"
       ],
       "status": "processed"
     },
@@ -5022,6 +5023,26 @@
       "sha256": "04f9816378390030e206400be8094b4f43ed6851b7f804aaa0ebca4d6d42ec97",
       "status": "processed",
       "scale": 0.49107142857142855
+    },
+    {
+      "path": "reward/v2/loop.png",
+      "source": "design/originals/gems/gems.png",
+      "crop": [
+        873,
+        161,
+        1279,
+        567
+      ],
+      "anchor": [
+        203,
+        203
+      ],
+      "width": 406,
+      "height": 406,
+      "bytes": 180601,
+      "sha256": "e4f7a1cfa2ce124ec96731dcf55aea8ac597ee7dbcf64581f7df1a3aa6a5bc91",
+      "status": "processed",
+      "scale": 1
     },
     {
       "path": "backgrounds/planet-bg.webp",

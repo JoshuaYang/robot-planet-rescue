@@ -149,3 +149,13 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 [教师控制面板 V2 设计稿](../design/ui-mockups/v2/teacher-panel-v2.png) 仅作视觉参考。运行时沿用 mission-map/v2 的 training、forest、mine、checkpoint、workshop 五张 WebP，图标复用 UiIcon，无新增位图依赖。
 
 教师面板标题底板使用 src/styles/teacher-tab.svg，右侧为圆角双层透光斜边，随 CSS 打包，无外部依赖。
+
+## 课堂交互音效
+
+- [本地音效合集](../public/assets/audio/effects.wav)为 24 kHz、16 位单声道 PCM，共 17 段。独立的[时间索引](../src/services/effects.json)按毫秒记录起点和长度。只在开发时使用源文件，生产离线缓存包含合成后的 WAV。
+- [生成脚本](../scripts/sound_effects.py)使用 Python 标准库及固定随机种子。运行 `python3 scripts/sound_effects.py` 同步生成音效和时间索引。按钮、机械动作、宝石、推进气流和闪光均由脚本合成。
+- 庆典使用 Sound 生成的短促非语言欢呼，任务编号 `audiogen_6b2fb86983fd438bb593337e003633ce`。保留 [WAV 源文件](../design/audio/cheer.wav)和[配套数据](../design/audio/cheer.dat)。无背景音乐和角色台词。
+
+## 关卡奖励展示图
+
+第三关中央宝石使用 `reward/v2/loop.png`，由 `scripts/process_assets.py` 按原宝石图集的透明间隔取出 406×406 区域，避开小图标左下方过窄的遮罩。五关奖励小布复用 `celebration/v2/cheer.webp`（403×405）。原图和其他场景的游戏图标保留。

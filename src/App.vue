@@ -1,6 +1,20 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
 import { assetUrl, preloadImages, shellArt } from "./resources/catalog";
+import {
+  attachEffects,
+  playEffect,
+  setEffects,
+  stopEffects,
+} from "./services/audio";
+import { canEnter } from "./domain/classroom";
 import { enterShell } from "./services/motion";
 import { useSession } from "./stores/session";
 
@@ -32,6 +46,38 @@ const active = computed(() => session.active);
 const difficulty = computed(() => session.difficulty);
 const teacherOpen = ref(
   new URLSearchParams(location.search).get("teacher") === "true",
+);
+const disposeEffects = attachEffects();
+watch(() => session.teacher.audio.effects, setEffects, {
+  immediate: true,
+  flush: "sync",
+});
+watch(
+  teacherOpen,
+  (open) => {
+    if (open) stopEffects();
+  },
+  { flush: "sync" },
+);
+let unlocked = false;
+watch(
+  () => session.progress,
+  (next, before) => {
+    unlocked =
+      session.scene === "workspace" &&
+      !teacherOpen.value &&
+      levelOrder.some((id) => !canEnter(before, id) && canEnter(next, id));
+  },
+  { flush: "sync" },
+);
+watch(
+  () => session.scene,
+  (scene) => {
+    stopEffects();
+    if (scene === "map" && unlocked) playEffect("unlock");
+    unlocked = false;
+  },
+  { flush: "sync" },
 );
 function openTeacher() {
   teacherOpen.value = true;
@@ -74,6 +120,7 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  disposeEffects?.();
   animation?.kill();
   window.removeEventListener("keydown", shortcut);
 });

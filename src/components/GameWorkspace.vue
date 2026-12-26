@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
 import { computed, nextTick, ref, watch } from "vue";
 import { useExecution } from "../composables/useExecution";
 import { appendAt } from "../domain/program";
@@ -6,7 +7,7 @@ import type { Draft } from "../domain/session-record";
 import type { GemId, Instruction, Program, ProgramPath } from "../domain/model";
 import type { MovementCommand } from "../engine/executor";
 import { type PlayableDifficulty, type TeachingLevel } from "../levels/catalog";
-import { assetUrl, preloadImages } from "../resources/catalog";
+import { assetUrl, preloadImages, rewardGemPath } from "../resources/catalog";
 import RobotDialogue from "./workspace/RobotDialogue.vue";
 import RunControls from "./workspace/RunControls.vue";
 import PanelTitle from "./workspace/PanelTitle.vue";
@@ -100,6 +101,12 @@ const workspaceArt = computed(() => {
 });
 const background = assetUrl(`backgrounds/${props.level.id}-bg.webp`);
 const list = ref<HTMLElement>();
+const fixedRepeat = computed(
+  () =>
+    props.level.id === "mine" &&
+    state.value.program.length === 1 &&
+    state.value.program[0]?.kind === "repeat",
+);
 const activeCommand = ref<MovementCommand>();
 const travel = ref(0);
 const headingNames = { north: "上", east: "右", south: "下", west: "左" };
@@ -114,6 +121,19 @@ const lastAction = computed(() => {
 watch(
   state,
   (next) => {
+    if (next.status === "success") playEffect("gem");
+    else if (
+      ["blocked", "invalid", "unsupported", "limit"].includes(next.status)
+    )
+      playEffect("blocked");
+    else {
+      for (const event of next.events) {
+        if (event.type === "moved") playEffect("move");
+        if (event.type === "turned") playEffect("turn");
+        if (event.type === "mined") playEffect("mine");
+        if (event.type === "emptyOre") playEffect("blocked");
+      }
+    }
     if (next.currentIndex === null) {
       travel.value = 0;
       activeCommand.value = undefined;
@@ -133,41 +153,6 @@ const hasActions = computed(() => {
     : first?.kind === "repeat"
       ? first.body.length > 0
       : state.value.program.length > 0;
-});
-const feedback = ref("");
-let feedbackVersion = 0;
-const pausedHint = "已暂停。点「单步」检查，或点「继续」运行。";
-function blockedMessage(target: Element) {
-  if (state.value.status === "success") return "宝石到手啦！稍等一下。";
-  if (walking.value) return "等小布走完这一步。";
-  if (state.value.status === "paused") return pausedHint;
-  if (state.value.status === "running")
-    return "程序正在运行。点「暂停」后可以用「单步」检查。";
-  if (target.getAttribute("aria-label")?.includes("重复次数"))
-    return "重复次数已到上限或下限。";
-  if (!hasActions.value) return "先点左边，添加一条指令。";
-  return props.level.id === "workshop"
-    ? "点「重置小布」会恢复最初出错的程序。"
-    : "点「重置小布」会恢复初始程序。";
-}
-function blockedClick(event: MouseEvent) {
-  const target =
-    event.target instanceof Element
-      ? event.target.closest('button[aria-disabled="true"]')
-      : null;
-  if (!target) return;
-  event.preventDefault();
-  event.stopPropagation();
-  const message = blockedMessage(target);
-  feedback.value = "";
-  const version = ++feedbackVersion;
-  void nextTick(() => {
-    if (version === feedbackVersion) feedback.value = message;
-  });
-}
-watch(state, () => {
-  ++feedbackVersion;
-  feedback.value = "";
 });
 function guidedPath(program: Program): ProgramPath {
   return program[0]?.kind === "repeat"
@@ -211,11 +196,14 @@ const status = computed(() => {
       )
     )
       return "门关着。红灯的程序可以走到门前，别再往前。";
-    return current.events.some(
+    const reason = current.events.some(
       (event) => event.type === "collision" && event.reason === "boundary",
     )
       ? "前面是地图边缘。换个方向试试！"
       : "前面有障碍物。看看哪一步可以改？";
+    return props.level.id === "workshop"
+      ? reason + "点「重置小布」会恢复最初出错的程序。"
+      : reason;
   }
   if (
     current.status === "success" &&
@@ -236,23 +224,35 @@ const status = computed(() => {
   if (current.status === "incomplete" && props.level.id === "mine")
     return `已采集 ${current.mined.length}/3。采完矿石，再到宝石那一格。`;
   if (current.status === "incomplete")
-    return "指令已经执行完了，还没到宝石。再检查一下路线吧！";
-  if (current.status === "paused") return pausedHint;
+    return props.level.id === "workshop"
+      ? "还没到宝石，检查转弯方向。点「重置小布」会恢复最初出错的程序。"
+      : "还没到宝石，再检查一下路线。点「重置小布」会恢复初始程序。";
+  if (current.status === "running")
+    return "程序正在运行。点「暂停」后可以用「单步」检查。";
+  if (current.status === "paused")
+    return "已暂停。点「单步」检查，或点「继续」运行。";
   if (current.status === "stopped")
     return "已停止。点「运行程序」可从起点再试。";
   if (current.status === "unsupported") return "这条指令暂时不能执行。";
+  if (
+    props.level.mode !== "immediate" &&
+    !hasActions.value &&
+    current.signals.main !== "red"
+  )
+    return props.level.task + "先点左边，添加一条指令。";
   return props.level.task;
 });
 const directionMarker = computed(() =>
-  state.value.status === "blocked" || feedback.value
+  state.value.status === "blocked"
     ? "characters/portraits/avatar-confused.png"
     : "characters/portraits/avatar-happy.png",
 );
 void preloadImages([
   "characters/bobo-idle/atlas.png",
   "characters/bobo-actions/celebrate.png",
+  "celebration/v2/cheer.webp",
   "characters/bobo-walk/atlas.png",
-  `gems/gems/${props.level.reward.gem}.png`,
+  rewardGemPath(props.level.reward.gem),
   `badges/badges/${props.level.reward.badge}.png`,
 ]);
 
@@ -272,6 +272,7 @@ function add(kind: Instruction["kind"]) {
   });
   if (next) {
     edit(next);
+    playEffect("add");
     void nextTick(() => {
       if (list.value) alignProgram(list.value, "end");
     });
@@ -296,11 +297,7 @@ watch(list, (container, _, cleanup) => {
 </script>
 
 <template>
-  <main
-    class="play-viewport"
-    :data-theme="level.id"
-    @click.capture="blockedClick"
-  >
+  <main class="play-viewport" :data-theme="level.id">
     <div
       class="workspace workkit"
       :style="{ '--play-art': `url('${background}')`, ...workspaceArt }"
@@ -328,7 +325,7 @@ watch(list, (container, _, cleanup) => {
             <div class="signal-controls" role="group" aria-label="信号灯">
               <button
                 type="button"
-                :aria-disabled="busy"
+                :disabled="busy"
                 :aria-pressed="state.signals.main === 'red'"
                 @click="setSignal('main', 'red')"
               >
@@ -340,7 +337,7 @@ watch(list, (container, _, cleanup) => {
               </button>
               <button
                 type="button"
-                :aria-disabled="busy"
+                :disabled="busy"
                 :aria-pressed="state.signals.main === 'green'"
                 @click="setSignal('main', 'green')"
               >
@@ -389,10 +386,15 @@ watch(list, (container, _, cleanup) => {
               </span>
             </div>
             <div class="program-slot">
-              <div ref="list" class="program-list" :data-status="state.status">
+              <div
+                ref="list"
+                :class="fixedRepeat ? 'repeat-program' : 'program-list'"
+                :data-status="state.status"
+              >
                 <ProgramList
                   v-if="state.program.length"
                   :program="state.program"
+                  :fixed-repeat="fixedRepeat"
                   :prefix="[]"
                   :active="state.location?.path ?? null"
                   :signal-branch="signalBranch"
@@ -412,7 +414,10 @@ watch(list, (container, _, cleanup) => {
               :has-actions="hasActions"
               :walking="walking"
               :red="state.signals.main === 'red'"
-              @run="run"
+              @run="
+                playEffect('run');
+                run();
+              "
               @pause="pause"
               @resume="resume"
               @step="step"
@@ -461,11 +466,7 @@ watch(list, (container, _, cleanup) => {
       </div>
 
       <footer class="play-footer">
-        <RobotDialogue
-          :portrait="directionMarker"
-          :message="feedback || status"
-          :feedback="feedback"
-        />
+        <RobotDialogue :portrait="directionMarker" :message="status" />
       </footer>
       <TeacherEntry v-if="!rewardVisible" @open="emit('teacher')" />
     </div>

@@ -114,7 +114,7 @@
   filter: brightness(1.14);
 }
 .workspace button:disabled {
-  opacity: 0.48;
+  opacity: 1;
   cursor: default;
 }
 .workspace button:focus-visible,
@@ -388,8 +388,7 @@
     0 2px 0 #082c58;
   text-shadow: 0 1px 1px #052143;
 }
-.workspace:not(:where(.workkit))
-  button:not(:disabled):not([aria-disabled="true"]):hover,
+.workspace:not(:where(.workkit)) button:not(:disabled):hover,
 .workspace select:hover {
   background: linear-gradient(#1e6eaa, #093867);
   color: #fff;
@@ -426,9 +425,6 @@
   box-shadow:
     inset 0 0 0 2px #d39c44,
     0 3px 0 #093e71;
-}
-.workspace .command[aria-disabled="true"] {
-  cursor: default;
 }
 .workspace .command .ui-icon {
   width: 1.5em;
@@ -585,23 +581,7 @@
 .program-list .instruction-list > li[data-active-parent="true"] {
   box-shadow: inset 0 0 0 2px #e4a624;
 }
-.workspace button:disabled {
-  color: #274361;
-  background: #d5e4ee;
-  border-color: #a4bacb;
-  opacity: 1;
-  text-shadow: none;
-  box-shadow: none;
-}
-.workspace .danger-action:disabled {
-  color: #573646;
-  background: #f3dfe4;
-  border-color: #d5a9b4;
-}
-.workspace .command[aria-disabled="true"]:not(:disabled) {
-  cursor: default;
-}
-.workspace button:active:not(:disabled):not([aria-disabled="true"]) {
+.workspace button:active:not(:disabled) {
   transform: translateY(1px);
 }
 .toolbox {
@@ -646,22 +626,22 @@
 .workspace .run-controls {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
-.workspace button[aria-disabled="true"]:not(.command),
-.workspace .command[aria-disabled="true"]:not([data-active="true"]) {
+.workspace button:disabled:not(.command),
+.workspace .command:disabled:not([data-active="true"]) {
   color: #274361;
   background: #d5e4ee;
   border-color: #a4bacb;
   text-shadow: none;
   box-shadow: none;
 }
-.workspace button[aria-disabled="true"]:active {
-  outline: 2px solid #bf781a;
-  outline-offset: -2px;
-}
-
-.dialogue .operation-feedback {
-  color: #83351b;
-  font-weight: 750;
+.workspace .run-controls .primary:disabled {
+  background: linear-gradient(#f1f5f8, #c5d3df);
+  border-color: #ecf6ff;
+  color: #435971;
+  text-shadow: 0 1px white;
+  box-shadow:
+    inset 0 0 0 0.15cqw #a4bacb,
+    var(--button-depth);
 }
 @media (min-width: 901px) {
   .workspace {

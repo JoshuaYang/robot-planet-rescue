@@ -98,6 +98,20 @@ test("finishes all five real missions and the full classroom finale", async ({
         ),
       );
     await expect(reward.getByText("跳过动画")).toHaveCount(0);
+    await expect(reward.locator(".cheer")).toHaveJSProperty(
+      "naturalWidth",
+      403,
+    );
+    if (level.reward.gem === "loop") {
+      const prize = reward.locator(".prize");
+      await expect(prize).toHaveJSProperty("naturalWidth", 406);
+      const gemBox = (await prize.boundingBox())!;
+      const panelBox = (await reward.locator(".panel").boundingBox())!;
+      expect(
+        Math.abs(gemBox.x + gemBox.width / 2 - panelBox.x - panelBox.width / 2),
+      ).toBeLessThan(1);
+      await page.screenshot({ path: info.outputPath("mine-reward.png") });
+    }
     await expect(reward.locator(".prize")).toHaveAttribute(
       "src",
       new RegExp(level.reward.gem + "\\.png$"),

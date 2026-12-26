@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
 import { onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
@@ -6,7 +7,7 @@ import RewardFrame from "./RewardFrame.vue";
 import TeacherEntry from "./TeacherEntry.vue";
 import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
-import { assetUrl } from "../resources/catalog";
+import { assetUrl, rewardGemPath } from "../resources/catalog";
 
 defineProps<{
   level: TeachingLevel;
@@ -29,7 +30,10 @@ function finishMotion() {
   playing.value = false;
   if (dialog.value?.querySelector(".skip:focus")) primary.value?.focus();
 }
-onMounted(() => dialog.value?.showModal());
+onMounted(() => {
+  dialog.value?.showModal();
+  playEffect("reward");
+});
 </script>
 
 <template>
@@ -47,12 +51,13 @@ onMounted(() => dialog.value?.showModal());
       </h2>
       <img
         class="cheer"
-        :src="assetUrl('characters/bobo-actions/celebrate.png')"
+        :src="assetUrl('celebration/v2/cheer.webp')"
         alt="欢呼的小布"
       />
       <img
         class="prize"
-        :src="assetUrl(`gems/gems/${level.reward.gem}.png`)"
+        :class="{ 'loop-prize': level.reward.gem === 'loop' }"
+        :src="assetUrl(rewardGemPath(level.reward.gem))"
         alt="本关能量宝石"
       />
       <img
@@ -178,15 +183,20 @@ h2 span:last-child {
   pointer-events: none;
 }
 .cheer {
-  width: 28%;
-  top: 18.2%;
-  left: 9.1%;
+  width: 22.4%;
+  top: 21.25%;
+  left: 11.9%;
 }
 .prize {
   width: 22.4%;
   top: 19.6%;
   left: 38.8%;
   filter: drop-shadow(0 0.3cqw 0.35cqw #ffd921);
+}
+.loop-prize {
+  width: 17.45%;
+  top: 22.85%;
+  left: 41.275%;
 }
 .medal {
   width: 21%;

@@ -88,6 +88,17 @@ export const useSession = defineStore("session", () => {
   const story = ref(meta.story);
   const drafts = ref(meta.drafts);
   const teacher = ref(meta.teacher);
+  const effectsKey = `robot-rescue:effects:${import.meta.env.BASE_URL}`;
+  try {
+    const stored = localStorage.getItem(effectsKey);
+    if (stored === "true" || stored === "false")
+      teacher.value = {
+        ...teacher.value,
+        audio: { ...teacher.value.audio, effects: stored === "true" },
+      };
+  } catch {
+    /* Preferences can also live in memory. */
+  }
 
   const draft = computed(
     () => drafts.value[draftKey(active.value, difficulty.value)],
@@ -162,6 +173,13 @@ export const useSession = defineStore("session", () => {
     difficulty.value = value;
   }
   function setAudio(channel: AudioChannel, enabled: boolean) {
+    if (channel === "effects") {
+      try {
+        localStorage.setItem(effectsKey, String(enabled));
+      } catch {
+        /* Local storage is optional. */
+      }
+    }
     teacher.value = {
       ...teacher.value,
       audio: { ...teacher.value.audio, [channel]: enabled },
@@ -327,7 +345,11 @@ export const useSession = defineStore("session", () => {
     replay.value = freshFlight();
     ended.value = false;
     drafts.value = {};
-    teacher.value = defaultTeacher();
+    const defaults = defaultTeacher();
+    teacher.value = {
+      ...defaults,
+      audio: { ...defaults.audio, effects: teacher.value.audio.effects },
+    };
 
     story.value = 0;
     active.value = "training";

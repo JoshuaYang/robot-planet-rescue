@@ -163,8 +163,8 @@ test("advanced stages and workspace art are available offline", async ({
     );
   expect(widths[0]! / widths[1]!).toBeCloseTo(2, 1);
   expect(widths).toHaveLength(2);
-  await page.getByRole("button", { name: "运行程序" }).tap({ force: true });
-  await expect(page.getByText("先点左边，添加一条指令。")).toBeVisible();
+  await expect(page.getByRole("button", { name: "运行程序" })).toBeDisabled();
+  await expect(page.getByText(/先点左边，添加一条指令/)).toBeVisible();
   await page.screenshot({ path: info.outputPath("forest-workspace.png") });
   await page.getByRole("button", { name: "选关" }).tap();
   await page.getByRole("button", { name: /指令训练基地/ }).tap();
@@ -179,7 +179,7 @@ test("advanced stages and workspace art are available offline", async ({
   ).toBeVisible();
 });
 
-test("disabled command feedback follows running, paused and reset states", async ({
+test("disabled controls ignore taps while guidance follows the program state", async ({
   page,
 }) => {
   await page.clock.install();
@@ -188,11 +188,25 @@ test("disabled command feedback follows running, paused and reset states", async
     page.getByRole("button", { name, exact: true });
   const pressDisabled = async (name: string) => {
     const control = button(name);
-    await expect(control).toHaveAttribute("aria-disabled", "true");
+    await expect(control).toHaveJSProperty("disabled", true);
+    const message = await page.locator(".dialogue p").innerText();
+    await control.evaluate((el) =>
+      el.addEventListener("click", () =>
+        el.setAttribute("data-clicked", "true"),
+      ),
+    );
     const box = (await control.boundingBox())!;
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(control).not.toHaveAttribute("data-clicked", "true");
+    await expect(page.locator(".dialogue p")).toHaveText(message);
   };
+  const run = button("运行程序");
+  const gray = /rgb\(197, 211, 223\)/;
+  await expect(run).toHaveCSS("background-image", gray);
+  await pressDisabled("运行程序");
+  await expect(page.locator(".dialogue p")).toContainText("先点左边");
   for (let i = 0; i < 3; i++) await button("向左转").tap();
+  await expect(run).not.toHaveCSS("background-image", gray);
   await button("运行程序").tap();
   await pressDisabled("向右转");
   await expect(page.locator(".dialogue p")).toContainText("点「暂停」");

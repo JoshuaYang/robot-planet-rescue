@@ -24,7 +24,7 @@ const palette = computed(() =>
       v-for="[command, details] in palette"
       :key="command"
       class="command"
-      :aria-disabled="disabled"
+      :disabled="disabled"
       :data-active="level.mode === 'immediate' && activeCommand === command"
       type="button"
       @click="$emit('add', command)"

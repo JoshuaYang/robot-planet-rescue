@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { gsap } from "gsap";
 import placement from "../../public/assets/spaceship/placement.json";
@@ -140,6 +141,9 @@ function charge() {
   }
 }
 
+watch(count, (value, previous) => {
+  if (value > previous) playEffect("charge", 0.88 + 0.09 * (value - 1));
+});
 watch(
   () => props.suspended,
   (paused) => motion?.paused(!!paused),
@@ -153,6 +157,7 @@ watch(
     motion = timeline;
     if (phase === "countdown") {
       countdown.value = 5;
+      playEffect("tick");
       // Keep a double tap on the launch control from immediately skipping the show.
       skipEnabled.value = false;
       timeline.call(
@@ -166,12 +171,14 @@ watch(
         timeline.call(
           () => {
             countdown.value = n;
+            playEffect("tick");
           },
           [],
           5 - n,
         );
       timeline.call(() => emit("flightEvent", "ignite"), [], 5);
     } else if (phase === "liftoff") {
+      playEffect("liftoff");
       timeline
         .to(rocket.value!, {
           yPercent: reduced.matches ? 0 : -155,
@@ -317,7 +324,7 @@ onBeforeUnmount(() => motion?.kill());
         ><span :key="countdown">{{ countdown }}</span></output
       >
       <footer class="play-footer">
-        <RobotDialogue :portrait="portrait" feedback="" :message="message" />
+        <RobotDialogue :portrait="portrait" :message="message" />
       </footer>
       <TeacherEntry @open="emit('teacher')" />
     </div>

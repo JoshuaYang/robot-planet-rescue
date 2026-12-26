@@ -192,7 +192,7 @@
       border-color: #e3a52d;
       padding: 0.38cqw;
     }
-    .program-list .compound-controls {
+    .compound-controls {
       margin: 0;
       display: flex;
       justify-content: space-between;
@@ -252,27 +252,52 @@
     }
   }
 }
-.play-viewport[data-theme="mine"] .workkit .compound-controls {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+.repeat-program,
+.repeat-program > ol,
+.repeat-program > ol > li {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.repeat-program > ol > li {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 0.13cqw solid #e3a52d;
+  border-radius: 1cqw;
+  background: #fff9e1;
+  overflow: clip;
+}
+.repeat-program .compound-controls {
   background: #ffe7a2;
-  border-radius: 0.78cqw;
-  box-shadow: 0 0.12cqw 0.2cqw #7f52032a;
+  margin: 0;
+  padding: 0.15cqw 0.45cqw;
 }
-.play-viewport[data-theme="mine"]
-  .workkit
-  .program-list
-  .instruction-list
-  > li:has(> .compound-controls)
-  > .instruction-row {
-  display: none;
+.repeat-program .program-list.repeat-body {
+  height: auto;
+  padding: 0.22cqw 0.45cqw;
+  overscroll-behavior: contain;
 }
-.play-viewport[data-theme="mine"]
-  .workkit
-  .program-list
-  li:has(> .compound-controls) {
-  overflow: visible;
+.repeat-body > strong {
+  font-size: 1.16cqw;
+  color: #784100;
+}
+@media (min-width: 901px) {
+  .workkit .editor:has(.execution-trace) .program-slot:has(.repeat-program) {
+    margin-top: 0.24cqw;
+  }
+  .workkit .repeat-body > .instruction-list {
+    gap: 0.3cqw;
+    grid-auto-rows: var(--repeat-row-height, auto);
+  }
+  .workkit .repeat-body > .instruction-list > li {
+    display: grid;
+    align-items: center;
+    padding-block: 0;
+  }
+  .workkit .repeat-body .instruction-row {
+    min-height: 44px;
+  }
 }
 @media (min-width: 901px) {
   .play-viewport[data-theme="checkpoint"] .workkit {
@@ -467,13 +492,6 @@
   background: linear-gradient(#159756, #00704d);
 }
 
-.play-viewport[data-theme="workshop"]
-  .workkit
-  .editor
-  .instruction-row
-  button[aria-disabled="true"] {
-  pointer-events: auto;
-}
 .play-viewport:not([data-theme="forest"])
   .workkit
   .program-list

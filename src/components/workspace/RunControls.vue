@@ -31,16 +31,14 @@ defineEmits<{ run: []; pause: []; resume: []; step: [] }>();
       v-else
       type="button"
       class="primary"
-      :aria-disabled="(!hasActions && !red) || status === 'success'"
+      :disabled="(!hasActions && !red) || status === 'success'"
       @click="$emit('run')"
     >
       <UiIcon name="play" />运行程序
     </button>
     <button
       type="button"
-      :aria-disabled="
-        !hasActions || walking || !['idle', 'paused'].includes(status)
-      "
+      :disabled="!hasActions || walking || !['idle', 'paused'].includes(status)"
       @click="$emit('step')"
     >
       <UiIcon name="step" />单步

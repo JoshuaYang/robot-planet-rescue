@@ -107,6 +107,15 @@ onBeforeUnmount(() =>
       }}</span>
       <button
         type="button"
+        aria-label="音效"
+        :aria-pressed="session.teacher.audio.effects"
+        :title="session.teacher.audio.effects ? '关闭音效' : '开启音效'"
+        @click="session.setAudio('effects', !session.teacher.audio.effects)"
+      >
+        <UiIcon :name="session.teacher.audio.effects ? 'speaker' : 'muted'" />
+      </button>
+      <button
+        type="button"
         :aria-label="fullscreen ? '退出全屏' : '切换全屏'"
         @click="toggleFullscreen"
       >

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
 import type { Instruction, Program, ProgramPath } from "../domain/model";
 import { commands } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 
 const props = defineProps<{
   program: Program;
+  fixedRepeat?: boolean;
   prefix: ProgramPath;
   active: ProgramPath | null;
   busy: boolean;
@@ -45,7 +47,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
       :data-active-parent="ancestor(pathAt(index)) || undefined"
     >
       <div
-        v-if="instruction.kind !== 'if' || !signalBranch"
+        v-if="!fixedRepeat && (instruction.kind !== 'if' || !signalBranch)"
         class="instruction-row"
       >
         <span class="instruction-name">
@@ -61,12 +63,13 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             type="button"
             class="danger-action"
             :aria-label="`删除第${index + 1}条指令`"
-            :aria-disabled="busy"
+            :disabled="busy"
             @click="
+              playEffect('remove');
               emit(
                 'change',
                 program.filter((_, i) => i !== index),
-              )
+              );
             "
           >
             <UiIcon name="trash" />
@@ -78,7 +81,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
           <button
             type="button"
             aria-label="减少重复次数"
-            :aria-disabled="busy || instruction.count <= 1"
+            :disabled="busy || instruction.count <= 1"
             @click="
               update(index, { ...instruction, count: instruction.count - 1 })
             "
@@ -95,7 +98,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
           <button
             type="button"
             aria-label="增加重复次数"
-            :aria-disabled="busy || instruction.count >= 20"
+            :disabled="busy || instruction.count >= 20"
             @click="
               update(index, { ...instruction, count: instruction.count + 1 })
             "
@@ -103,8 +106,10 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             <UiIcon name="plus" />
           </button>
         </div>
-        <div class="branch-lane">
-          <strong>每次这样走</strong>
+        <div :class="fixedRepeat ? 'program-list repeat-body' : 'branch-lane'">
+          <strong v-if="!fixedRepeat || !instruction.body.length"
+            >每次这样走</strong
+          >
           <ProgramList
             v-if="instruction.body.length"
             :program="instruction.body"

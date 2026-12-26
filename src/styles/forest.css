@@ -48,7 +48,7 @@
     align-items: center;
     justify-content: center;
   }
-  .workkit button:not(:disabled):not([aria-disabled="true"]):hover {
+  .workkit button:not(:disabled):hover {
     filter: brightness(1.08);
   }
   .workkit .difficulty-controls button[aria-pressed="true"] {
@@ -155,7 +155,7 @@
       inset 0 0 0 0.22cqw #53ceffbb,
       var(--button-depth);
   }
-  .workkit .toolbox .command:not([aria-disabled="true"]) {
+  .workkit .toolbox .command:not(:disabled) {
     background: var(--ocean);
   }
   .workkit .command {
@@ -184,10 +184,6 @@
   .workkit .editor .execution-trace {
     font-size: 1.18cqw;
     margin: 0;
-  }
-
-  .workkit .dialogue .operation-feedback {
-    color: #932700;
   }
 
   .workkit .workspace-actions {
@@ -362,7 +358,7 @@
     width: 4cqw;
     font-size: 2cqw;
   }
-  .workkit .instruction-row .danger-action:not([aria-disabled="true"]):hover {
+  .workkit .instruction-row .danger-action:not(:disabled):hover {
     color: #ce271c;
     background: radial-gradient(
       circle closest-side,
@@ -371,7 +367,7 @@
       transparent 85%
     );
   }
-  .workkit .danger-action:not([aria-disabled="true"]):hover svg {
+  .workkit .danger-action:not(:disabled):hover svg {
     transform: rotate(-9deg) scale(1.12);
     filter: drop-shadow(0 2px 1px #ac29182e);
   }
@@ -406,15 +402,7 @@
       inset 0 0 0 0.14cqw #6dc0f5,
       var(--button-depth);
   }
-  .workkit .run-controls .primary[aria-disabled="true"] {
-    background: linear-gradient(#bceaa4, #62b747);
-    color: #12450c;
-    text-shadow: 0 1px white;
-    box-shadow:
-      inset 0 0 0 0.15cqw #d5ffbb,
-      var(--button-depth);
-  }
-  .workkit .run-controls button[aria-disabled="true"] {
+  .workkit .run-controls button:disabled {
     filter: saturate(0.55);
     cursor: default;
   }
@@ -449,7 +437,7 @@
   }
   .workspace.workkit
     :is(.workspace-actions, .difficulty-controls, .level-nav)
-    button:not(:disabled):not([aria-disabled="true"]):hover {
+    button:not(:disabled):hover {
     background: var(--ocean);
     box-shadow: var(--button-depth);
     color: white;

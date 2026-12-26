@@ -1,6 +1,8 @@
 <script setup lang="ts">
 defineProps<{ name: string }>();
 const paths: Record<string, string> = {
+  speaker: "M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 5q6 7 0 14",
+  muted: "M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6",
   settings:
     "M12 8v-4m0 16v-4M8 12H4m16 0h-4M9 9 6 6m12 12-3-3m0-6 3-3M6 18l3-3m7-3a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
   gem: "M2 9l5-6h10l5 6-10 12zM2 9h20M12 3 8 9l4 12 4-12z",

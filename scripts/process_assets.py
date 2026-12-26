@@ -172,6 +172,12 @@ gem_regions=[(max(0,(i*144-30)*2172//720),0,min(2172,((i+1)*144+30)*2172//720),7
 sheet('gems/gems',['command','sequence','loop','condition','debug'],5,1,256,220,
       regions=gem_regions,adjust=gem_mask,atlas=False)
 
+# Reward display: the original sheet has transparent gutters on both sides of
+# the loop gem. Use the full cell without the small-sprite polygon mask.
+loop_box = (873, 161, 1279, 567)
+save(load('gems/gems').crop(loop_box), 'reward/v2/loop.png', 'gems/gems',
+     loop_box, (203, 203), scale=1)
+
 for name in ('planet','training','forest','mine','checkpoint','workshop','launch'):
     source=f'backgrounds/{name}-bg'
     im=load(source)

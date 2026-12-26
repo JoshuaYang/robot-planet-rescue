@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { playEffect } from "../services/audio";
 import { computed, onMounted, onBeforeUnmount, ref } from "vue";
 import { gsap } from "gsap";
 import type { GameProgress, LevelId } from "../domain/model";
@@ -37,10 +38,12 @@ const selected = ref<LevelId>();
 const stage = ref<HTMLElement>();
 let entrance: gsap.core.Timeline | undefined;
 function toggle(id: LevelId) {
+  playEffect("medal");
   entrance?.progress(1);
   selected.value = selected.value === id ? undefined : id;
 }
 onMounted(() => {
+  playEffect("victory");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const find = gsap.utils.selector(stage.value!);
   entrance = gsap

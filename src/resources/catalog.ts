@@ -18,6 +18,10 @@ export function assetUrl(
   return `${base}assets/${path}`;
 }
 
+export function rewardGemPath(gem: import("../domain/model").GemId) {
+  return gem === "loop" ? "reward/v2/loop.png" : `gems/gems/${gem}.png`;
+}
+
 export function preloadImages(paths: readonly string[]) {
   return Promise.allSettled(
     paths.map(async (path) => {
