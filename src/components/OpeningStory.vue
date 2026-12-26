@@ -40,7 +40,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
 
 <template>
   <main class="viewport">
-    <div class="story-stage">
+    <div class="story-stage" :data-slide="slide">
       <img
         class="sky"
         :src="assetUrl('course-cover/v2/background.webp')"
@@ -322,6 +322,60 @@ strong {
   color: #522a09;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .pose {
+    animation:
+      story-hop 0.55s ease-out,
+      story-idle 4.5s 0.55s ease-in-out infinite;
+    --lift: -0.65cqw;
+  }
+  [data-slide="1"] .pose {
+    --lift: -1.5cqw;
+    animation-duration: 0.42s, 3.6s;
+  }
+  [data-slide="2"] .pose {
+    animation: ponder 5s ease-in-out infinite;
+    transform-origin: 30% 65%;
+  }
+  [data-slide="3"] .pose {
+    --lift: -1.1cqw;
+  }
+  @keyframes story-hop {
+    36% {
+      translate: 0 var(--lift);
+    }
+    72% {
+      translate: 0 0;
+    }
+    85% {
+      translate: 0 -0.12cqw;
+    }
+  }
+  @keyframes story-idle {
+    50% {
+      translate: 0 -0.22cqw;
+    }
+  }
+  @keyframes ponder {
+    22%,
+    45% {
+      rotate: -2deg;
+    }
+    75% {
+      rotate: 0deg;
+    }
+  }
+  .spark {
+    animation: spark-fade 2.6s ease-in-out infinite;
+  }
+  @keyframes spark-fade {
+    25%,
+    75% {
+      opacity: 0.22;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
   .fault {
     animation: pulse 1s ease-in-out infinite alternate;
   }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { nextTick, ref } from "vue";
+import { animateProgramEdit } from "./workspace/programMotion";
 import { playEffect } from "../services/audio";
 import type { Instruction, Program, ProgramPath } from "../domain/model";
 import { commands } from "../levels/catalog";
@@ -26,6 +28,19 @@ function ancestor(path: ProgramPath) {
     path.every((value, index) => props.active?.[index] === value)
   );
 }
+const rows = ref<HTMLOListElement>();
+function remove(index: number) {
+  playEffect("remove");
+  emit(
+    "change",
+    props.program.filter((_, i) => i !== index),
+  );
+  void nextTick(() => {
+    const viewport = rows.value?.closest<HTMLElement>(".program-list");
+    if (viewport) animateProgramEdit(viewport, index);
+  });
+}
+
 function update(index: number, instruction: Instruction) {
   emit(
     "change",
@@ -37,6 +52,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
 
 <template>
   <ol
+    ref="rows"
     class="instruction-list"
     :aria-label="prefix.length ? '内部指令' : '指令顺序'"
   >
@@ -64,13 +80,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             class="danger-action"
             :aria-label="`删除第${index + 1}条指令`"
             :disabled="busy"
-            @click="
-              playEffect('remove');
-              emit(
-                'change',
-                program.filter((_, i) => i !== index),
-              );
-            "
+            @click="remove(index)"
           >
             <UiIcon name="trash" />
           </button>

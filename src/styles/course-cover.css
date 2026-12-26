@@ -177,3 +177,121 @@
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-stars {
+    inset: 0;
+    pointer-events: none;
+  }
+  .cover-stars i {
+    position: absolute;
+    width: 0.9cqw;
+    aspect-ratio: 1;
+    background: #edffff;
+    clip-path: polygon(
+      50% 0,
+      60% 40%,
+      100% 50%,
+      60% 60%,
+      50% 100%,
+      40% 60%,
+      0 50%,
+      40% 40%
+    );
+    animation: cover-twinkle 5.7s ease-in-out infinite;
+  }
+  .cover-stars i:nth-child(1) {
+    left: 7%;
+    top: 18%;
+  }
+  .cover-stars i:nth-child(2) {
+    left: 36%;
+    top: 6%;
+    animation-delay: -2s;
+  }
+  .cover-stars i:nth-child(3) {
+    left: 54%;
+    top: 26%;
+    animation-delay: -4s;
+  }
+  .cover-stars i:nth-child(4) {
+    left: 77%;
+    top: 9%;
+    animation-delay: -1s;
+  }
+  .cover-stars i:nth-child(5) {
+    left: 91%;
+    top: 37%;
+    animation-delay: -3s;
+  }
+  .rescue-bobo {
+    animation: cover-hover 4.6s ease-in-out infinite;
+    --rise: -0.34cqw;
+  }
+  .rescue-ship {
+    animation: cover-hover 6.2s ease-in-out infinite;
+    --rise: -0.7cqw;
+  }
+  .rescue-cover::before {
+    background: radial-gradient(
+      ellipse,
+      #94ffff,
+      #23dfff80 32%,
+      transparent 70%
+    );
+    animation: engine-glow 6.2s ease-in-out infinite;
+  }
+  .rescue-cover .rescue-start {
+    overflow: hidden;
+  }
+  .rescue-start::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 25%;
+    background: linear-gradient(
+      105deg,
+      transparent 10%,
+      #fff7,
+      transparent 90%
+    );
+    pointer-events: none;
+    animation: cover-sheen 8s ease-in-out infinite;
+  }
+  @keyframes cover-sheen {
+    0%,
+    85% {
+      translate: -110% 0;
+    }
+    100% {
+      translate: 410% 0;
+    }
+  }
+  @keyframes cover-hover {
+    50% {
+      translate: 0 var(--rise);
+    }
+  }
+  @keyframes engine-glow {
+    0%,
+    100% {
+      opacity: 0.4;
+      scale: 0.8;
+    }
+    50% {
+      opacity: 0.92;
+    }
+  }
+  @keyframes cover-twinkle {
+    0%,
+    40%,
+    100% {
+      opacity: 0;
+      scale: 0.35;
+    }
+    20% {
+      opacity: 1;
+      scale: 1.2;
+    }
+  }
+}

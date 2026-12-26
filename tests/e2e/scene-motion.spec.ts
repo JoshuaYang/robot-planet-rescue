@@ -1,0 +1,138 @@
+import { expect, test } from "@playwright/test";
+
+test("cover motion pauses for the teacher and respects reduced motion across scenes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  const pilot = page.locator(".rescue-bobo");
+  await expect(pilot).toHaveCSS("animation-name", "cover-hover");
+  await page.getByRole("button", { name: "教师控制" }).tap();
+  await expect(pilot).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "关闭", exact: true }).tap();
+  await expect(pilot).toHaveCSS("animation-play-state", "running");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pilot).toHaveCSS("animation-name", "none");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await expect(page.locator(".pose:visible")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await page.goto("./?demo=launch");
+  await expect(page.locator(".pilot img")).toHaveCSS("animation-name", "none");
+  await page.goto("./?demo=celebration");
+  await expect(page.locator(".sky-burst").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".display-medal").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+});
+
+test("board decorations stop during execution and respect reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./?practice=1");
+  const tap = (name: string | RegExp) =>
+    page.getByRole("button", { name, exact: typeof name === "string" }).tap();
+  await tap("开始救援");
+  await tap(/迷宫森林/);
+  const gem = page.locator(".board .gem-piece img");
+  await expect(gem).toHaveCSS("animation-name", /goal-hover/);
+  for (const command of ["前进一步", "前进一步", "向左转", "前进一步"])
+    await tap(command);
+  await tap("运行程序");
+  await expect(page.locator(".walking .robot-sprite")).toHaveCSS(
+    "animation-name",
+    "stride",
+  );
+  await expect(gem).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await tap("重置小布");
+  await expect(gem).toHaveCSS("animation-name", "none");
+  await page.goto("./?demo=reward");
+  await expect(page.locator(".award .skip")).toHaveCount(0);
+  await expect(page.locator(".reward-rays")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+});
+
+test("skipping reward settles artwork and the newly earned map gem lights once", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  const tap = (name: string | RegExp) =>
+    page.getByRole("button", { name, exact: typeof name === "string" }).tap();
+  await tap("开始救援");
+  await tap("跳过故事");
+  await tap(/指令训练基地/);
+  for (let i = 0; i < 3; i++) await tap("前进一步");
+  await tap("跳过动画");
+  await expect(page.locator(".reward-rays")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".prize")).toHaveCSS("animation-name", "none");
+  await tap("继续救援");
+  const earned = page.locator(".planet-gem.earned");
+  await expect(earned).toHaveCSS("animation-name", /map-arrival/);
+  await tap(/迷宫森林/);
+  await tap("任务地图");
+  await expect(earned).toHaveCSS("animation-name", "map-shimmer");
+});
+
+test("teacher dialogs enter without blocking confirmation focus or Escape", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./?teacher=true");
+  const panel = page.locator(".teacher-panel");
+  await expect(panel).toHaveCSS("animation-name", "panel-in");
+  const reset = panel.getByRole("button", { name: "重置整堂课" });
+  await reset.tap();
+  const confirm = page.getByRole("alertdialog");
+  await expect(confirm).toHaveCSS("animation-name", "panel-in");
+  await expect(confirm.getByRole("button", { name: "取消" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(reset).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(panel).toHaveCSS("animation-name", "none");
+  await reset.tap();
+  await expect(confirm).toHaveCSS("animation-name", "none");
+});
+
+test("rapid edits keep repeat controls and delete targets fixed", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./?practice=1");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await page.getByRole("button", { name: /能量矿洞/ }).tap();
+  const header = page.locator(".compound-controls");
+  const before = await header.boundingBox();
+  const add = page.getByRole("button", { name: "前进一步" });
+  const buttons = page.locator(".repeat-body .danger-action");
+  for (let i = 0; i < 3; i++) await add.tap();
+  const first = buttons.first();
+  const position = await first.boundingBox();
+  await first.tap();
+  await expect(buttons).toHaveCount(2);
+  expect(await first.boundingBox()).toEqual(position);
+  await first.tap();
+  await expect(buttons).toHaveCount(1);
+  expect(await header.boundingBox()).toEqual(before);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await add.tap();
+  await expect(buttons).toHaveCount(2);
+  expect(
+    await page
+      .locator(".instruction-name")
+      .last()
+      .evaluate((el) => el.getAnimations().length),
+  ).toBe(0);
+});

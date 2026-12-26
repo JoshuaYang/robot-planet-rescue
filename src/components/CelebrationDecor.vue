@@ -51,6 +51,23 @@
     </g>
     <use href="#wreath" transform="translate(262 64)" />
     <use href="#wreath" transform="translate(718 64) scale(-1 1)" />
+    <g
+      v-for="(point, i) in ['178 111', '766 60']"
+      :key="point"
+      :transform="`translate(${point})`"
+    >
+      <g class="sky-burst" :style="{ animationDelay: i ? '1s' : '0.45s' }">
+        <path
+          v-for="n in 10"
+          :key="n"
+          :transform="`rotate(${36 * n})`"
+          d="M0 -17V-25"
+          :stroke="n % 2 ? '#fff3a6' : '#83faff'"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
     <g class="sparkles">
       <use href="#gold-star" transform="translate(337 29) scale(.85)" />
       <use href="#gold-star" transform="translate(738 137) scale(.94)" />

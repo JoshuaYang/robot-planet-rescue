@@ -37,6 +37,7 @@ import "./styles/stage5.css";
 import "./styles/mission-map.css";
 import "./styles/course-cover.css";
 import "./styles/launch.css";
+import "./styles/interaction.css";
 
 const session = useSession();
 const formalCover = computed(
@@ -59,10 +60,18 @@ watch(
   },
   { flush: "sync" },
 );
+const newCompletion = ref<PlayableLevel>();
 let unlocked = false;
 watch(
   () => session.progress,
   (next, before) => {
+    if (session.scene === "workspace" && !teacherOpen.value) {
+      newCompletion.value = levelOrder.find(
+        (id) =>
+          next.results[id] === "completed" &&
+          before.results[id] !== "completed",
+      );
+    }
     unlocked =
       session.scene === "workspace" &&
       !teacherOpen.value &&
@@ -74,6 +83,7 @@ watch(
   () => session.scene,
   (scene) => {
     stopEffects();
+    if (scene !== "map") newCompletion.value = undefined;
     if (scene === "map" && unlocked) playEffect("unlock");
     unlocked = false;
   },
@@ -200,6 +210,7 @@ function advance() {
     />
     <MissionMap
       v-else-if="session.scene === 'map'"
+      :new-completion="newCompletion"
       :progress="session.progress"
       :flight="session.flight"
       @teacher="openTeacher"
@@ -245,6 +256,9 @@ function advance() {
           alt=""
           fetchpriority="high"
         />
+        <div class="cover-stars" aria-hidden="true">
+          <i v-for="n in 5" :key="n" />
+        </div>
         <div class="rescue-gems" aria-hidden="true">
           <img
             v-for="(id, i) in levelOrder"

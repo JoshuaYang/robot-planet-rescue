@@ -363,3 +363,50 @@
 .launch-stage .action:has(.needs-gems)::after {
   display: none;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .launch-stage.loading .pilot img {
+    animation: pilot-idle 4.8s ease-in-out infinite;
+  }
+  .launch-stage.loading.ready:not(.charging) .launch-ship {
+    animation: ship-hover 4.8s ease-in-out infinite;
+  }
+  .launch-stage .slot-wave {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 0.14cqw solid #cdffff;
+    box-shadow:
+      0 0 0.48cqw #42efff,
+      inset 0 0 0.36cqw #fff;
+    translate: -50% -50%;
+    animation: charge-wave 0.56s ease-out both;
+  }
+  .launch-stage.liftoff .ship-flame {
+    animation: thrust 0.4s ease-in-out infinite alternate;
+  }
+  @keyframes pilot-idle {
+    50% {
+      translate: 0 -0.25cqw;
+    }
+  }
+  @keyframes ship-hover {
+    50% {
+      translate: 0 -0.45cqw;
+    }
+  }
+  @keyframes charge-wave {
+    from {
+      scale: 0.5;
+    }
+    to {
+      scale: 1.65;
+      opacity: 0;
+    }
+  }
+  @keyframes thrust {
+    to {
+      filter: drop-shadow(0 0 1.1cqw #7fffff) brightness(1.14);
+    }
+  }
+}

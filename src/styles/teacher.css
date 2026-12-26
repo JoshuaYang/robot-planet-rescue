@@ -1,4 +1,6 @@
-.classroom-held * {
+.classroom-held *,
+.classroom-held *::before,
+.classroom-held *::after {
   animation-play-state: paused !important;
 }
 .teacher-panel {

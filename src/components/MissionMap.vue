@@ -10,7 +10,11 @@ import TeacherEntry from "./TeacherEntry.vue";
 import GemProgress from "./workspace/GemProgress.vue";
 import RobotDialogue from "./workspace/RobotDialogue.vue";
 
-const props = defineProps<{ progress: GameProgress; flight: Flight }>();
+const props = defineProps<{
+  newCompletion?: LevelId;
+  progress: GameProgress;
+  flight: Flight;
+}>();
 defineEmits<{ back: []; enter: [LevelId]; openFlight: []; teacher: [] }>();
 const art = (id: string) => assetUrl(`mission-map/v2/${id}.webp`);
 const flightReady = computed(
@@ -113,6 +117,11 @@ function routeState(i: number) {
         /></span>
         <img
           class="planet-gem"
+          :class="{
+            earned: progress.earnedGems.includes(levels[id].basic.reward.gem),
+            fresh: newCompletion === id,
+          }"
+          :style="{ '--delay': i * 1.35 + 's' }"
           :src="assetUrl(`gems/v2/${levels[id].basic.reward.gem}.png`)"
           alt=""
         />

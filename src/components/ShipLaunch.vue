@@ -31,6 +31,7 @@ const ready = computed(
 );
 const loading = computed(() => props.flight.phase === "loading");
 const charging = ref(false);
+const pulseSlot = ref<(typeof placement.slots)[number]>();
 const countdown = ref(5);
 const skipEnabled = ref(false);
 const stage = ref<HTMLElement>();
@@ -137,7 +138,12 @@ function charge() {
         )
         .to(sprite, { top: targetY + "%", duration: 0.31, ease: "power2.in" })
         .set(sprite, { visibility: "hidden" });
-    timeline.call(() => emit("install", gem)).to({}, { duration: 0.12 });
+    timeline
+      .call(() => {
+        emit("install", gem);
+        pulseSlot.value = slot;
+      })
+      .to({}, { duration: 0.12 });
   }
 }
 
@@ -228,6 +234,18 @@ onBeforeUnmount(() => motion?.kill());
           :installed="flight.installed"
           :lifting="flight.phase === 'liftoff'"
           :igniting="flight.phase === 'countdown' && countdown <= 2"
+        />
+        <span
+          v-if="pulseSlot && loading"
+          :key="pulseSlot.gem"
+          class="slot-wave"
+          aria-hidden="true"
+          :style="{
+            left: (100 * pulseSlot.center[0]!) / placement.canvas[0]! + '%',
+            top: (100 * pulseSlot.center[1]!) / placement.canvas[1]! + '%',
+            width:
+              (100 * pulseSlot.displaySize[0]!) / placement.canvas[0]! + '%',
+          }"
         />
         <img
           v-for="gem in energyGems"

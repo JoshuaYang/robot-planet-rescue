@@ -143,7 +143,7 @@
     <use href="#award-leaves" />
     <use href="#award-leaves" transform="translate(630 0) scale(-1 1)" />
     <ellipse cx="315" cy="164" rx="158" ry="108" fill="url(#award-sun)" />
-    <g fill="url(#award-ray)">
+    <g class="reward-rays" fill="url(#award-ray)">
       <linearGradient id="award-ray" x2="0" y2="1">
         <stop stop-color="white" stop-opacity="0" />
         <stop offset=".36" stop-color="white" stop-opacity=".9" />
@@ -156,9 +156,13 @@
         :transform="`rotate(${n * 20} 315 164)`"
       />
     </g>
-    <use href="#award-star" x="234" y="146" />
-    <use href="#award-star" x="392" y="134" />
-    <use href="#award-star" transform="translate(91 237) scale(.65)" />
+    <use class="reward-star" href="#award-star" x="234" y="146" />
+    <use class="reward-star" href="#award-star" x="392" y="134" />
+    <use
+      class="reward-star"
+      href="#award-star"
+      transform="translate(91 237) scale(.65)"
+    />
     <g class="award-confetti" fill="none" stroke-width="8">
       <path stroke="#ff6097" d="M57 226q9-16 21-8M526 120l7-10" />
       <path stroke="#ffca12" d="M47 180l11 6M553 133l-9 9M576 197l10 3" />
@@ -204,5 +208,30 @@
 <style scoped>
 .award-lamp {
   filter: drop-shadow(0 0 3px cyan);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .award:not(.skipped) .reward-rays {
+    transform-origin: 315px 164px;
+    animation: reward-turn 80s linear infinite;
+  }
+  .award:not(.skipped) .reward-star {
+    animation: reward-star 3.6s ease-in-out var(--delay, 0s) infinite;
+  }
+  .reward-star + .reward-star {
+    --delay: -1.2s;
+  }
+  .reward-star + .reward-star + .reward-star {
+    --delay: -2.4s;
+  }
+  @keyframes reward-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+  @keyframes reward-star {
+    50% {
+      opacity: 0.3;
+    }
+  }
 }
 </style>

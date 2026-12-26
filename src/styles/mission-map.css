@@ -291,3 +291,53 @@
     animation: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-stage .current .stop-title::before {
+    content: "";
+    position: absolute;
+    inset: -0.16cqw;
+    border-radius: inherit;
+    box-shadow: 0 0 1.1cqw 0.18cqw #ffe94d;
+    pointer-events: none;
+    animation: route-beacon 3.6s ease-in-out infinite;
+  }
+  .planet-gem.earned {
+    animation: map-shimmer 8s ease-in-out var(--delay) infinite;
+  }
+  .planet-gem.earned.fresh {
+    animation:
+      map-arrival 0.85s ease-out,
+      map-shimmer 8s ease-in-out var(--delay) infinite;
+  }
+  @keyframes route-beacon {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.85;
+    }
+  }
+  @keyframes map-shimmer {
+    0%,
+    84%,
+    100% {
+      filter: drop-shadow(0 0 0.35cqw white)
+        drop-shadow(0 0.2cqw 0.2cqw #00294c);
+    }
+    92% {
+      filter: drop-shadow(0 0 0.65cqw #fffba9)
+        drop-shadow(0 0.2cqw 0.2cqw #00294c) brightness(1.25);
+    }
+  }
+  @keyframes map-arrival {
+    from {
+      opacity: 0.3;
+      scale: 0.7;
+    }
+    55% {
+      scale: 1.17;
+    }
+  }
+}

@@ -13,6 +13,7 @@ import RunControls from "./workspace/RunControls.vue";
 import PanelTitle from "./workspace/PanelTitle.vue";
 import CommandToolbox from "./workspace/CommandToolbox.vue";
 import WorkspaceHeader from "./workspace/WorkspaceHeader.vue";
+import { animateProgramEdit } from "./workspace/programMotion";
 import { alignProgram } from "./workspace/programScroll";
 import ProgramList from "./ProgramList.vue";
 import GameBoard from "./GameBoard.vue";
@@ -274,7 +275,9 @@ function add(kind: Instruction["kind"]) {
     edit(next);
     playEffect("add");
     void nextTick(() => {
-      if (list.value) alignProgram(list.value, "end");
+      if (!list.value) return;
+      alignProgram(list.value, "end");
+      animateProgramEdit(list.value);
     });
   }
 }

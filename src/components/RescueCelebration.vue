@@ -35,11 +35,16 @@ const medals = computed(() =>
   }),
 );
 const selected = ref<LevelId>();
+const settled = ref(false);
 const stage = ref<HTMLElement>();
 let entrance: gsap.core.Timeline | undefined;
+function settle() {
+  settled.value = true;
+  entrance?.progress(1);
+}
 function toggle(id: LevelId) {
   playEffect("medal");
-  entrance?.progress(1);
+  settle();
   selected.value = selected.value === id ? undefined : id;
 }
 onMounted(() => {
@@ -85,6 +90,7 @@ onBeforeUnmount(() => entrance?.kill());
     <section
       ref="stage"
       class="victory workkit"
+      :class="{ settled }"
       aria-labelledby="victory-title"
     >
       <img
@@ -148,8 +154,9 @@ onBeforeUnmount(() => entrance?.kill());
       <section class="showcase" aria-label="五个知识点回顾">
         <div class="medals">
           <button
-            v-for="item in medals"
+            v-for="(item, index) in medals"
             :key="item.id"
+            :style="{ '--order': index }"
             type="button"
             :aria-description="
               item.earned ? '已获得勋章' : '未获得勋章，仍可回顾'
@@ -178,7 +185,12 @@ onBeforeUnmount(() => entrance?.kill());
           <UiIcon name="next" />再看任务地图
         </button>
       </footer>
-      <TeacherEntry @open="$emit('teacher')" />
+      <TeacherEntry
+        @open="
+          settle();
+          $emit('teacher');
+        "
+      />
     </section>
   </main>
 </template>

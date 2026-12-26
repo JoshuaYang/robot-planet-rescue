@@ -145,6 +145,7 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
   <div class="board-space">
     <div
       class="board"
+      :class="{ idle: state.status === 'idle' && !walking }"
       role="group"
       :aria-label="`${level.map.columns}列${level.map.rows}行的二维地图`"
       :style="{
@@ -169,7 +170,7 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
         "
         :data-kind="level.id === 'forest' ? undefined : tile.kind"
         :data-terrain="level.id === 'forest' ? tile.terrain : undefined"
-        :class="{ 'tile-scenery': tile.scenery }"
+        :class="{ 'tile-scenery': tile.scenery, 'ore-present': tile.floor }"
       >
         <img
           v-for="(variant, variantIndex) in tile.variants"
@@ -235,3 +236,161 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
     </div>
   </div>
 </template>
+
+<style scoped>
+@media (prefers-reduced-motion: no-preference) {
+  .idle .robot-sprite {
+    animation: robot-idle 4.5s ease-in-out infinite;
+  }
+  .idle .gem-piece img {
+    position: relative;
+    animation: goal-hover 3.8s ease-in-out infinite;
+  }
+  .idle .gem-piece::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    background: radial-gradient(circle, #fffbd6 15%, transparent 70%);
+    animation: standby-light 3.8s ease-in-out infinite;
+  }
+  .idle .mining-goal::before {
+    inset: 0 0 46% 46%;
+  }
+  @keyframes robot-idle {
+    50% {
+      translate: 0 -2.5%;
+    }
+  }
+  @keyframes goal-hover {
+    50% {
+      translate: 0 -5%;
+    }
+  }
+
+  .idle::before,
+  .idle .tile-cell::before {
+    pointer-events: none;
+  }
+  [data-theme="training"] .idle::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 47%;
+    width: 1.5%;
+    height: 0.24vw;
+    border-radius: 1vw;
+    background: #ecffff;
+    box-shadow:
+      0 0 0.4vw #00baff,
+      2vw 0 #ecffff,
+      2vw 0 0.4vw cyan;
+    animation: standby-light 3.8s ease-in-out infinite;
+  }
+  .idle
+    [data-terrain="forest.tree"]:nth-child(
+      -n + 2 of [data-terrain="forest.tree"]
+    )::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 15%;
+    height: 10%;
+    top: 20%;
+    left: 60%;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(35deg, #b4dc25 48%, #fff8a5 50%, #e8f35a 58%);
+    animation: leaf-drift 9s ease-in-out infinite;
+  }
+  .idle
+    [data-terrain="forest.tree"]:nth-child(
+      2 of [data-terrain="forest.tree"]
+    )::before {
+    animation-delay: -4.5s;
+  }
+  @keyframes leaf-drift {
+    0%,
+    30%,
+    100% {
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    14% {
+      translate: -160% 225%;
+      rotate: -50deg;
+    }
+    22% {
+      opacity: 0.9;
+    }
+    30% {
+      translate: 55% 610%;
+      rotate: 75deg;
+    }
+  }
+
+  .idle :is(.ore-present, [data-kind="fault"])::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 20%;
+    right: 24%;
+    width: 21%;
+    aspect-ratio: 1;
+    background: #fffbd3;
+    clip-path: polygon(
+      50% 0,
+      62% 38%,
+      100% 50%,
+      62% 62%,
+      50% 100%,
+      38% 62%,
+      0 50%,
+      38% 38%
+    );
+    animation: tile-glint 6s ease-in-out infinite;
+  }
+  .idle .ore-present:nth-child(2 of .ore-present)::before {
+    animation-delay: -2s;
+  }
+  .idle .ore-present:nth-child(3 of .ore-present)::before {
+    animation-delay: -4s;
+  }
+  .idle [data-kind="fault"]::before {
+    top: 1%;
+    right: 9%;
+    background: #ffcd58;
+    animation-duration: 4s;
+  }
+  @keyframes tile-glint {
+    0%,
+    20%,
+    100% {
+      opacity: 0;
+      scale: 0.35;
+    }
+    10% {
+      opacity: 1;
+      scale: 1.15;
+    }
+  }
+  .idle :is([data-kind="stop"], [data-kind="go"])::before {
+    content: "";
+    position: absolute;
+    inset: 7% 15%;
+    border-radius: 24%;
+    box-shadow: 0 0 0.45vw 0.12vw #fff;
+    animation: standby-light 3.6s ease-in-out infinite;
+  }
+  @keyframes standby-light {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+}
+</style>

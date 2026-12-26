@@ -9,3 +9,5 @@
 [离线实拍](../../design/review/course-cover-v2/cover.png) · [有存档](../../design/review/course-cover-v2/resume.png) · [教师入口](../../design/review/course-cover-v2/teacher.png)
 
 构建后运行 `COVER_CAPTURE=1 npm run test:e2e -- course-cover.spec.ts`，首次加载完成后断网刷新，核验图片解码、教师抽屉、剧情、地图返回和恢复课堂。再运行 `python3 scripts/cover_review.py` 生成并排对照。
+
+正式封面增加错峰星光、小布待机、飞船悬浮和底光，开始救援按钮每 8 秒掠过一次高光。按钮位置固定，教师面板打开时暂停，减少动态效果时保持静态。练习入口沿用原样。

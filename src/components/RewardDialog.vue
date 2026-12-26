@@ -25,6 +25,7 @@ const colors: Record<GemId, string> = {
   debug: "橙色",
 };
 const playing = ref(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+const skipped = ref(false);
 const primary = ref<HTMLButtonElement>();
 function finishMotion() {
   playing.value = false;
@@ -40,7 +41,7 @@ onMounted(() => {
   <dialog
     ref="dialog"
     class="award"
-    :class="{ playing }"
+    :class="{ playing, skipped }"
     aria-labelledby="reward-title"
     @cancel.prevent="$emit('retry')"
   >
@@ -69,7 +70,15 @@ onMounted(() => {
       <strong class="badge-name">{{ level.badgeName }}</strong>
       <GemProgress :gems="gems" />
       <p class="recap" @animationend.self="finishMotion">{{ level.recap }}</p>
-      <button v-if="playing" type="button" class="skip" @click="finishMotion">
+      <button
+        v-if="playing"
+        type="button"
+        class="skip"
+        @click="
+          skipped = true;
+          finishMotion();
+        "
+      >
         <UiIcon name="step" />跳过动画
       </button>
       <div class="choices">
@@ -354,6 +363,40 @@ h2 span:last-child {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .award:not(.skipped):not(.playing) .prize {
+    animation: prize-hover 4s ease-in-out infinite;
+  }
+  .award:not(.skipped):not(.playing) .medal {
+    animation: medal-shine 7s ease-in-out infinite;
+  }
+  .playing .cheer {
+    animation:
+      reward-pop 0.42s 0.15s ease-out both,
+      cheer-jump 0.5s 0.55s ease-out;
+  }
+  @keyframes cheer-jump {
+    40% {
+      translate: 0 -6%;
+      rotate: -3deg;
+    }
+  }
+  @keyframes prize-hover {
+    50% {
+      translate: 0 -3.5%;
+    }
+  }
+  @keyframes medal-shine {
+    0%,
+    17%,
+    100% {
+      filter: brightness(1);
+    }
+    8% {
+      filter: brightness(1.17) drop-shadow(0 0 0.3cqw #ffe355);
+    }
   }
 }
 </style>
