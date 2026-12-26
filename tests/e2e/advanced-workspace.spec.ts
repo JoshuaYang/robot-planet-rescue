@@ -12,6 +12,8 @@ test("mine can assemble a repeat by touch, step into it, and earn a yellow gem",
   page,
 }, info) => {
   await openLevel(page, /能量矿洞/);
+  await expect(page.getByLabel("第1条重复次数")).toHaveText("1");
+  await tap(page, "增加重复次数");
   await tap(page, "增加重复次数");
   await expect(page.getByLabel("第1条重复次数")).toHaveText("3");
   await tap(page, "前进一步");
@@ -104,13 +106,17 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
     page.getByText("前面有障碍物。看看哪一步可以改？"),
   ).toBeVisible();
   await expect(rows).toHaveCount(4);
-  await tap(page, "切换第3条转向（现在向左转）");
+  await tap(page, "删除第4条指令");
+  await tap(page, "删除第3条指令");
+  await tap(page, "向右转");
+  await tap(page, "前进一步");
   await tap(page, "重置小布");
   await expect(rows).toHaveCount(4);
-  await expect(
-    page.getByRole("button", { name: "切换第3条转向（现在向左转）" }),
-  ).toBeVisible();
-  await tap(page, "切换第3条转向（现在向左转）");
+  await expect(rows.nth(2)).toContainText("向左转");
+  await tap(page, "删除第4条指令");
+  await tap(page, "删除第3条指令");
+  await tap(page, "向右转");
+  await tap(page, "前进一步");
   await tap(page, "运行程序");
   await expect(page.getByRole("dialog")).toContainText(
     "程序维修师 · 能量宝石 1/5",
@@ -119,9 +125,7 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
   await page.screenshot({ path: info.outputPath("workshop-fixed.png") });
   await tap(page, "重新挑战");
   await expect(page.getByRole("img", { name: "机器故障" })).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "切换第3条转向（现在向右转）" }),
-  ).toBeVisible();
+  await expect(rows.nth(2)).toContainText("向右转");
   await tap(page, "运行程序");
   await page.getByRole("button", { name: "进阶", exact: true }).tap();
   await expect(page.getByRole("img", { name: /小布，第/ })).toHaveAttribute(

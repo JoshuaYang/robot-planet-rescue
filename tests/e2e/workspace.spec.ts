@@ -142,7 +142,10 @@ test("advanced stages and workspace art are available offline", async ({
     .toBe(true);
   const gemWidth = (await page.locator(".gem-progress").boundingBox())?.width;
   expect((await page.locator(".editor").boundingBox())?.width).toBe(gemWidth);
-  await expect(page.locator(".play-footer").getByRole("button")).toHaveCount(0);
+  const footer = page.locator(".play-footer");
+  await expect(footer.getByRole("button")).toHaveCount(1);
+  await expect(footer.getByRole("button", { name: "教师控制" })).toBeVisible();
+  await expect(footer.locator(".dialogue button")).toHaveCount(0);
   await expect(
     page.getByRole("navigation", { name: "关卡导航" }).getByRole("button"),
   ).toHaveCount(3);

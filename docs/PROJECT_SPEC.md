@@ -46,3 +46,5 @@ Vite + Vue 3 + 严格 TypeScript，Pinia 管理会话，CSS Grid 与 CSS/SCSS �
 - [技术架构](technical-design.md)、[开发路线图](development-roadmap.md)、[验收标准](acceptance-criteria.md)、[历史决策](decision-log.md)
 
 原稿已归档，派生资源已验收，核心功能已通过验收，当前进入第五阶段第二关视觉试点。以用户最新明确需求优先，其次已确认设计，建议细节可以讨论；设计稿出现矛盾不作为事实。
+
+当前为[第五阶段五关工作区推广](stage-05.md)人工视觉验收。以第二关已确认的运行版为准。

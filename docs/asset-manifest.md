@@ -103,3 +103,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ### 森林装饰 V1.3
 
 独立生成透明图集 design/forest/v1.3/leaves.png。标题嫩芽 sprig 与工具箱叶丛 foliage 存于 public/assets/tiles/forest/v1.3/，切片位置及 SHA-256 见 asset-index.json。python3 scripts/forest_tiles.py 单独更新本版装饰。地图继续采用 V1.2 瓦片，树、石块和灌木按格宽 95.5% 居中显示。
+
+第五阶段新增三张独立原图集、34 张运行资源及四套拼接预览。[生成提示词和处理记录](../design/workspace/v5/README.md)及[变更清单](../design/review/stage5-assets.csv)。128×128 等格，中心 (64,64)。任务晶体、灯门、维修机状态由运行时选择。docs/asset-index.json 的 workspaceV5 保存源哈希，derivatives 中 tiles/workspace/v5/ 记录切片。旧档案 39 张原图统计保留。构建自动加入离线缓存。
+
+第三至第五关装饰更新：独立透明原图集见 [ornaments-v1/atlas.png](../design/workspace/ornaments-v1/atlas.png)。每关各有一枚标题徽记和一张面板横向小景，运行文件位于 public/assets/ui/workspace/ornaments-v1/。素材索引记录裁区、尺寸和哈希。通过 python3 scripts/workspace_tiles.py 复现切片。

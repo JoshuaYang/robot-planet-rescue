@@ -19,6 +19,7 @@ import "./styles/workspace.css";
 import "./styles/course.css";
 import "./styles/teacher.css";
 import "./styles/forest.css";
+import "./styles/stage5.css";
 
 const session = useSession();
 const active = computed(() => session.active);
@@ -224,9 +225,7 @@ function advance() {
     </main>
   </div>
   <TeacherEntry
-    v-if="
-      !teacherOpen && !(session.scene === 'workspace' && active === 'forest')
-    "
+    v-if="!teacherOpen && session.scene !== 'workspace'"
     fixed
     @open="openTeacher"
   />

@@ -55,6 +55,7 @@ test("finishes all five real missions and the full classroom finale", async ({
           await tap(page, command);
       if (i === 2) {
         await tap(page, "增加重复次数");
+        await tap(page, "增加重复次数");
         for (const command of [forward, forward, "挖矿"])
           await tap(page, command);
       }
@@ -62,7 +63,12 @@ test("finishes all five real missions and the full classroom finale", async ({
         await tap(page, "绿灯");
         for (let step = 0; step < 6; step++) await tap(page, forward);
       }
-      if (i === 4) await tap(page, "切换第3条转向（现在向左转）");
+      if (i === 4) {
+        await tap(page, "删除第4条指令");
+        await tap(page, "删除第3条指令");
+        await tap(page, "向右转");
+        await tap(page, forward);
+      }
       await tap(page, "运行程序");
       await page.clock.runFor(6000);
     }

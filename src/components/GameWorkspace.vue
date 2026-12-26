@@ -87,6 +87,16 @@ function runReference() {
 }
 defineExpose({ loadReference, step: stepReference, run: runReference });
 
+const workspaceArt = computed(() => {
+  const theme = props.level.id;
+  if (theme === "forest" || theme === "training") return {};
+  const art = (name: string) =>
+    `url('${assetUrl(`ui/workspace/ornaments-v1/${theme}/${name}.png`)}')`;
+  return {
+    "--theme-badge": art("badge"),
+    "--theme-vignette": art("vignette"),
+  };
+});
 const background = assetUrl(`backgrounds/${props.level.id}-bg.webp`);
 const list = ref<HTMLElement>();
 const activeCommand = ref<MovementCommand>();
@@ -204,6 +214,12 @@ const status = computed(() => {
       ? "前面是地图边缘。换个方向试试！"
       : "前面有障碍物。看看哪一步可以改？";
   }
+  if (
+    current.status === "success" &&
+    !demonstration.value &&
+    props.level.id === "workshop"
+  )
+    return "修好啦！机器亮起了对勾，你找到问题了！";
   if (current.status === "success")
     return demonstration.value
       ? "教师演示完成。本次不计入学生通关。"
@@ -252,7 +268,7 @@ function add(kind: Instruction["kind"]) {
   });
   if (next) {
     edit(next);
-    if (props.level.id === "forest") {
+    if (list.value) {
       void nextTick(() => {
         if (list.value) list.value.scrollTop = list.value.scrollHeight;
       });
@@ -269,11 +285,10 @@ watch(
     const container = list.value;
     const row = container?.querySelector<HTMLElement>('[aria-current="step"]');
     if (!container || !row) return;
-    container.scrollTop =
-      container.scrollTop +
-      row.getBoundingClientRect().top -
-      container.getBoundingClientRect().top -
-      12;
+    const header = container.querySelector<HTMLElement>(".compound-controls");
+    const top = container.getBoundingClientRect().top;
+    const offset = row.contains(header) ? 0 : (header?.offsetHeight ?? 0);
+    container.scrollTop += row.getBoundingClientRect().top - top - offset - 12;
   },
 );
 </script>
@@ -285,9 +300,8 @@ watch(
     @click.capture="blockedClick"
   >
     <div
-      class="workspace"
-      :class="{ workkit: level.id === 'forest' }"
-      :style="{ '--play-art': `url('${background}')` }"
+      class="workspace workkit"
+      :style="{ '--play-art': `url('${background}')`, ...workspaceArt }"
     >
       <WorkspaceHeader
         :level="level"
@@ -344,10 +358,7 @@ watch(
           :speed="speed"
         />
         <section class="play-panel editor" aria-labelledby="editor-title">
-          <PanelTitle
-            id="editor-title"
-            :icon="level.id === 'forest' ? 'list' : undefined"
-          >
+          <PanelTitle id="editor-title" icon="list">
             {{
               level.id === "checkpoint"
                 ? signalBranch === "then"
@@ -359,7 +370,23 @@ watch(
             }}
           </PanelTitle>
           <template v-if="level.mode === 'program'">
-            <div ref="list" class="program-list">
+            <div v-if="level.id === 'checkpoint'" class="branch-summary">
+              <span
+                v-for="branch in ['then', 'otherwise'] as const"
+                :key="branch"
+                :data-branch="branch"
+                :aria-current="signalBranch === branch ? 'true' : undefined"
+              >
+                {{ branch === "then" ? "如果绿灯" : "否则红灯" }} ·
+                {{
+                  state.program[0]?.kind === "if"
+                    ? state.program[0][branch].length
+                    : 0
+                }}
+                条
+              </span>
+            </div>
+            <div ref="list" class="program-list" :data-status="state.status">
               <ProgramList
                 v-if="state.program.length"
                 :program="state.program"
@@ -367,7 +394,6 @@ watch(
                 :active="state.location?.path ?? null"
                 :signal-branch="signalBranch"
                 :busy="busy"
-                :level="level"
                 @change="changeProgram"
               />
             </div>
@@ -390,6 +416,12 @@ watch(
           </template>
           <template v-else>
             <div class="training-goal">
+              <div class="target-preview">
+                <img
+                  :src="assetUrl('gems/gems/command.png')"
+                  alt=""
+                />找到蓝色宝石
+              </div>
               <div class="training-direction">
                 <UiIcon
                   name="forward"
@@ -430,10 +462,7 @@ watch(
           :message="feedback || status"
           :feedback="feedback"
         />
-        <TeacherEntry
-          v-if="level.id === 'forest' && !rewardVisible"
-          @open="emit('teacher')"
-        />
+        <TeacherEntry v-if="!rewardVisible" @open="emit('teacher')" />
       </footer>
     </div>
     <RewardDialog

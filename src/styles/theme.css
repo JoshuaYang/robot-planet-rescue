@@ -64,7 +64,7 @@ button {
   border-radius: 100px;
   cursor: pointer;
 }
-button:hover {
+button:not(:where(.workkit button)):hover {
   background: #ffe487;
 }
 button:focus-visible,

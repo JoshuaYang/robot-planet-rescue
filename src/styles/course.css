@@ -49,7 +49,7 @@
   min-height: 48px;
   font-size: clamp(1rem, 1.4cqw, 2rem);
 }
-.course-button:hover {
+.course-button:not(:where(.workkit button)):hover {
   background: #1064a8;
 }
 .course-button.gold {

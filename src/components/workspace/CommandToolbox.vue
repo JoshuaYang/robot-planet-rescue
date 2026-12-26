@@ -19,11 +19,7 @@ const palette = computed(() =>
 </script>
 <template>
   <aside class="play-panel toolbox" aria-labelledby="toolbox-title">
-    <PanelTitle
-      id="toolbox-title"
-      :icon="level.id === 'forest' ? 'case' : undefined"
-      >指令工具箱</PanelTitle
-    >
+    <PanelTitle id="toolbox-title" icon="case">指令工具箱</PanelTitle>
     <button
       v-for="[command, details] in palette"
       :key="command"

@@ -305,7 +305,7 @@ export const levels = {
       [repeat(3, [F, F, dig])],
       "每隔两格有一块矿石。走到矿石上，再挖一下！",
       "前进两次、挖矿一次，这组动作重复 3 次。",
-      [repeat(2, [])],
+      [repeat(1, [])],
     ),
     advanced: defineLevel(
       "mine",
@@ -315,7 +315,7 @@ export const levels = {
       [repeat(3, [F, L, F, dig, R])],
       "阶梯路线每一段都一样。找出那一组动作，再把它重复三次。",
       "向右走一格，转向上走一格，挖矿，再转回朝右。",
-      [repeat(2, [])],
+      [repeat(1, [])],
     ),
   },
   checkpoint: {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Instruction, Program, ProgramPath } from "../domain/model";
-import { commands, type TeachingLevel } from "../levels/catalog";
+import { commands } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 
 const props = defineProps<{
@@ -8,7 +8,6 @@ const props = defineProps<{
   prefix: ProgramPath;
   active: ProgramPath | null;
   busy: boolean;
-  level: TeachingLevel;
   signalBranch?: "then" | "otherwise";
 }>();
 const emit = defineEmits<{ change: [Program] }>();
@@ -49,35 +48,11 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
         v-if="instruction.kind !== 'if' || !signalBranch"
         class="instruction-row"
       >
-        <button
-          v-if="
-            level.id === 'workshop' &&
-            (instruction.kind === 'turnLeft' ||
-              instruction.kind === 'turnRight')
-          "
-          class="instruction-name swap-turn"
-          type="button"
-          :aria-disabled="busy"
-          :aria-label="`切换第${index + 1}条转向（现在${commands[instruction.kind].label}）`"
-          @click="
-            update(index, {
-              kind: instruction.kind === 'turnLeft' ? 'turnRight' : 'turnLeft',
-            })
-          "
-        >
-          <UiIcon :name="instruction.kind" />{{ index + 1 }}.
-          {{ commands[instruction.kind].label }}
-        </button>
-        <span v-else-if="level.id === 'forest'" class="instruction-name">
-          <b>{{ index + 1 }}.</b><UiIcon :name="instruction.kind" />{{
-            commands[instruction.kind].label
-          }}
-        </span>
-        <span v-else class="instruction-name">
-          <UiIcon
+        <span class="instruction-name">
+          <b>{{ index + 1 }}.</b
+          ><UiIcon
             :name="instruction.kind === 'mine' ? 'dig' : instruction.kind"
-          />{{ index + 1 }}.
-          {{ commands[instruction.kind].label }}
+          />{{ commands[instruction.kind].label }}
         </span>
         <template
           v-if="instruction.kind !== 'repeat' && instruction.kind !== 'if'"
@@ -135,7 +110,6 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             :program="instruction.body"
             :prefix="[...pathAt(index), 'body']"
             :busy="busy"
-            :level="level"
             :active="active"
             @change="update(index, { ...instruction, body: $event })"
           />
@@ -148,7 +122,6 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             :program="instruction[signalBranch]"
             :prefix="[...pathAt(index), signalBranch]"
             :busy="busy"
-            :level="level"
             :active="active"
             @change="update(index, { ...instruction, [signalBranch]: $event })"
           />

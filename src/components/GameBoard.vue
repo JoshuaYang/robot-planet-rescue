@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { Direction } from "../domain/model";
 import type { ExecutionState } from "../engine/executor";
 import type { TeachingLevel } from "../levels/catalog";
+import { kitPath, workspaceTile } from "../resources/workspaceTiles";
 import { forestTile } from "../resources/forest";
 import { assetUrl } from "../resources/catalog";
 
@@ -35,19 +36,24 @@ const tiles = computed(() =>
         variants: [
           {
             src: assetUrl(
-              `tiles/checkpoint/${gate ? "door-closed" : "light-red"}.png`,
+              gate
+                ? kitPath("checkpoint/door-closed")
+                : kitPath("checkpoint/light-red"),
             ),
             label: gate ? "智能门关闭" : "红灯 · 停",
           },
           {
             src: assetUrl(
-              `tiles/checkpoint/${gate ? "door-open" : "light-green"}.png`,
+              gate
+                ? kitPath("checkpoint/door-open")
+                : kitPath("checkpoint/light-green"),
             ),
             label: gate ? "智能门开启" : "绿灯 · 行",
           },
         ],
         selected: Number(green),
         marker: gate ? "" : green ? "行" : "停",
+        kind: gate ? (green ? "open" : "closed") : green ? "go" : "stop",
       };
     }
     if (rule?.kind === "repair") {
@@ -55,16 +61,17 @@ const tiles = computed(() =>
       return {
         variants: [
           {
-            src: assetUrl("tiles/workshop/machine-broken.png"),
+            src: assetUrl("tiles/workspace/v5/workshop/machine-broken.png"),
             label: "机器故障",
           },
           {
-            src: assetUrl("tiles/workshop/machine-fixed.png"),
+            src: assetUrl("tiles/workspace/v5/workshop/machine-fixed.png"),
             label: "机器已修复",
           },
         ],
         selected: Number(fixed),
         marker: fixed ? "正常" : "故障",
+        kind: fixed ? "fixed" : "fault",
       };
     }
     return {
@@ -73,13 +80,36 @@ const tiles = computed(() =>
           src: assetUrl(
             props.level.id === "forest"
               ? forestTile(cell.tile, index, props.level.map.columns)
-              : excavated
-                ? "tiles/mine/rock-floor.png"
-                : `tiles/${cell.tile.replace(".", "/")}.png`,
+              : workspaceTile(
+                  cell.tile,
+                  index,
+                  props.level.map.columns,
+                  Boolean(cell.ore && !excavated),
+                  Boolean(cell.scenery),
+                ),
           ),
           label: cell.ore ? (excavated ? "已挖矿石" : "可挖矿石") : "",
         },
       ],
+      kind: cell.tile.endsWith(".start")
+        ? "start"
+        : cell.tile.endsWith(".goal")
+          ? "goal"
+          : cell.walkable
+            ? "path"
+            : "obstacle",
+      floor:
+        cell.ore && !excavated
+          ? assetUrl(
+              workspaceTile(
+                cell.tile,
+                index,
+                props.level.map.columns,
+                false,
+                false,
+              ),
+            )
+          : undefined,
       terrain: cell.tile,
       scenery: cell.scenery,
       selected: 0,
@@ -129,6 +159,15 @@ const gem = computed(() => assetUrl(`gems/gems/${props.level.reward.gem}.png`));
         v-for="(tile, index) in tiles"
         :key="index"
         class="tile-cell"
+        :style="
+          tile.floor
+            ? {
+                backgroundImage: 'url(' + tile.floor + ')',
+                backgroundSize: 'cover',
+              }
+            : undefined
+        "
+        :data-kind="level.id === 'forest' ? undefined : tile.kind"
         :data-terrain="level.id === 'forest' ? tile.terrain : undefined"
         :class="{ 'tile-scenery': tile.scenery }"
       >

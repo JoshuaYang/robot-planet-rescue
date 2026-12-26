@@ -1,0 +1,515 @@
+/* Only theme accents and mode-specific content live here. */
+.play-viewport[data-theme="training"] {
+  --rim: #289fff;
+  --rim-light: #abfaff;
+  --rim-dark: #035094;
+  --pad: #6ac6ed;
+}
+.play-viewport[data-theme="mine"] {
+  --rim: #ffa513;
+  --rim-light: #fff88e;
+  --rim-dark: #a45313;
+  --pad: #dbad79;
+}
+.play-viewport[data-theme="checkpoint"] {
+  --deck-light: #e3d9fa;
+  --deck: #c9b8ea;
+  --deck-edge: #a991ce;
+  --rim: #a365ef;
+  --rim-light: #eed5ff;
+  --rim-dark: #5728a4;
+  --pad: #bba9d8;
+  --toolbox-art-baseline: 5cqw;
+}
+.play-viewport[data-theme="workshop"] {
+  --deck-light: #f2ddcc;
+  --deck: #dec0ad;
+  --deck-edge: #bb9b87;
+  --rim: #ff973e;
+  --rim-light: #ffe39b;
+  --rim-dark: #a24018;
+  --pad: #ccab97;
+}
+@media (min-width: 901px) {
+  .play-viewport:not([data-theme="forest"]) .workkit {
+    .board {
+      background: var(--pad);
+      box-shadow:
+        0 0 0 0.18vw var(--rim-light),
+        0 0 0 0.41vw var(--rim),
+        0 0 0 0.54vw var(--rim-dark),
+        0 0.12vw 0 0.52vw var(--rim-dark),
+        0 0.52vw 0.66vw 0.42vw #00377059;
+    }
+    .level-title::after {
+      background:
+        radial-gradient(
+          circle,
+          var(--rim-light) 0 13%,
+          var(--rim) 15% 26%,
+          transparent 28%
+        ),
+        radial-gradient(
+          circle,
+          transparent 36%,
+          var(--rim) 37% 42%,
+          transparent 43%
+        );
+      transform: none;
+    }
+    .toolbox {
+      background: linear-gradient(#f6fcff, #d5f1ff);
+    }
+    .tile-cell {
+      background: var(--pad);
+      border-radius: 0.42vw;
+    }
+    .tile {
+      filter: none;
+      transform: none;
+      clip-path: none;
+    }
+    .tile-cell::after {
+      box-shadow:
+        inset 0 0 0 0.066vw #10306545,
+        inset 0 0.13vw 0.12vw #ffffff90;
+    }
+    .tile-cell[data-kind="start"]::after {
+      background: #10dc7866;
+      box-shadow: inset 0 0 0 0.28vw #00b47c;
+    }
+    .tile-cell[data-kind="goal"]::after {
+      background: #ffdf4475;
+      box-shadow: inset 0 0 0 0.29vw #ffae06;
+    }
+    .tile-cell[data-kind="obstacle"] {
+      background: var(--pad);
+    }
+    .tile-cell[data-kind="obstacle"] img {
+      filter: drop-shadow(0 0.13vw 0.1vw #14285480);
+    }
+    .tile-scenery {
+      background: linear-gradient(145deg, var(--deck-light), var(--deck));
+      box-shadow:
+        inset 0 0 0 0.1vw var(--deck-edge),
+        inset 0 0.35vw 0.15vw #ffffff55;
+    }
+    .tile-scenery img {
+      opacity: 1;
+      filter: none;
+      transform: scale(0.79);
+    }
+    .tile-scenery img[src*="/floor-"] {
+      display: none;
+    }
+    .tile-scenery:has(img[src*="/floor-"])::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      background: linear-gradient(
+        135deg,
+        transparent 7%,
+        #ffffff73 7% 10%,
+        transparent 10% 90%,
+        var(--deck-edge) 90% 93%,
+        transparent 93%
+      );
+    }
+    .instruction-name {
+      cursor: default;
+    }
+    .training-goal {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25cqw;
+      padding: 0.48cqw;
+      flex: 1;
+    }
+    .training-goal > div {
+      font-size: 1.86cqw;
+      justify-content: center;
+      gap: 1.2cqw;
+      min-height: 6.8cqw;
+      background: linear-gradient(white, #c9eeff);
+      border: 0.14cqw solid #91cafa;
+      border-radius: 1.26cqw;
+      box-shadow: 0 0.22cqw #89badb;
+    }
+    .training-goal .target-preview {
+      background: linear-gradient(#156fd7, #004ca0);
+      color: white;
+      font-weight: 900;
+      font-size: 1.68cqw;
+    }
+    .target-preview img {
+      width: 4cqw;
+      height: 4cqw;
+    }
+    .training-goal strong {
+      font-size: 2.6cqw;
+      color: #0066bc;
+    }
+    .training-goal p {
+      text-align: center;
+      font-size: 1.6cqw;
+      font-weight: 850;
+    }
+    .training-direction svg {
+      width: 3.8cqw;
+      height: 3.8cqw;
+      color: #0071cc;
+      stroke-width: 3;
+    }
+    .toolbox .command[data-active="true"] {
+      outline: 0.26cqw solid gold;
+      outline-offset: -0.24cqw;
+    }
+  }
+}
+@media (min-width: 901px) {
+  .play-viewport[data-theme="mine"] .workkit {
+    .tile-cell[data-kind="obstacle"] {
+      background: linear-gradient(145deg, #efd0a0, #d5a46e);
+    }
+    .tile-cell[data-kind="obstacle"] img {
+      transform: scale(0.93);
+    }
+    .tile-cell[data-kind="obstacle"]:nth-child(3n) img {
+      filter: brightness(1.08);
+    }
+    .tile-cell:has([alt="可挖矿石"]) img {
+      transform: scale(0.83);
+      transform-origin: center;
+    }
+    .gem-piece img {
+      width: 49%;
+      align-self: start;
+      justify-self: end;
+      filter: drop-shadow(0 0 0.1vw #682c01) drop-shadow(0 0 0.3vw #fff);
+    }
+    .program-list .instruction-list > li:has(> .compound-controls) {
+      background: linear-gradient(#ffefae, #ffe19c);
+      border-color: #e3a52d;
+      padding: 0.38cqw;
+    }
+    .program-list .compound-controls {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.55cqw;
+      flex-wrap: nowrap;
+      color: #713400;
+    }
+    .compound-controls button {
+      width: 3.55cqw;
+      height: 3.2cqw;
+      font-size: 1.8cqw;
+    }
+    .compound-controls output {
+      color: #064898;
+      background: white;
+      border-radius: 0.6cqw;
+      padding: 0.12em 0.44em;
+      font-weight: 900;
+    }
+    .branch-lane {
+      padding: 0.46cqw;
+      margin: 0.38cqw 0 0;
+      background: #fff9e1;
+      border-radius: 0.9cqw;
+      border: 0;
+      display: grid;
+      gap: 0.32cqw;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .branch-lane strong {
+      font-size: 1.16cqw;
+      color: #784100;
+    }
+    .instruction-row .instruction-name {
+      font-size: 1.43cqw;
+      gap: 0.6cqw;
+      padding-left: 0.1cqw;
+    }
+    .program-list .instruction-list > li[aria-current="step"] {
+      background: #fff391;
+      border-color: #ef8c00;
+      box-shadow: inset 0 0 0 0.13cqw #ffb900;
+    }
+    .editor .execution-trace {
+      background: #fff2a8;
+      border: 0.13cqw solid #f5b22d;
+      color: #793d00;
+      text-align: center;
+      font-size: 1.42cqw;
+      font-weight: 900;
+    }
+    .program-list {
+      scroll-snap-type: none;
+    }
+    .toolbox .command {
+      height: 4.8cqw;
+    }
+  }
+}
+.play-viewport[data-theme="mine"] .workkit .compound-controls {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #ffe7a2;
+  border-radius: 0.78cqw;
+  box-shadow: 0 0.12cqw 0.2cqw #7f52032a;
+}
+.play-viewport[data-theme="mine"]
+  .workkit
+  .program-list
+  .instruction-list
+  > li:has(> .compound-controls)
+  > .instruction-row {
+  display: none;
+}
+.play-viewport[data-theme="mine"]
+  .workkit
+  .program-list
+  li:has(> .compound-controls) {
+  overflow: visible;
+}
+@media (min-width: 901px) {
+  .play-viewport[data-theme="checkpoint"] .workkit {
+    .tile-cell:is([data-kind="go"], [data-kind="stop"]) {
+      background: linear-gradient(#ceb7ee, #b4a0db);
+    }
+    .tile-cell[data-kind="closed"] {
+      background: #c7b4e5;
+    }
+    .tile-cell[data-kind="open"] {
+      background: #d7eddb;
+    }
+    .tile-marker {
+      font-size: 1.34cqw;
+      right: 3%;
+      bottom: 2%;
+      line-height: 1.24;
+      z-index: 2;
+    }
+    [data-kind="go"] .tile-marker {
+      background: #006043;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+    [data-kind="stop"] .tile-marker {
+      background: #a91432;
+      border: 2px solid white;
+    }
+    .signal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65cqw;
+      background: #c8e6ff;
+      padding: 0.58cqw;
+      border-radius: 1.25cqw;
+    }
+    .signal-controls button {
+      height: 4.1cqw;
+      font-size: 1.62cqw;
+    }
+    .signal-controls button[aria-pressed="true"] {
+      background: var(--ocean);
+      color: white;
+      outline: 0.23cqw solid #ffdf28;
+      outline-offset: -0.16cqw;
+    }
+    .signal-dot-red {
+      border-radius: 20%;
+    }
+
+    .branch-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45cqw;
+      text-align: center;
+      font-size: 1.18cqw;
+      font-weight: 900;
+    }
+    .branch-summary span {
+      border-radius: 0.8cqw;
+      padding: 0.32em 0;
+      border: 1px solid var(--branch-edge);
+      background: var(--branch-bg);
+      color: var(--branch-ink);
+    }
+    .branch-summary span[data-branch="then"] {
+      --branch-edge: #99d4b2;
+      --branch-bg: #e2f6e9;
+      --branch-ink: #165b3c;
+      --branch-active: linear-gradient(#24865a, #126242);
+    }
+    .branch-summary span[data-branch="otherwise"] {
+      --branch-edge: #e4afb8;
+      --branch-bg: #fce9eb;
+      --branch-ink: #892c40;
+      --branch-active: linear-gradient(#b5485e, #923247);
+    }
+    .branch-summary span[aria-current="true"] {
+      background: var(--branch-active);
+      color: white;
+      box-shadow: inset 0 -0.17cqw #14233332;
+    }
+    .branch-lane {
+      margin: 0;
+      padding: 0.2cqw;
+      border: 0;
+      background: transparent;
+      display: block;
+    }
+    .program-list li:has(> .branch-lane) {
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+    .execution-trace {
+      color: #4d1986;
+      background: #eddfff;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.3cqw;
+    }
+    .program-list {
+      scroll-snap-type: none;
+    }
+    .editor h2 {
+      font-size: 1.93cqw;
+    }
+  }
+}
+.play-viewport[data-theme="checkpoint"] .workkit {
+  .tile-cell[data-kind="stop"] .tile-marker,
+  .tile-cell[data-kind="go"] .tile-marker {
+    bottom: 2%;
+    right: 1%;
+    padding: 0.08em 0.29em;
+    line-height: 1.1;
+    font-weight: 950;
+  }
+  .tile-cell[data-kind="stop"] .tile-marker {
+    clip-path: polygon(
+      22% 0,
+      78% 0,
+      100% 22%,
+      100% 78%,
+      78% 100%,
+      22% 100%,
+      0 78%,
+      0 22%
+    );
+  }
+  .tile-cell[data-kind="go"] .tile-marker {
+    border-radius: 50%;
+  }
+
+  .program-list li:has(> .branch-lane) > .instruction-row {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  .play-viewport[data-theme="workshop"] .workkit {
+    .tile-cell[data-kind="fault"] {
+      background: #f3d2ad;
+    }
+    .tile-cell[data-kind="fixed"] {
+      background: #d3e8ca;
+    }
+    .tile-cell:is([data-kind="fault"], [data-kind="fixed"]) .tile-marker {
+      bottom: 0;
+      right: 0;
+      font-weight: 900;
+      border: 2px solid white;
+      font-size: 1.06cqw;
+      background: #b33d26;
+    }
+    .tile-cell[data-kind="fixed"] .tile-marker {
+      background: #007348;
+    }
+    .program-list[data-status="blocked"] li[aria-current="step"] {
+      background: #ffe4ca;
+      box-shadow: inset 0.42cqw 0 #e87011;
+      border-color: #ffa734;
+    }
+    .editor:has([data-status="blocked"]) h2 {
+      background: linear-gradient(#da710d, #a84509);
+    }
+    .dialogue:has(img[src*="confused"]) p {
+      color: #9d3c04;
+    }
+  }
+}
+
+.play-viewport:is([data-theme="mine"], [data-theme="checkpoint"])
+  .workkit
+  .program-list {
+  scroll-snap-type: none;
+}
+.play-viewport[data-theme="mine"]
+  .workkit
+  .program-list
+  .instruction-list
+  > li
+  li[aria-current="step"] {
+  background: #fff699;
+  box-shadow: inset 0.3cqw 0 #ec8500;
+  border-color: #e88f13;
+}
+.play-viewport[data-theme="workshop"]
+  .workkit
+  .editor:has([data-status="success"])
+  h2 {
+  background: linear-gradient(#159756, #00704d);
+}
+
+.play-viewport[data-theme="workshop"]
+  .workkit
+  .editor
+  .instruction-row
+  button[aria-disabled="true"] {
+  pointer-events: auto;
+}
+.play-viewport:not([data-theme="forest"])
+  .workkit
+  .program-list
+  .instruction-list {
+  min-width: 0;
+}
+.play-viewport:not([data-theme="forest"]) .workkit .program-list li {
+  min-width: 0;
+}
+.play-viewport:not([data-theme="forest"])
+  .workkit
+  .program-list
+  .instruction-name {
+  min-width: 0;
+}
+
+@media (min-width: 901px) {
+  .play-viewport:is(
+      [data-theme="mine"],
+      [data-theme="checkpoint"],
+      [data-theme="workshop"]
+    )
+    .workkit {
+    .level-title::after {
+      background: var(--theme-badge) right bottom / contain no-repeat;
+      width: 3.65cqw;
+      height: 86%;
+      right: 0.48cqw;
+    }
+    .toolbox {
+      background:
+        var(--theme-vignette) left 0.25cqw bottom
+          var(--toolbox-art-baseline, 0.15cqw) / calc(100% - 0.5cqw) auto
+          no-repeat,
+        linear-gradient(#f6fcff, #d5f1ff);
+      background-clip: padding-box;
+    }
+  }
+}

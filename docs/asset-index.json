@@ -6089,6 +6089,806 @@
         270,
         121
       ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/floor-0.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        4,
+        4,
+        310,
+        310
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17321,
+      "sha256": "f0b4688406377c212a6eb7564c71362113f4c9b49fe1dd0e3a05d2dfc9809649",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/floor-1.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        318,
+        4,
+        623,
+        310
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 18459,
+      "sha256": "a2c5b6472ee1e82f185fa5846e87cf86ac32c460466896b677f76ab0ba186093",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/floor-2.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        631,
+        4,
+        936,
+        310
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 16824,
+      "sha256": "c48fdc13d5d2e9b6b56209fb72a473e91af71abd557ee620f03a74998f4a86ba",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/floor-3.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        944,
+        4,
+        1250,
+        310
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17865,
+      "sha256": "f92b44086e1a680d702557f8195a893b9a5f3fbe26d465d2f3aba35a89952cc7",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/floor-0.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        4,
+        318,
+        310,
+        623
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 27524,
+      "sha256": "07842b7dc5f6119fd8d26bc8f559921aaaf1dc8d1fb0d9687acf86162ba7dd49",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/floor-1.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        318,
+        318,
+        623,
+        623
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 27384,
+      "sha256": "4f8fad71c6529951256adbf6b822d1a6360040b94829dda3c494dd400c04f999",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/floor-2.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        631,
+        318,
+        936,
+        623
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 27066,
+      "sha256": "e1bdc781a3bc8e42cf9be5b01cba5e69059ce0136fab5f61e4c06aa72efd93e5",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/floor-3.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        944,
+        318,
+        1250,
+        623
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 27258,
+      "sha256": "c6e96fdc1243b86d522ea6a8b0685f016510f8318ba4f0b00744d380cd0e686e",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/floor-0.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        4,
+        631,
+        310,
+        936
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17825,
+      "sha256": "71fd4e9ef605ce996f84ed508231c6f08cbecb21cf67a9eec169c10be7d55d89",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/floor-1.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        318,
+        631,
+        623,
+        936
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17977,
+      "sha256": "cc9b3af27dcbb5e7266610b6bd16fe6d61d41bf7693e16945dceb76f4c06825e",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/floor-2.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        631,
+        631,
+        936,
+        936
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17888,
+      "sha256": "ddbb05fb82d992c7a583ab0ff9b56734b900c3d62839a89d86057390b673c880",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/floor-3.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        944,
+        631,
+        1250,
+        936
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17900,
+      "sha256": "deedc46923d4cad05f7d13a16487928a006980e0e587495714e5297c15cc8aaa",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/floor-0.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        4,
+        944,
+        310,
+        1250
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 18543,
+      "sha256": "78291f056addfe902f9a7787d08906f579ae31300cb62abc1b05028aac2a36aa",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/floor-1.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        318,
+        944,
+        623,
+        1250
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 18673,
+      "sha256": "36e6469da394537bd86e2e176d51f91924c719ab03ee902c5dfb27f3870e6382",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/floor-2.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        631,
+        944,
+        936,
+        1250
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 18196,
+      "sha256": "662b65502f8d29ea5ea02a9033813ae0ea32b76834e8f4aea3e6e3d10d539579",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/floor-3.png",
+      "source": "design/workspace/v5/floors.png",
+      "crop": [
+        944,
+        944,
+        1250,
+        1250
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 18502,
+      "sha256": "a868bd5ceab507b52cf0d14e66d929ef1bbbbc6fb572200c8a666acd9704f062",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/crate.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 19345,
+      "sha256": "1499eb86d94b0415a906eb10508b9046e4676f0c044a366ab123812935de4755",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/wall.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 15469,
+      "sha256": "b44663b56f0c34976c9c89885e6b148f3340eef100bcd31c6015158de491b816",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/battery.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17266,
+      "sha256": "874613aa8f3fc78a30bc98bd1bb5b8931fcd70891a653212c3ae8065165dda3d",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/training/generator.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 19885,
+      "sha256": "f3312ec5cbba592bb6aeaf424d80a896ed69da7c33d8dd6f1cb08900547cd205",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/rocks.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 15378,
+      "sha256": "304376a4eeddb7cf866451ec05b978cb7d0ad14e42187cceabe40d13b6a99491",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/cliff.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17345,
+      "sha256": "86163dabb4da3274c781aff3956f9ec217b496b544d4b492ca7b9686b909f531",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/gravel.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 15649,
+      "sha256": "1c51dd642cd578be7f268073819034edeade9706f98585cedbf53e86bad15c71",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/mine/crystal.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 20577,
+      "sha256": "3f72908b1f9c82bcda5704ad61851cda87852bcb1c694bbe14a3585b51bd6321",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/wall.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 15427,
+      "sha256": "3a4072fb6af7394780c4fbd1f0f13f505cb44a26f35cb6d379d333469fc5a159",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/door-closed.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 20731,
+      "sha256": "bf19175714f838e8e67efa8fcaa2d1e2a6eb7b3ee4ca81aab21a6a6e5edbcbdf",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/door-open.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17731,
+      "sha256": "8cc0294bffe6f808f894dff414b9604f5ca693a38557edc231b65ae37fbe7479",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/terminal.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 19067,
+      "sha256": "88d939648d89a51e6377e469dc6530d0d2e36bcd87a09effa121574a5b92266b",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/crate.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 19177,
+      "sha256": "1177cbc8c3cc4fca1e3a845225ddff272eb5bdf2532e214346eb956735e7438e",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/tools.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 17610,
+      "sha256": "c2cc522d622c3ddb9040a1497effa16486d38f96089384f1df9852521403c2a4",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/machine-broken.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 21164,
+      "sha256": "749fe2cdb821d42fc103fea9e3d87e964f717b90fed7d5c8d90e8f6cf62fda1d",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/workshop/machine-fixed.png",
+      "source": "design/workspace/v5/props.png",
+      "crop": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 19979,
+      "sha256": "aab6e8fa36ab2d61f56fdffceb21a3eaedfbcfd755ae37fae540139a6f363660",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/light-red.png",
+      "source": "design/workspace/v5/signals.png",
+      "crop": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 24321,
+      "sha256": "c0c062199111e799410741fcd010819c1f5f646e1db72cfc6f115260fee6750f",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "tiles/workspace/v5/checkpoint/light-green.png",
+      "source": "design/workspace/v5/signals.png",
+      "crop": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "width": 128,
+      "height": 128,
+      "bytes": 24685,
+      "sha256": "9449bed4e701cbf5e683c5fb2c3e9f9b0fa89259755cd7039a73b60ab92bcb2f",
+      "status": "processed",
+      "statusDetail": "workspace-v5",
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/mine/badge.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        133,
+        34,
+        399,
+        265
+      ],
+      "width": 160,
+      "height": 139,
+      "bytes": 34318,
+      "sha256": "7024257ca4fa19d0b14d392e10a776c75e48b3737f127a2c27d7be469dddb89b",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        80,
+        69
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/mine/vignette.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        619,
+        8,
+        1663,
+        271
+      ],
+      "width": 704,
+      "height": 177,
+      "bytes": 161293,
+      "sha256": "d816e9c2f3501a0e8f98733f8c447caca7ccde98db6e3e20731f81e65c794ac8",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        352,
+        88
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/checkpoint/badge.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        139,
+        342,
+        385,
+        534
+      ],
+      "width": 160,
+      "height": 125,
+      "bytes": 32898,
+      "sha256": "56a36fe78b6a8ceaa7ec1b92bb2e3b2df666e5185d526da63c5306cc9ceb4fef",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        80,
+        62
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/checkpoint/vignette.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        581,
+        307,
+        1685,
+        564
+      ],
+      "width": 704,
+      "height": 164,
+      "bytes": 137646,
+      "sha256": "64e61c4e5e02d641099be310588609fc9c1c84c6d6343205ba9f86f88473b425",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        352,
+        82
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/workshop/badge.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        131,
+        619,
+        387,
+        867
+      ],
+      "width": 160,
+      "height": 155,
+      "bytes": 42880,
+      "sha256": "3e87a21b1b31778ef42fdef93de3db212282e6a11c6a7e50f73ad80bede4ff71",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        80,
+        77
+      ]
+    },
+    {
+      "path": "ui/workspace/ornaments-v1/workshop/vignette.png",
+      "source": "design/workspace/ornaments-v1/atlas.png",
+      "crop": [
+        580,
+        608,
+        1685,
+        860
+      ],
+      "width": 704,
+      "height": 161,
+      "bytes": 171343,
+      "sha256": "3f3f1b336fade5a67ce4a364660c0f970a31f29e45f5a2103ae835b5afd75daf",
+      "status": "processed",
+      "statusDetail": "workspace-ornament",
+      "anchor": [
+        352,
+        80
+      ]
     }
   ],
   "configuration": {
@@ -6105,5 +6905,10 @@
   "forestV12": {
     "atlas.png": "137c3a0302b78dacc0d4861d6d678d57a77116c422f6454da23625089bb55075",
     "leaves.png": "01fbb07ec9360eea7073a780a05d9fe3f6cd16cb76c05abf1cd2067e421d416c"
+  },
+  "workspaceV5": {
+    "props.png": "921b3f05960f5c1d16440132f331913460b037441a3635c7cb566ac9f873d7db",
+    "floors.png": "79720be78534347ce3075804b0ac012876cc2d1fe1461bdfed2680701b707a57",
+    "signals.png": "f0f14b17299b636560e3d7c90ca07b995c8f2e4770254d75d4835180e118df8c"
   }
 }
