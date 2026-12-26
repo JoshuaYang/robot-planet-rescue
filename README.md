@@ -23,3 +23,5 @@ pnpm test:e2e
 - [项目设计说明](docs/PROJECT_SPEC.md) · [技术架构](docs/technical-design.md) · [开发路线图](docs/development-roadmap.md)
 - [素材清单](docs/asset-manifest.md) · [JSON 索引](docs/asset-index.json) · [素材验收页](public/assets/review.html)
 - `design/` 保留原图、设计稿与归档，`public/assets/` 是正式派生资源，`scripts/` 保留加工脚本。
+
+第四阶段 A 正式入口为应用根路径，按「封面 → 小布对白 → 星球任务地图」进入课堂。独立验收入口为 `/?practice=1`，不写入课堂进度。[第四阶段 A 验收记录](docs/stage-04a.md)

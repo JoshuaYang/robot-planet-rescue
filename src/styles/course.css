@@ -1,0 +1,347 @@
+.cover-gems {
+  display: flex;
+  width: min(95%, 28cqw);
+  justify-content: space-around;
+  margin-block-end: 1cqw;
+}
+.cover-gems img {
+  width: 17%;
+  filter: drop-shadow(0 0 0.55rem #81eaff);
+}
+.continue-class {
+  margin-inline-start: 0.6em;
+  margin-block-start: 0.5em;
+  font-size: clamp(1rem, 1.4cqw, 2rem);
+}
+.course-stage {
+  width: min(100%, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1cqw;
+  padding: 1.4%;
+  background:
+    linear-gradient(#05215340, #0a2f6b4f),
+    var(--course-art) center/cover no-repeat,
+    #08295b;
+  isolation: isolate;
+}
+.course-top,
+.map-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  justify-content: space-between;
+}
+.course-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  background: linear-gradient(#1387db, #0a4e94);
+  color: white;
+  border: 2px solid #8ce5ff;
+  box-shadow:
+    inset 0 2px 0 #ffffff45,
+    0 3px 0 #093365;
+  border-radius: 1em;
+  min-height: 48px;
+  font-size: clamp(1rem, 1.4cqw, 2rem);
+}
+.course-button:hover {
+  background: #1064a8;
+}
+.course-button.gold {
+  background: linear-gradient(#ffe187, #ffb725);
+  color: #482707;
+  border-color: #fff1b3;
+}
+.course-button.gold:hover {
+  background: #ffd658;
+}
+.story-stage {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.story-art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  min-height: 0;
+  justify-items: center;
+}
+.story-art img {
+  display: block;
+  width: min(82%, 34cqw);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0.45rem 0.6rem #08203aac);
+}
+.story-art img:first-child {
+  width: min(75%, 30cqw);
+}
+.course-dialogue {
+  border: solid clamp(3px, 0.35cqw, 7px) #6bcfff;
+  background: #edfaff;
+  color: #12355d;
+  border-radius: 1.4em;
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 4px 0 #0b4d86;
+  padding: 0.7em 1em;
+  font-size: clamp(1rem, 1.65cqw, 2.2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.course-dialogue > div:first-child {
+  flex: 1;
+}
+.course-dialogue strong {
+  color: #145b9c;
+}
+.course-dialogue p {
+  font-size: inherit;
+  margin: 0.2em 0;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.story-actions {
+  display: flex;
+  gap: 0.4em;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.story-dots {
+  display: flex;
+  gap: 0.65em;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+.story-dots li {
+  border-radius: 50%;
+  padding: 0.15em 0.48em;
+  background: #0e477b;
+  color: #e7f6ff;
+}
+.story-dots [aria-current] {
+  background: #ffd65a;
+  color: #382505;
+}
+.map-top {
+  justify-content: flex-start;
+}
+.map-top h1,
+.map-gems {
+  margin: 0;
+  border: 2px solid #81d9ff;
+  border-radius: 2em;
+  background: #07396e;
+  padding: 0.32em 0.75em;
+  font-size: clamp(1rem, 1.7cqw, 2.2rem);
+}
+.map-gems {
+  margin-inline-start: auto;
+  color: #ffe577;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  white-space: nowrap;
+}
+.map-gems img {
+  width: 1.12em;
+}
+.map-gems .missing {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.mission-orbit {
+  position: relative;
+  min-height: 0;
+}
+.mission-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mission-path path {
+  stroke: #c5faff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 12;
+  fill: none;
+  filter: drop-shadow(0 0 4px #00bfff);
+}
+.mission-node,
+.mission-base {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.22em;
+  width: 23%;
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  background: none;
+  color: #fff;
+  border-radius: 1em;
+  font-size: clamp(1rem, 1.42cqw, 1.9rem);
+}
+.mission-node:hover {
+  background: none;
+  filter: brightness(1.12);
+}
+.mission-node:disabled {
+  cursor: default;
+}
+.mission-node.training {
+  left: 3%;
+  top: 8%;
+  --region: #1683d7;
+}
+.mission-node.forest {
+  left: 38.5%;
+  top: 0;
+  --region: #248c4e;
+}
+.mission-node.mine {
+  right: 3%;
+  top: 8%;
+  --region: #b26a17;
+}
+.mission-node.checkpoint {
+  right: 2%;
+  top: 54%;
+  --region: #7751b1;
+}
+.mission-node.workshop {
+  left: 2%;
+  top: 54%;
+  --region: #b45c32;
+}
+.mission-island {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(7.9cqw, 140px);
+  background:
+    linear-gradient(transparent 55%, #092c51 98%),
+    var(--island-art) center/cover;
+  border: 3px solid color-mix(in srgb, var(--region), white 45%);
+  clip-path: polygon(5% 0, 95% 0, 100% 52%, 84% 93%, 49% 100%, 15% 91%, 0 52%);
+  border-radius: 30%;
+}
+.mission-island img {
+  width: 23%;
+  filter: drop-shadow(0 0 8px #faffec);
+}
+.mission-name,
+.mission-state,
+.mission-base strong,
+.mission-base > span {
+  display: block;
+  padding: 0.18em 0.65em;
+  border-radius: 2em;
+  border: 2px solid #94d9ff;
+  background: #0a3564;
+}
+.mission-name {
+  background: color-mix(in srgb, var(--region), #102858 56%);
+  white-space: nowrap;
+}
+.mission-name b {
+  padding-inline-end: 0.4em;
+  color: #e7f8ff;
+}
+.mission-state,
+.mission-base > span {
+  font-size: 0.74em;
+}
+.mission-node:disabled .mission-state {
+  background: #263d58;
+  color: #e2eaf5;
+}
+.current-mission .mission-state {
+  background: #ffd35c;
+  border-color: #fff1b4;
+  color: #34230a;
+  box-shadow: 0 0 0.55em #ffe77b;
+}
+.mission-base {
+  left: 36%;
+  top: 40%;
+  width: 28%;
+}
+.base-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: min(11cqw, 195px);
+}
+.base-art img {
+  position: absolute;
+  width: 96%;
+  bottom: 0;
+}
+.base-art img + img {
+  height: 110%;
+  width: auto;
+  bottom: 8%;
+}
+.map-dialogue {
+  padding: 0.2em 0.75em;
+}
+.map-dialogue img {
+  width: 3em;
+}
+@media (max-width: 760px) {
+  .course-stage {
+    width: 100%;
+    min-height: 100svh;
+    aspect-ratio: auto;
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+  .mission-orbit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .mission-orbit .mission-node,
+  .mission-base {
+    position: static;
+    width: 100%;
+    font-size: 0.94rem;
+  }
+  .mission-path {
+    display: none;
+  }
+  .mission-island {
+    height: clamp(56px, 13vw, 100px);
+  }
+  .base-art {
+    height: clamp(56px, 13vw, 100px);
+  }
+  .map-top {
+    flex-wrap: wrap;
+  }
+  .map-gems {
+    margin-inline-start: 0;
+  }
+  .course-dialogue {
+    flex-wrap: wrap;
+  }
+  .story-art img {
+    width: 95%;
+  }
+  .story-art img:first-child {
+    width: 88%;
+  }
+}

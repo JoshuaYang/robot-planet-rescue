@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function openLevel(page: Page, name: RegExp) {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await page.getByRole("button", { name: "开始救援" }).tap();
   await page.getByRole("button", { name }).tap();
 }
@@ -40,7 +40,7 @@ test("offline smart gate waits on red and opens on green with the same program",
   page,
   context,
 }, info) => {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await expect
     .poll(() =>
       page.evaluate(() => Boolean(navigator.serviceWorker.controller)),

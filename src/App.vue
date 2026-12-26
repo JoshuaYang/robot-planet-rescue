@@ -5,6 +5,8 @@ import { enterShell } from "./services/motion";
 import { useSession } from "./stores/session";
 
 import UiIcon from "./components/UiIcon.vue";
+import OpeningStory from "./components/OpeningStory.vue";
+import MissionMap from "./components/MissionMap.vue";
 import GameWorkspace from "./components/GameWorkspace.vue";
 import {
   levels,
@@ -14,9 +16,10 @@ import {
 } from "./levels/catalog";
 import type { SceneEvent } from "./scenes/machine";
 import "./styles/workspace.css";
+import "./styles/course.css";
 
 const session = useSession();
-const active = ref<PlayableLevel>("training");
+const active = computed(() => session.active);
 const difficulty = ref<PlayableDifficulty>("basic");
 const level = computed(() => levels[active.value][difficulty.value]);
 const content = ref<HTMLElement>();
@@ -30,6 +33,16 @@ onMounted(async () => {
   if (content.value) animation = enterShell(content.value);
   const [, result] = await preloadImages([shellArt.background, shellArt.robot]);
   robotReady.value = result?.status === "fulfilled";
+  if (!session.practice)
+    void preloadImages([
+      "backgrounds/launch-bg.webp",
+      "spaceship/spaceship.png",
+      "spaceship/launch-platform.png",
+      ...levelOrder.flatMap((id) => [
+        `backgrounds/${id}-bg.webp`,
+        `gems/gems/${levels[id].basic.reward.gem}.png`,
+      ]),
+    ]);
 });
 
 onBeforeUnmount(() => animation?.kill());
@@ -41,12 +54,11 @@ async function navigate(event: SceneEvent) {
 }
 
 function enter(id: PlayableLevel) {
-  active.value = id;
-  difficulty.value = "basic";
-  void navigate("enter");
+  if (session.selectMission(id)) difficulty.value = "basic";
 }
 
 function advance() {
+  if (!session.practice) return void navigate("levels");
   const next = levelOrder[levelOrder.indexOf(active.value) + 1];
   if (next) enter(next);
   else void navigate("levels");
@@ -59,16 +71,36 @@ function advance() {
     :key="`${active}-${difficulty}`"
     :level="level"
     :gems="session.progress.earnedGems"
+    :classroom-map="!session.practice"
     :speed="session.teacher.speed"
     @back="navigate('levels')"
     @advance="advance"
     @completed="session.complete(level.id, level.reward)"
     @difficulty="difficulty = $event"
   />
+  <OpeningStory
+    v-else-if="session.scene === 'story'"
+    @back="navigate('back')"
+    @done="navigate('finishStory')"
+  />
+  <MissionMap
+    v-else-if="session.scene === 'map'"
+    :progress="session.progress"
+    @back="navigate('back')"
+    @enter="enter"
+  />
   <main v-else class="viewport">
     <div class="stage" :style="{ '--stage-art': `url('${background}')` }">
       <section ref="content" class="content" aria-labelledby="scene-title">
         <template v-if="session.scene === 'cover'">
+          <div v-if="!session.practice" class="cover-gems" aria-hidden="true">
+            <img
+              v-for="id in levelOrder"
+              :key="id"
+              :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
+              alt=""
+            />
+          </div>
           <h1 id="scene-title" key="cover" ref="heading" tabindex="-1">
             <span>机器人星球</span><span>救援计划</span>
           </h1>
@@ -79,6 +111,16 @@ function advance() {
             @click="navigate('start')"
           >
             <UiIcon name="launch" />开始救援
+          </button>
+          <button
+            v-if="
+              !session.practice && Object.keys(session.progress.results).length
+            "
+            type="button"
+            class="ui-button continue-class"
+            @click="session.resumeClassroom()"
+          >
+            继续上次救援
           </button>
         </template>
         <template v-else>

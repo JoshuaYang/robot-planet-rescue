@@ -4,7 +4,11 @@ import { transition } from "../../src/scenes/machine";
 
 describe("scene transitions", () => {
   it("starts and returns without treating unrelated events as transitions", () => {
-    expect(transition("cover", "start")).toBe("ready");
+    expect(transition("cover", "start")).toBe("story");
+    expect(transition("story", "finishStory")).toBe("map");
+    expect(transition("map", "enter")).toBe("workspace");
+    expect(transition("workspace", "levels")).toBe("map");
+    expect(transition("cover", "start", true)).toBe("ready");
     expect(transition("ready", "back")).toBe("cover");
     expect(transition("cover", "back")).toBe("cover");
     expect(transition("ready", "start")).toBe("ready");

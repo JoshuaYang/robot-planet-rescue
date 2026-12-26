@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function enter(page: Page, name: RegExp) {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await page.getByRole("button", { name: "开始救援" }).tap();
   await page.getByRole("button", { name }).tap();
 }
@@ -113,7 +113,7 @@ test("advanced stages and workspace art are available offline", async ({
   page,
   context,
 }, info) => {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await expect
     .poll(() =>
       page.evaluate(() => Boolean(navigator.serviceWorker.controller)),

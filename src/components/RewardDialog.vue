@@ -5,7 +5,11 @@ import type { TeachingLevel } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 import { assetUrl } from "../resources/catalog";
 
-defineProps<{ level: TeachingLevel; gems: readonly GemId[] }>();
+defineProps<{
+  level: TeachingLevel;
+  gems: readonly GemId[];
+  classroomMap?: boolean;
+}>();
 defineEmits<{ back: []; retry: []; advance: [] }>();
 const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value?.showModal());
@@ -37,14 +41,20 @@ onMounted(() => dialog.value?.showModal());
     <p>{{ level.recap }}</p>
     <div class="reward-actions">
       <button type="button" @click="$emit('back')">
-        <UiIcon name="levels" />返回选关
+        <UiIcon name="levels" />{{ classroomMap ? "返回任务地图" : "返回选关" }}
       </button>
       <button type="button" @click="$emit('retry')">
         <UiIcon name="reset" />重新挑战
       </button>
       <button type="button" class="primary" @click="$emit('advance')">
         <UiIcon name="next" />
-        {{ level.id !== "workshop" ? "继续下一关" : "完成本次救援" }}
+        {{
+          classroomMap
+            ? "继续救援"
+            : level.id !== "workshop"
+              ? "继续下一关"
+              : "完成本次救援"
+        }}
       </button>
     </div>
   </dialog>

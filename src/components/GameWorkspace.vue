@@ -20,6 +20,7 @@ const props = defineProps<{
   level: TeachingLevel;
   gems: readonly GemId[];
   speed: number;
+  classroomMap?: boolean;
 }>();
 const emit = defineEmits<{
   back: [];
@@ -236,7 +237,7 @@ watch(
       <header class="play-header">
         <nav class="level-nav" aria-label="关卡导航">
           <button type="button" @click="emit('back')">
-            <UiIcon name="levels" />选关
+            <UiIcon name="levels" />{{ classroomMap ? "任务地图" : "选关" }}
           </button>
           <div class="difficulty-controls" role="group" aria-label="练习难度">
             <button
@@ -449,6 +450,7 @@ watch(
       v-if="rewardVisible"
       :level="level"
       :gems="gems"
+      :classroom-map="classroomMap"
       @back="emit('back')"
       @retry="reset()"
       @advance="emit('advance')"

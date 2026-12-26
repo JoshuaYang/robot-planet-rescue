@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("touch navigation and shell art work on a 16:9 stage", async ({
   page,
 }, info) => {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await expect(
     page.getByRole("heading", { name: /机器人星球.*救援计划/ }),
   ).toBeVisible();
@@ -23,7 +23,7 @@ test("production app reloads offline after the worker takes control", async ({
   page,
   context,
 }) => {
-  await page.goto("./");
+  await page.goto("./?practice=1");
   await expect
     .poll(() =>
       page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
