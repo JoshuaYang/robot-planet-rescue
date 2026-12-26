@@ -154,110 +154,13 @@
   border-color: #93acc4;
   cursor: default;
 }
-.finale-heading {
-  text-align: center;
-}
-.finale-heading h1 {
-  font-size: clamp(1.85rem, 4.5cqw, 5rem);
-  color: #ffe78e;
-  text-shadow:
-    0 4px 0 #63300d,
-    0 0 0.38em #f5a734;
-}
-.finale-content {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
-  gap: 0.5em;
-  min-height: 0;
-}
-.finale-art {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  justify-items: center;
-  align-items: center;
-  min-height: 0;
-}
-.finale-art > img {
-  width: 83%;
-  height: 100%;
-  max-height: 18cqw;
-  object-fit: contain;
-}
-.finale-art figure {
-  margin: 0;
-  text-align: center;
-  color: #ffe88c;
-  font-size: clamp(1rem, 1.6cqw, 2rem);
-  font-weight: 850;
-}
-.finale-art figure img {
-  display: block;
-  width: min(16cqw, 100%);
-  margin: auto;
-  filter: drop-shadow(0 0 0.7em #f7c043);
-}
-.finale-progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-}
-.finale-progress .map-gems {
-  margin: 0;
-}
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5em;
-}
-.review-grid article {
-  border-radius: 0.8em;
-  padding: 0.45em;
-  background: #ebf9ff;
-  color: #15395f;
-  border: 2px solid #8cd7ff;
-  text-align: center;
-}
-.review-grid img {
-  width: 1.7em;
-  vertical-align: middle;
-}
-.review-grid h2 {
-  display: inline;
-  margin: 0 0.2em;
-  font-size: clamp(0.95rem, 1.45cqw, 1.7rem);
-}
-.review-grid span {
-  display: block;
-  color: #694f20;
-  font-weight: 750;
-  margin: 0.16em 0;
-}
-.review-grid .review-done {
-  color: #136145;
-}
-.review-grid p {
-  margin: 0.2em 0;
-  font-size: clamp(0.83rem, 1.19cqw, 1.5rem);
-  font-weight: 700;
-}
 @media (max-width: 760px) {
   .launch-ship {
     width: min(45%, 240px);
-  }
-  .finale-art figure img {
-    width: min(27cqw, 150px);
-  }
-  .review-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .ship-energy-gem {
     animation: none;
   }
-}
-.finale-art > .launch-ship {
-  width: min(80%, 18cqw);
-  margin: 0;
 }

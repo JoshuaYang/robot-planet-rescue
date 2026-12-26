@@ -139,3 +139,9 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 救援飞船基地 V2
 
 [新版参考](../design/ui-mockups/v2/launch-v2.png) 仅作对照。上层星空复用 course-cover/v2/background.webp，下层地面与独立平台复用 spaceship/placement.json 的 alternatePlatform。船体、宝石与 effects/flame-full.png 按此文件的槽位及喷口锚点放置。小布沿用 story/v2 的 wave、think、approval 和对应头像，以及 bobo-actions/celebrate 与 bobo-expressions/excited。发光层由 CSS 绘制，未新增运行图片。
+
+## 最终救援庆典 V2
+
+[庆典参考](../design/ui-mockups/v2/celebration-v2.png) 仅作对照。复用 course-cover/v2/background.webp、mission-map/v2/sky.webp、backgrounds/launch-bg.webp 组成星空与地面。左上头像沿用 story/v2/face-happy.webp。五枚勋章直接使用奖励弹窗的 badges/badges/{command,sequence,loop,condition,debug}.png。保留原英雄勋章文件。飞船继续使用 FlightShip 与 placement.json，装饰见 CelebrationDecor.vue。
+
+运行 `python3 scripts/celebration.py` 可从 design/originals/characters/bobo-actions.png 提取 403×405 原尺寸欢呼动作，在 public/assets/celebration/v2/cheer.webp 无损输出。裁切区域、锚点和 SHA-256 记录于 asset-index.json，全量加工脚本同步注册。未生成新角色或改写原图。

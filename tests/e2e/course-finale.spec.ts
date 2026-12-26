@@ -152,15 +152,20 @@ test("finishes all five real missions and the full classroom finale", async ({
   await page.clock.runFor(5100);
   await expect(page.locator(".ship-flame")).toHaveCount(2);
   await page.clock.runFor(2700);
-  await expect(
-    page.getByRole("heading", { name: "机器人星球救援成功！" }),
-  ).toBeVisible();
-  await expect(page.getByText("已完成", { exact: true })).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
+  await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
+  await page.clock.runFor(2200);
   await page.screenshot({ path: info.outputPath("celebration.png") });
-  await tap(page, "结束课程");
-  await expect(page.getByText(/课程已结束/)).toBeVisible();
   await page.reload();
-  await expect(page.getByText(/课程已结束/)).toBeVisible();
+  await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
+  await tap(page, "再看任务地图");
+  await expect(page.getByText("能量宝石 5/5")).toBeVisible();
+  await expect(page.locator(".planet-stop.complete")).toHaveCount(5);
+  await tap(page, "查看救援成果");
+  await tap(page, "返回封面");
+  await page.reload();
+  await tap(page, "继续上次救援");
+  await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
 });
 
 test("demo scenes work offline, allow skips, and leave classroom records untouched", async ({
@@ -182,12 +187,10 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
   await equipAll(page);
   await tap(page, "启动飞船");
   await tap(page, "跳过发射动画");
-  await expect(
-    page.getByRole("heading", { name: "机器人星球救援成功！" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
   await page.goto("./?demo=celebration");
   await expect(
-    page.getByRole("img", { name: "集体救援荣誉勋章" }),
+    page.getByRole("heading", { name: "星际小小程序员" }),
   ).toBeVisible();
   await page.goto("./");
   await expect(page.getByRole("button", { name: "继续上次救援" })).toHaveCount(

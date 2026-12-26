@@ -7509,6 +7509,26 @@
         212,
         188
       ]
+    },
+    {
+      "path": "celebration/v2/cheer.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        475,
+        10,
+        878,
+        415
+      ],
+      "width": 403,
+      "height": 405,
+      "bytes": 110540,
+      "sha256": "09fc75c7ccafc69bd726164af167d95e7bde89167e71ff563335de8b4050b42b",
+      "status": "processed",
+      "statusDetail": "celebration-v2",
+      "anchor": [
+        201,
+        389
+      ]
     }
   ],
   "configuration": {

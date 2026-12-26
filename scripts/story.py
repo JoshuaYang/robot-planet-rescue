@@ -36,11 +36,11 @@ def register_story(index):
     export_sheet(records, "bobo-expressions", portraits)
 
 
-def export_sheet(records, sheet_name, regions):
+def export_sheet(records, sheet_name, regions, prefix=PREFIX):
     source = f"design/originals/characters/{sheet_name}.png"
     sheet = Image.open(ROOT / source)
     for name, (box, (x, y)) in regions.items():
-        path = PREFIX + name + ".webp"
+        path = prefix + name + ".webp"
         target = ROOT / "public/assets" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         pose = sheet.crop(box)
@@ -53,7 +53,7 @@ def export_sheet(records, sheet_name, regions):
         data = target.read_bytes()
         records.append(dict(path=path, source=source, crop=box, width=pose.width,
                             height=pose.height, bytes=len(data), sha256=sha256(data).hexdigest(),
-                            status="processed", statusDetail="story-v2", anchor=[x-box[0], y-box[1]]))
+                            status="processed", statusDetail=prefix.strip("/").replace("/", "-"), anchor=[x-box[0], y-box[1]]))
 
 
 if __name__ == "__main__":

@@ -97,9 +97,7 @@ test("offline launch fills five aligned sockets, waits for a tap and lifts off v
   const lifted = (await stage.locator(".ship-hull").boundingBox())!;
   expect(lifted.x).toBeCloseTo(hull.x, 0);
   await expect(stage.locator(".ship-flame")).toHaveCount(2);
-  await expect(
-    page.getByRole("heading", { name: "机器人星球救援成功！" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
 });
 
 test("teacher pause, exit and refresh preserve only completed insertions", async ({

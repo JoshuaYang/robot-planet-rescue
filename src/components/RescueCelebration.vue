@@ -1,101 +1,179 @@
 <script setup lang="ts">
-import type { GameProgress } from "../domain/model";
+import { computed, onMounted, onBeforeUnmount, ref } from "vue";
+import { gsap } from "gsap";
+import type { GameProgress, LevelId } from "../domain/model";
 import type { Flight } from "../domain/flight";
 import { levelOrder, levels } from "../levels/catalog";
 import { assetUrl } from "../resources/catalog";
 import FlightShip from "./FlightShip.vue";
-import GemProgress from "./GemProgress.vue";
+import TeacherEntry from "./TeacherEntry.vue";
 import UiIcon from "./UiIcon.vue";
-defineProps<{ progress: GameProgress; flight: Flight; ended: boolean }>();
-defineEmits<{ end: []; back: [] }>();
+import CelebrationDecor from "./CelebrationDecor.vue";
 
-const review = [
-  ["指令", "我会给机器人下命令！"],
-  ["顺序", "我会把命令排好顺序！"],
-  ["循环", "我会让机器人重复做一件事！"],
-  ["判断", "我会让机器人根据情况做决定！"],
-  ["调试", "我会找到错误并改正它！"],
-] as const;
+const props = defineProps<{ progress: GameProgress; flight: Flight }>();
+defineEmits<{ back: []; map: []; teacher: [] }>();
+
+const review = {
+  training: ["指令", "给机器人清楚、准确的命令。"],
+  forest: ["顺序", "按照正确的顺序执行指令。"],
+  mine: ["循环", "重复的事情，可以用循环完成。"],
+  checkpoint: ["判断", "遇到不同的情况，采取不同的行动。"],
+  workshop: ["调试", "发现错误，修改程序，再试一次。"],
+} as const;
+const medals = computed(() =>
+  levelOrder.map((id) => {
+    const badge = levels[id].basic.reward.badge;
+    return {
+      id,
+      name: review[id][0],
+      src: assetUrl(`badges/badges/${badge}.png`),
+      earned:
+        props.progress.results[id] === "completed" &&
+        props.progress.badges.includes(badge),
+    };
+  }),
+);
+const selected = ref<LevelId>();
+const stage = ref<HTMLElement>();
+let entrance: gsap.core.Timeline | undefined;
+function toggle(id: LevelId) {
+  entrance?.progress(1);
+  selected.value = selected.value === id ? undefined : id;
+}
+onMounted(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const find = gsap.utils.selector(stage.value!);
+  entrance = gsap
+    .timeline({ defaults: { duration: 0.45, ease: "back.out(1.45)" } })
+    .from(find("h1"), { scale: 0.7, opacity: 0 }, 0)
+    .from(find(".honor"), { yPercent: 28, opacity: 0 }, 0.25)
+    .from(
+      find(".display-medal"),
+      { scale: 0.72, opacity: 0.25, stagger: 0.16 },
+      0.54,
+    )
+    .from(
+      find(".flyby"),
+      { xPercent: 10, yPercent: 5, duration: 1.8, ease: "power2.out" },
+      0,
+    )
+    .to(
+      find(".mascot"),
+      {
+        yPercent: -8,
+        rotation: -5,
+        duration: 0.32,
+        ease: "power1.out",
+        yoyo: true,
+        repeat: 3,
+      },
+      0.33,
+    )
+    .from(
+      find(".streamer"),
+      { y: -48, opacity: 0, stagger: 0.04, duration: 0.9, ease: "power1.out" },
+      0.14,
+    );
+});
+onBeforeUnmount(() => entrance?.kill());
 </script>
-
 <template>
   <main class="viewport">
-    <div
-      class="course-stage finale-stage"
-      :style="{
-        '--course-art': `url('${assetUrl('backgrounds/planet-bg.webp')}')`,
-      }"
+    <section
+      ref="stage"
+      class="victory workkit"
+      aria-labelledby="victory-title"
     >
-      <header class="finale-heading"><h1>机器人星球救援成功！</h1></header>
-      <div class="finale-content">
-        <div class="finale-art">
-          <img
-            :src="assetUrl('characters/bobo-actions/celebrate.png')"
-            alt="欢呼的小布"
-          />
-          <figure>
-            <img
-              :src="assetUrl('badges/badges/hero.png')"
-              alt="集体救援荣誉勋章"
-            />
-            <figcaption>全班都是星球救援英雄！</figcaption>
-          </figure>
-          <FlightShip :installed="flight.installed" />
-        </div>
-        <div class="finale-progress">
-          <GemProgress :gems="progress.earnedGems" />
-          <span
-            v-if="
-              flight.assisted.some((gem) => !progress.earnedGems.includes(gem))
-            "
-            >能源含教师补能</span
-          >
-        </div>
-        <section class="review-grid" aria-label="五个知识点回顾">
-          <article v-for="(id, index) in levelOrder" :key="id">
-            <img
-              :src="assetUrl(`gems/gems/${levels[id].basic.reward.gem}.png`)"
-              alt=""
-            />
-            <h2>{{ review[index]?.[0] }}</h2>
-            <span
-              :class="{ 'review-done': progress.results[id] === 'completed' }"
-              >{{
-                progress.results[id] === "completed" ? "已完成" : "补充介绍"
-              }}</span
-            >
-            <p>{{ review[index]?.[1] }}</p>
-          </article>
-        </section>
+      <img
+        class="sky"
+        :src="assetUrl('course-cover/v2/background.webp')"
+        alt=""
+      />
+      <img
+        class="deep-space"
+        :src="assetUrl('mission-map/v2/sky.webp')"
+        alt=""
+      />
+      <img class="deck" :src="assetUrl('backgrounds/launch-bg.webp')" alt="" />
+      <CelebrationDecor />
+      <div class="brand">
+        <img
+          :src="assetUrl('story/v2/face-happy.webp')"
+          alt=""
+        />机器人星球救援计划
       </div>
-      <footer class="course-dialogue finale-footer">
-        <div>
-          <strong>小布</strong>
-          <p>
-            {{
-              ended
-                ? "课程已结束。欢迎全班一起合影！"
-                : "谢谢你们，小小程序员！飞船能起飞，多亏了大家一起想办法。"
-            }}
-          </p>
+      <h1 id="victory-title" aria-label="救援成功！">
+        <svg viewBox="0 0 400 106" aria-hidden="true">
+          <defs>
+            <linearGradient id="title-gold" x2="0" y2="1">
+              <stop stop-color="white" />
+              <stop offset=".23" stop-color="#fffaa4" />
+              <stop offset=".48" stop-color="#ffcf03" />
+              <stop offset=".62" stop-color="#fff348" />
+              <stop offset="1" stop-color="#ff9d00" />
+            </linearGradient>
+          </defs>
+          <use href="#victory-letters" stroke="#883100" stroke-width="11" />
+          <defs>
+            <text
+              id="victory-letters"
+              x="18"
+              y="83"
+              stroke-linejoin="round"
+              paint-order="stroke"
+              fill="url(#title-gold)"
+            >
+              救援成功！
+            </text>
+          </defs>
+          <use
+            href="#victory-letters"
+            stroke="url(#title-gold)"
+            stroke-width="2.3"
+          />
+        </svg>
+      </h1>
+      <h2 class="honor">星际小小程序员</h2>
+      <div class="flyby">
+        <FlightShip :installed="flight.installed" igniting />
+      </div>
+      <img
+        class="mascot"
+        :src="assetUrl('celebration/v2/cheer.webp')"
+        alt="欢呼的小布"
+      />
+      <section class="showcase" aria-label="五个知识点回顾">
+        <div class="medals">
+          <button
+            v-for="item in medals"
+            :key="item.id"
+            type="button"
+            :aria-pressed="selected === item.id"
+            :class="{ supplement: !item.earned }"
+            @click="toggle(item.id)"
+          >
+            <span class="display-medal"><img :src="item.src" alt="" /></span>
+            <span>{{ item.name }}</span>
+          </button>
         </div>
-        <button
-          v-if="!ended"
-          type="button"
-          class="course-button gold"
-          @click="$emit('end')"
-        >
-          <UiIcon name="flag" />结束课程
+        <p aria-live="polite">
+          {{
+            selected
+              ? review[selected].join("：")
+              : "我们用编程帮助小布完成了救援！"
+          }}
+        </p>
+      </section>
+      <footer>
+        <button class="course-button" @click="$emit('back')">
+          <UiIcon name="levels" />返回封面
         </button>
-        <button
-          v-else
-          type="button"
-          class="course-button"
-          @click="$emit('back')"
-        >
-          <UiIcon name="back" />返回封面
+        <button class="course-button gold" @click="$emit('map')">
+          <UiIcon name="next" />再看任务地图
         </button>
       </footer>
-    </div>
+      <TeacherEntry @open="$emit('teacher')" />
+    </section>
   </main>
 </template>
+<style src="../styles/celebration.css"></style>

@@ -37,6 +37,9 @@ export function transition(
     return practice ? "ready" : "map";
   if (scene === "launch" && event === "land") return "celebration";
   if (scene === "celebration" && event === "endClass") return "ended";
-  if (scene === "ended" && event === "back") return "cover";
+  if (scene === "celebration" || scene === "ended") {
+    if (event === "back") return "cover";
+    if (event === "levels") return "map";
+  }
   return scene;
 }

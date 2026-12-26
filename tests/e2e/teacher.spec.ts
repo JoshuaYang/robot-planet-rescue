@@ -109,7 +109,8 @@ test("assistance and skips can enable a real launch without student awards, and 
   await expect(panel(page)).toBeVisible();
   await tap(page, "关闭");
   await tap(page, "跳过发射动画");
-  await expect(page.getByText("补充介绍", { exact: true })).toHaveCount(5);
+  await expect(page.locator(".medals button.supplement")).toHaveCount(5);
+  await expect(page.locator(".medals")).not.toContainText("补充介绍");
   await page.keyboard.press("Control+Shift+M");
   await tap(page, "重置整堂课");
   await tap(page, "确认");
@@ -125,10 +126,19 @@ test("teachers can authorize a direct celebration without recording student comp
   await page.goto("./?teacher=true");
   await tap(page, "授权直达庆典");
   await tap(page, "确认");
+  await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
+  await expect(page.locator(".medals button.supplement")).toHaveCount(5);
+  await expect(page.locator(".medals")).not.toContainText("补充介绍");
+  await page.reload();
+  await tap(page, "关闭");
+  await expect(page.locator(".medals button.supplement")).toHaveCount(5);
+  await expect(page.locator(".medals")).not.toContainText("补充介绍");
+  await page.locator(".medals button").first().tap();
   await expect(
-    page.getByRole("heading", { name: "机器人星球救援成功！" }),
+    page.getByText("指令：给机器人清楚、准确的命令。"),
   ).toBeVisible();
-  await expect(page.getByText("补充介绍", { exact: true })).toHaveCount(5);
+  await tap(page, "再看任务地图");
+  await expect(page.locator(".planet-stop.complete")).toHaveCount(0);
   await expect(page.getByText("能量宝石 0/5", { exact: true })).toBeVisible();
 });
 

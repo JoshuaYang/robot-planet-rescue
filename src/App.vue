@@ -161,8 +161,8 @@ function advance() {
       v-else-if="session.scene === 'celebration' || session.scene === 'ended'"
       :progress="session.progress"
       :flight="session.flight"
-      :ended="session.scene === 'ended'"
-      @end="session.endClass"
+      @teacher="openTeacher"
+      @map="navigate('levels')"
       @back="navigate('back')"
     />
     <main v-else-if="session.scene === 'reward-preview'" class="viewport">
@@ -278,6 +278,8 @@ function advance() {
       !formalCover &&
       session.scene !== 'story' &&
       session.scene !== 'launch' &&
+      session.scene !== 'celebration' &&
+      session.scene !== 'ended' &&
       session.scene !== 'workspace' &&
       session.scene !== 'map'
     "
