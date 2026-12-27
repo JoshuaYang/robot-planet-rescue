@@ -13,6 +13,7 @@ test("cover motion pauses for the teacher and respects reduced motion across sce
   await expect(pilot).toHaveCSS("animation-play-state", "running");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(pilot).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".rescue-bobo")).toHaveCSS("opacity", "1");
   await page.getByRole("button", { name: "开始救援" }).tap();
   await expect(page.locator(".pose:visible")).toHaveCSS(
     "animation-name",

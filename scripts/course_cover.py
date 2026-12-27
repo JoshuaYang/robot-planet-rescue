@@ -28,6 +28,15 @@ def register_course_cover(index):
                             bytes=len(data), sha256=sha256(data).hexdigest(), status="processed",
                             statusDetail="course-cover-v2", anchor=[image.width//2, image.height//2]))
 
+    # The procedural wave is exported separately by scripts/cover-wave.mjs.
+    wave = PREFIX + "wave-frames.webp"
+    data = (ROOT / "public/assets" / wave).read_bytes()
+    records.append(dict(path=wave, source="design/course-cover/v2/bobo-wave-hd.png",
+                        crop=[640, 416, 1184, 960], width=3808, height=3808,
+                        bytes=len(data), sha256=sha256(data).hexdigest(), status="processed",
+                        statusDetail="cover-wave", atlas=dict(columns=7, rows=7, cellSize=544,
+                                                             frames=45, fps=16)))
+
 
 if __name__ == "__main__":
     file = ROOT / "docs/asset-index.json"

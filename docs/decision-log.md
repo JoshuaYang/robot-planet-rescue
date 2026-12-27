@@ -212,3 +212,5 @@
 GitHub Pages 从独立 gh-pages 分支发布改为 GitHub Actions 在 main 推送后自动构建并发布，仅部署课堂应用。构建基址为 /robot-planet-rescue/，保留网站缓存及 U 盘独立导出方式。
 
 推送 main 后独立构建 U 盘版。断网启动与草稿恢复测试通过后，按提交生成 GitHub Release，统一附件名 robot-planet-rescue-usb.zip，保留历史包和固定下载链接。
+
+小布挥手沿用原图手掌，衔接处保留胸部描线。每轮挥手后暂定待机 8 秒再重复。首批只接入正式封面挥手，不改开场剧情、练习封面或关卡，暂不增加其他互动。

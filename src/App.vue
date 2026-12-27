@@ -7,6 +7,7 @@ import {
   ref,
   watch,
 } from "vue";
+import CoverPilot from "./components/CoverPilot.vue";
 import { assetUrl, preloadImages, shellArt } from "./resources/catalog";
 import {
   attachEffects,
@@ -272,11 +273,7 @@ function advance() {
           :src="assetUrl('spaceship/spaceship.png')"
           alt="五槽救援飞船"
         />
-        <img
-          class="rescue-bobo"
-          :src="assetUrl('course-cover/v2/bobo-wave-hd.webp')"
-          alt="挥手的小布"
-        />
+        <CoverPilot :paused="teacherOpen" />
         <button type="button" class="rescue-start" @click="navigate('start')">
           <UiIcon name="launch" />开始救援
         </button>

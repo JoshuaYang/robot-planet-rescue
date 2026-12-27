@@ -7675,6 +7675,29 @@
         220,
         429
       ]
+    },
+    {
+      "path": "course-cover/v2/wave-frames.webp",
+      "source": "design/course-cover/v2/bobo-wave-hd.png",
+      "crop": [
+        640,
+        416,
+        1184,
+        960
+      ],
+      "width": 3808,
+      "height": 3808,
+      "bytes": 2112522,
+      "sha256": "5af7769af00cb9fc24cdf3aea38a5696caba3a9f93a19348454c3a7c9af61410",
+      "status": "processed",
+      "statusDetail": "cover-wave",
+      "atlas": {
+        "columns": 7,
+        "rows": 7,
+        "cellSize": 544,
+        "frames": 45,
+        "fps": 16
+      }
     }
   ],
   "configuration": {

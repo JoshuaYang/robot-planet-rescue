@@ -171,3 +171,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 标签页图标
 
 `src/styles/bobo-icon.svg` 为小布笑脸的简化矢量图标，沿用蓝色耳罩、天线和青色笑眼。由 Vite 内嵌至开发页、网站和 U 盘单文件，无需单独请求。
+
+## 封面挥手序列
+
+`node scripts/cover-wave.mjs` 用 Playwright Chromium 读取原始高清挥手图，沿用原图圆润的手掌与光照，分层渲染肩部转动、胸部轮廓和提示线，输出 `public/assets/course-cover/v2/wave-frames.webp` 并登记索引。可通过 PLAYWRIGHT_CHROMIUM_EXECUTABLE 指定浏览器。图集按行排列，7 列，每格 544 × 544，使用前 45 帧，覆盖原图坐标 (640,416) 起的局部。全量素材加工保留该图集。样片见 design/review/cover-wave。

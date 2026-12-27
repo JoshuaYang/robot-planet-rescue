@@ -69,7 +69,7 @@
   bottom: 24.8%;
   filter: drop-shadow(0 0.35cqw 0.2cqw #13246080);
 }
-.rescue-bobo {
+:is(.rescue-bobo, .cover-wave) {
   width: 31.55%;
   left: 59.3%;
   bottom: 19.7%;
@@ -224,7 +224,7 @@
     top: 37%;
     animation-delay: -3s;
   }
-  .rescue-bobo {
+  :is(.rescue-bobo, .cover-wave) {
     animation: cover-hover 4.6s ease-in-out infinite;
     --rise: -0.34cqw;
   }

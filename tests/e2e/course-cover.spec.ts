@@ -90,3 +90,55 @@ test("starting again replaces the previous classroom while resume preserves it",
   await expect(page.locator(".planet-stop.complete")).toHaveCount(0);
   await expect(page.locator(".hangar")).toBeDisabled();
 });
+
+test("the welcome wave pauses, repeats after a rest and never blocks navigation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    proto.drawImage = new Proxy(proto.drawImage, {
+      apply(draw, context: CanvasRenderingContext2D, args) {
+        if (context.canvas.matches(".cover-wave") && args.length === 9) {
+          context.canvas.dataset.testFrame = args.slice(1, 3).join(",");
+        }
+        return Reflect.apply(draw, context, args);
+      },
+    });
+  });
+  await page.goto("./");
+  const wave = page.locator(".cover-wave");
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  const frame = () => wave.getAttribute("data-test-frame");
+  await expect(wave).toHaveCSS("opacity", "1");
+  await tap("教师控制");
+  const paused = await frame();
+  await page.clock.runFor(1000);
+  expect(await frame()).toBe(paused);
+  await tap("关闭");
+  await page.clock.runFor(450);
+  expect(await frame()).not.toBe(paused);
+  await page.clock.runFor(3200);
+  const rest = await frame();
+  expect(rest).toBe("1088,3264");
+  await page.clock.runFor(1000);
+  expect(await frame()).toBe(rest);
+  await expect(wave).toHaveCSS("opacity", "0");
+  await page.clock.runFor(7200);
+  expect(await frame()).not.toBe(rest);
+  await expect(wave).toHaveCSS("opacity", "1");
+  await tap("开始救援");
+  await expect(wave).toHaveCount(0);
+  await tap("返回封面");
+  await expect(page.locator(".rescue-bobo")).toHaveCSS("opacity", "1");
+});
+
+test("missing wave artwork keeps the static cover usable", async ({ page }) => {
+  await page.route("**/wave-frames.webp", (route) => route.abort());
+  await page.goto("./");
+  await expect(page.locator(".rescue-bobo")).toHaveCSS("opacity", "1");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await expect(page.getByRole("region", { name: "小布的故事" })).toBeVisible();
+});
