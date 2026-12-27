@@ -127,3 +127,36 @@ test("the story, robot, award and map play their own cues in order", async ({
     "unlock",
   ]);
 });
+
+test("pilot antenna chime follows the teacher mute switch", async ({
+  page,
+}) => {
+  await monitor(page);
+  await page.addInitScript(() => {
+    Math.random = () => 0.55;
+  });
+  await page.goto("./");
+  await expect(page.locator(".pilot-antenna")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some((e) => e.name.includes("effects.wav")),
+      ),
+    )
+    .toBe(true);
+  await page.touchscreen.tap(1420, 490);
+  await expect.poll(() => played(page)).toContain("unlock");
+  await tap(page, "教师控制");
+  await tap(page, "音效");
+  await tap(page, "关闭");
+  await page.reload();
+  await expect(page.locator(".pilot-antenna")).toBeVisible();
+  await page.touchscreen.tap(1420, 490);
+  await expect(page.locator(".pilot-rig")).toHaveAttribute(
+    "data-action",
+    "glow",
+  );
+  expect(await played(page)).toEqual([]);
+});

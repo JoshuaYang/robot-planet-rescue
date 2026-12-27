@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
+import { playEffect } from "../services/audio";
 import { assetUrl } from "../resources/catalog";
 
 const props = defineProps<{ paused: boolean }>();
@@ -20,20 +21,22 @@ const smile = new Path2D(
   "M382 649 C378 559 494 548 510 627 M645 604 C641 520 745 506 765 585",
 );
 let blinkTimer = 0;
-function scheduleBlink() {
+function scheduleBlink(mode: "idle" | "double" | "look" = "idle") {
   window.clearTimeout(blinkTimer);
   const ctx = eyes.value?.getContext("2d");
   if (!ctx) return;
   ctx.clearRect(0, 0, 460, 180);
   if (!idle.value || motion.matches || props.paused || document.hidden) return;
 
-  const frames = [0.53, 0, 0.22, 0.75, 1];
-  if (Math.random() < 0.16) frames.push(1, 1, ...frames);
+  const looking = mode === "look";
+  const frames = looking ? [0.3, 0.7, 1, 0.7, 0.3] : [0.53, 0, 0.22, 0.75, 1];
+  if (mode === "double" || (mode === "idle" && Math.random() < 0.16))
+    frames.push(1, 1, ...frames);
   function blink() {
     if (!ctx || !frames.length) return scheduleBlink();
     const open = frames.shift()!;
     ctx.clearRect(0, 0, 460, 180);
-    if (open < 1) {
+    if (looking || open < 1) {
       ctx.save();
       ctx.translate(-340, -500);
       ctx.lineCap = "round";
@@ -42,19 +45,81 @@ function scheduleBlink() {
       ctx.stroke(smile);
       ctx.lineWidth = 32;
       ctx.strokeStyle = "#30f5ff";
-      ctx.beginPath();
-      ctx.moveTo(382, 649);
-      ctx.bezierCurveTo(378, 642 - 83 * open, 494, 634 - 86 * open, 510, 627);
-      ctx.moveTo(645, 604);
-      ctx.bezierCurveTo(641, 598 - 78 * open, 745, 591 - 85 * open, 765, 585);
-      ctx.stroke();
+      if (looking) {
+        ctx.translate(-18 * open, 10 * open);
+        ctx.stroke(smile);
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(382, 649);
+        ctx.bezierCurveTo(378, 642 - 83 * open, 494, 634 - 86 * open, 510, 627);
+        ctx.moveTo(645, 604);
+        ctx.bezierCurveTo(641, 598 - 78 * open, 745, 591 - 85 * open, 765, 585);
+        ctx.stroke();
+      }
       ctx.restore();
     }
-    blinkTimer = window.setTimeout(blink, 50);
+    blinkTimer = window.setTimeout(blink, looking && open === 1 ? 780 : 50);
   }
-  blinkTimer = window.setTimeout(blink, 3000 + Math.random() * 3000);
+  if (mode === "idle")
+    blinkTimer = window.setTimeout(blink, 3000 + Math.random() * 3000);
+  else blink();
+}
+
+const action = ref<"jump" | "look" | "glow">();
+let jumpTimer = 0;
+let lookTimer = 0;
+let cooldown = 0;
+function clearIdle() {
+  window.clearTimeout(jumpTimer);
+  window.clearTimeout(lookTimer);
+}
+function scheduleIdle() {
+  clearIdle();
+  if (!idle.value || motion.matches || props.paused || document.hidden) return;
+  lookTimer = window.setTimeout(
+    () => {
+      if (
+        !action.value &&
+        !ready.value &&
+        deadline - performance.now() > 1300
+      ) {
+        action.value = "look";
+        scheduleBlink("look");
+      }
+    },
+    14000 + Math.random() * 6000,
+  );
+  jumpTimer = window.setTimeout(
+    () => {
+      if (!action.value) action.value = "jump";
+      scheduleIdle();
+    },
+    30000 + Math.random() * 20000,
+  );
+}
+function greet() {
+  const now = performance.now();
+  if (props.paused || document.hidden || now < cooldown || action.value) return;
+  cooldown = now + 1300;
+  if (!idle.value || motion.matches) {
+    playEffect("unlock", 1.2);
+    return;
+  }
+  const choice = Math.floor(Math.random() * (ready.value ? 2 : 3));
+  if (choice === 0) {
+    scheduleBlink("double");
+  } else if (choice === 1) {
+    action.value = "glow";
+    playEffect("unlock", 1.2);
+  } else {
+    window.clearTimeout(timer);
+    timer = 0;
+    advance();
+  }
 }
 function syncMotion() {
+  if (motion.matches) action.value = undefined;
+  scheduleIdle();
   sync();
   scheduleBlink();
 }
@@ -107,7 +172,8 @@ function sync() {
 }
 watch(() => props.paused, syncMotion);
 onMounted(async () => {
-  if (motion.matches) return;
+  window.addEventListener("pointerdown", scheduleIdle, true);
+  window.addEventListener("keydown", scheduleIdle, true);
   motion.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   const image = new Image();
@@ -118,7 +184,7 @@ onMounted(async () => {
   } catch {
     return;
   }
-  if (!surface.value || !pilot.value || motion.matches) return;
+  if (!surface.value || !pilot.value) return;
   surface.value.getContext("2d")?.drawImage(pilot.value, 0, 0);
   // Split only across the straight shaft, with a small overlap at its base.
   const tip = antenna.value?.getContext("2d");
@@ -131,12 +197,27 @@ onMounted(async () => {
 });
 onBeforeUnmount(() => {
   stop();
+  clearIdle();
+  window.removeEventListener("pointerdown", scheduleIdle, true);
+  window.removeEventListener("keydown", scheduleIdle, true);
   motion.removeEventListener("change", syncMotion);
   document.removeEventListener("visibilitychange", syncMotion);
 });
 </script>
 <template>
-  <div class="pilot-rig" :class="{ 'pilot-idle': idle }">
+  <div
+    class="pilot-rig"
+    :class="{ 'pilot-idle': idle }"
+    :data-action="action"
+    role="button"
+    tabindex="0"
+    aria-label="和小布打招呼"
+    @click.stop="greet"
+    @keydown.enter.prevent="greet"
+    @keydown.space.prevent
+    @keyup.space.prevent="greet"
+    @animationend.self="action = undefined"
+  >
     <img
       ref="pilot"
       class="rescue-bobo"

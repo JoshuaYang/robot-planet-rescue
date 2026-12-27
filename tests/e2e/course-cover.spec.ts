@@ -172,3 +172,41 @@ test("pilot blinks during idle and restores the original smile for reduced motio
   await expect.poll(blinking).toBe(false);
   await expect(page.locator(".pilot-antenna")).toBeHidden();
 });
+
+test("pilot greetings cool down and restart the idle countdown", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+  await page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  await page.goto("./");
+  const pilot = page.getByRole("button", { name: "和小布打招呼" });
+  await expect(page.locator(".pilot-antenna")).toBeVisible();
+  await page.clock.runFor(3300);
+  await page.touchscreen.tap(1420, 490);
+  await expect(pilot).toHaveAttribute("data-action", "glow");
+  const finish = () =>
+    pilot.evaluate((el) =>
+      el
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations === 1)
+        .forEach((a) => a.finish()),
+    );
+  await finish();
+  await expect(pilot).not.toHaveAttribute("data-action");
+  await pilot.press("Enter");
+  await expect(pilot).not.toHaveAttribute("data-action");
+  await page.clock.runFor(17050);
+  await expect(pilot).toHaveAttribute("data-action", "look");
+  await finish();
+  await expect(pilot).not.toHaveAttribute("data-action");
+  await page.clock.runFor(20000);
+  await expect(pilot).not.toHaveAttribute("data-action");
+  await page.clock.runFor(3000);
+  await expect(pilot).toHaveAttribute("data-action", "jump");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await expect(pilot).toHaveCount(0);
+});
