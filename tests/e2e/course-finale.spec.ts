@@ -42,7 +42,7 @@ test("finishes all five real missions and the full classroom finale", async ({
   for (let i = 0; i < missions.length; i++) {
     await page.getByRole("button", { name: new RegExp(missions[i]!) }).tap();
     if (i === 0) {
-      for (let j = 0; j < 3; j++) {
+      for (let j = 0; j < 4; j++) {
         await tap(page, forward);
         await page.clock.runFor(350);
       }
@@ -226,7 +226,7 @@ test("reward navigation works with reduced motion and does not duplicate gems", 
   await page.getByRole("button", { name: /指令训练基地/ }).tap();
   const reward = page.getByRole("dialog", { name: "任务完成！" });
   for (const action of ["重新挑战", "返回任务地图"]) {
-    for (let n = 0; n < 3; n++) await tap(page, forward);
+    for (let n = 0; n < 4; n++) await tap(page, forward);
     await expect(reward).toBeVisible();
     await expect(reward.getByText("跳过动画")).toHaveCount(0);
     await expect(reward.locator(".map-gems")).toHaveText("能量宝石 1/5");

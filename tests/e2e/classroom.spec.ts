@@ -30,7 +30,7 @@ test("opens the story manually, unlocks the map through play, and restores progr
     );
   await page.screenshot({ path: info.outputPath("map.png") });
   await page.getByRole("button", { name: /指令训练基地/ }).tap();
-  for (let i = 0; i < 3; i++)
+  for (let i = 0; i < 4; i++)
     await page.getByRole("button", { name: "前进一步" }).tap();
   await page.getByRole("button", { name: "继续救援" }).tap();
   await expect(

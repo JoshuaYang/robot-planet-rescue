@@ -340,7 +340,7 @@ test("student awards are distinct from unfinished missions", async ({
   await panel(page)
     .getByRole("button", { name: /训练基地/ })
     .tap();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     await tap(page, "前进一步");
     await page.clock.runFor(350);
   }

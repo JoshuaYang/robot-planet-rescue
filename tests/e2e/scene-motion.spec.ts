@@ -91,7 +91,7 @@ test("skipping reward settles artwork and the newly earned map gem lights once",
   await tap("开始救援");
   await tap("跳过故事");
   await tap(/指令训练基地/);
-  for (let i = 0; i < 3; i++) await tap("前进一步");
+  for (let i = 0; i < 4; i++) await tap("前进一步");
   await tap("跳过动画");
   await expect(page.locator(".reward-rays")).toHaveCSS(
     "animation-name",

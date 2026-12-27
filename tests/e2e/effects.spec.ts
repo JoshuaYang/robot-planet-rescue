@@ -115,11 +115,12 @@ test("the story, robot, award and map play their own cues in order", async ({
   await tap(page, "继续");
   await tap(page, "跳过故事");
   await page.getByRole("button", { name: /指令训练基地/ }).tap();
-  for (let i = 0; i < 3; i++) await tap(page, "前进一步");
+  for (let i = 0; i < 4; i++) await tap(page, "前进一步");
   await tap(page, "继续救援");
   await expect(page.locator(".mission-stage")).toBeVisible();
   expect((await played(page)).filter((s) => s !== "tap")).toEqual([
     "fault",
+    "move",
     "move",
     "move",
     "gem",

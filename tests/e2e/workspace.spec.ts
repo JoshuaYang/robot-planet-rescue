@@ -32,6 +32,9 @@ test("training touch actions animate, give the blue reward once and continue to 
   await expect(robot).toHaveAttribute("data-x", "2");
   await forward.tap();
   await forward.tap();
+  await expect(robot).toHaveAttribute("data-x", "4");
+  await expect(page.getByRole("dialog", { name: "任务完成！" })).toHaveCount(0);
+  await forward.tap();
   const reward = page.getByRole("dialog", { name: "任务完成！" });
   await expect(page.getByText("找到能量宝石啦！")).toBeVisible();
   await expect(reward).toHaveCount(0);
@@ -44,7 +47,7 @@ test("training touch actions animate, give the blue reward once and continue to 
   await expect(reward).toContainText("能量宝石 1/5");
   await reward.getByRole("button", { name: "重新挑战" }).tap();
   await expect(robot).toHaveAttribute("data-x", "1");
-  for (let move = 0; move < 3; move++) await forward.tap();
+  for (let move = 0; move < 4; move++) await forward.tap();
   await expect(reward).toContainText("能量宝石 1/5");
   await reward.getByRole("button", { name: "继续下一关" }).tap();
   await expect(page.getByRole("heading", { name: "迷宫森林" })).toBeVisible();

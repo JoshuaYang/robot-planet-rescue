@@ -7,7 +7,7 @@ test("forest V1.1", async ({ page }, info) => {
   await tap("开始救援");
   await tap("跳过故事");
   await tap(/指令训练基地/);
-  for (let i = 0; i < 3; i++) await tap("前进一步");
+  for (let i = 0; i < 4; i++) await tap("前进一步");
   await tap("继续救援");
   await tap(/迷宫森林/);
   const shot = async (name: string) => {
