@@ -1,0 +1,69 @@
+name: Publish USB classroom
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --global pnpm@10.32.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build:offline
+      - name: Verify offline launch and progress recovery
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/check-usb.mjs
+      - name: Package the HTML and teacher PDFs with UTF-8 filenames
+        run: |
+          python3 -m zipfile -c robot-planet-rescue-usb.zip dist-usb/机器人星球救援计划
+          unzip -t robot-planet-rescue-usb.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: classroom-usb
+          path: robot-planet-rescue-usb.zip
+          compression-level: 0
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: usb-release
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: classroom-usb
+      - name: Publish the verified main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A newer push has superseded this build."
+            exit 0
+          fi
+          tag="usb-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "This revision is already published."
+            exit 0
+          fi
+          gh release create "$tag" robot-planet-rescue-usb.zip \
+            --target "$GITHUB_SHA" --latest \
+            --title "机器人星球救援计划 · U 盘离线版 · ${GITHUB_SHA:0:7}" \
+            --notes "请下载下方的 robot-planet-rescue-usb.zip，完整解压后用 Chrome 或 Edge 打开「双击开始救援.html」。内含教师授课手册和速查表。课堂进度保存在本机浏览器中。"

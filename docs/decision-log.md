@@ -210,3 +210,5 @@
 增加 U 盘单文件交付方式。使用 pnpm build:offline 独立导出 HTML 和两份教师 PDF，网页发布方式保持不变。离线文件直接使用内嵌资源，不注册 Service Worker。课堂存档仍由浏览器管理，换设备或路径不保证可恢复。
 
 GitHub Pages 从独立 gh-pages 分支发布改为 GitHub Actions 在 main 推送后自动构建并发布，仅部署课堂应用。构建基址为 /robot-planet-rescue/，保留网站缓存及 U 盘独立导出方式。
+
+推送 main 后独立构建 U 盘版。断网启动与草稿恢复测试通过后，按提交生成 GitHub Release，统一附件名 robot-planet-rescue-usb.zip，保留历史包和固定下载链接。

@@ -34,6 +34,10 @@ pnpm test:e2e
 
 ## U 盘单文件版
 
+**[下载最新 U 盘离线包 ZIP](https://github.com/JoshuaYang/robot-planet-rescue/releases/latest/download/robot-planet-rescue-usb.zip)** · [历史版本](https://github.com/JoshuaYang/robot-planet-rescue/releases)
+
+每次推送到 main 后，[离线发布工作流](https://github.com/JoshuaYang/robot-planet-rescue/actions/workflows/usb.yml) 自动构建并断网测试。通过后按提交生成 Release，固定链接指向最新成功发布的版本。请选择 robot-planet-rescue-usb.zip，GitHub 自动附带的 Source code 仅供开发使用。
+
 在开发机运行 `pnpm build:offline`。将 `dist-usb/机器人星球救援计划/` 复制到 U 盘。打开压缩包时先完整解压，再双击「双击开始救援.html」，推荐使用 Chrome 或 Edge。两份 PDF 可单独打印，游戏只需要 HTML 文件，无需安装 Node.js 或启动服务。
 
 进度保存在本机浏览器中。换设备、浏览器、盘符、路径或使用隐私模式后，可能无法续课。请在授课设备提前试开，遇到学校策略限制本地文件时请联系设备管理员。请勿将唯一存档寄托在 U 盘上。
@@ -48,4 +52,4 @@ pnpm test:e2e
 
 推送到 `main` 或合并到 `main` 后，[GitHub Actions](https://github.com/JoshuaYang/robot-planet-rescue/actions/workflows/pages.yml) 自动运行单元测试、类型检查和构建，成功后发布到 GitHub Pages。网站仅包含课堂应用和运行资源。可从 Actions 页选择 main 手动重新运行。Pages 来源保持 GitHub Actions，旧 gh-pages 分支只留作历史备份。
 
-本地运行 `pnpm build:pages` 可检查发布文件，输出目录见命令末行。该命令不会推送或发布。U 盘版仍用 `pnpm build:offline` 单独导出。
+本地运行 `pnpm build:pages` 可检查发布文件，输出目录见命令末行。该命令不会推送或发布。U 盘版由独立工作流发布，也可用 `pnpm build:offline` 在本地导出。
