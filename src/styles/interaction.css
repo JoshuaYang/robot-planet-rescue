@@ -66,3 +66,77 @@
     }
   }
 }
+
+/* Trace the active group without moving the sticky counter or the scrollport. */
+.workkit
+  .repeat-program
+  > ol
+  > li:is([aria-current="step"], [data-active-parent]) {
+  border-color: #ed8900;
+  box-shadow: inset 0 0 0 0.16cqw #ffbf36;
+}
+.workkit
+  .repeat-program
+  > ol
+  > li:is([aria-current="step"], [data-active-parent])
+  > .compound-controls {
+  background: linear-gradient(#fff0ad, #ffda77);
+  box-shadow: inset 0 -0.15cqw #f4aa27;
+}
+.workkit .editor .branch-summary span[data-executing] {
+  outline: 0.15cqw solid #d68700;
+  outline-offset: 0.06cqw;
+  box-shadow: inset 0 0 0 0.13cqw #fff5a5;
+}
+.step-light {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .program-slot .instruction-name {
+    position: relative;
+    isolation: isolate;
+  }
+  .program-slot .step-light {
+    z-index: -1;
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 0.65cqw;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 38%,
+        #fff9 49%,
+        transparent 60%
+      )
+      105% 0 / 280% 100% no-repeat;
+    animation: step-light-pass 380ms ease-out both;
+  }
+  .program-slot [data-warning] .step-light {
+    background: linear-gradient(90deg, #ff902dbb, #ffb53899 68%, transparent);
+    animation: step-warning 460ms ease-out both;
+  }
+  @keyframes step-light-pass {
+    to {
+      background-position: -5% 0;
+    }
+  }
+  @keyframes step-warning {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    30%,
+    55% {
+      opacity: 1;
+    }
+  }
+  .branch-summary [data-executing] {
+    animation: branch-confirm 360ms ease-out;
+  }
+  @keyframes branch-confirm {
+    40% {
+      filter: brightness(1.25);
+    }
+  }
+}

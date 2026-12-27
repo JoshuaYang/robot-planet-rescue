@@ -118,6 +118,20 @@ const tiles = computed(() =>
     };
   }),
 );
+// Eye centers in the 256px cells of the four-direction idle atlas.
+const eyeCenters: Record<Direction, number[]> = {
+  south: [107, 149],
+  north: [],
+  west: [83],
+  east: [173],
+};
+const turnDirection = computed(() => {
+  const turn = props.state.events.find((event) => event.type === "turned");
+  if (turn?.type !== "turned") return;
+  const delta =
+    directions[turn.to.direction].angle - directions[turn.from.direction].angle;
+  return (delta + 360) % 360 === 90 ? "right" : "left";
+});
 const impact = ref(0);
 watch(
   () => props.state.events,
@@ -226,6 +240,41 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
           :src="cheerArt"
           alt=""
         />
+        <span
+          v-else-if="!walking"
+          :key="state.robot.direction"
+          class="robot-sprite robot-pose"
+          :data-turn="turnDirection"
+        >
+          <svg
+            v-if="state.status === 'idle' && state.robot.direction !== 'north'"
+            class="robot-eyes"
+            viewBox="0 0 256 256"
+            aria-hidden="true"
+          >
+            <g
+              v-for="x in eyeCenters[state.robot.direction]"
+              :key="x"
+              :transform="'translate(' + x + ' 0)'"
+            >
+              <rect
+                x="-14"
+                y="114"
+                width="28"
+                height="22"
+                rx="9"
+                fill="#102539"
+              />
+              <path
+                d="M-10 131 C-9 116 9 116 10 131"
+                fill="none"
+                stroke="#36f4ff"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+        </span>
         <span v-else class="robot-sprite"></span>
         <span
           v-if="state.status !== 'success'"
@@ -392,6 +441,160 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
     }
     50% {
       opacity: 0.95;
+    }
+  }
+}
+
+.robot-eyes {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the atlas and arrow on separate layers so the heading stays legible. */
+  .robot-pose {
+    transform-origin: 50% 76%;
+  }
+  .idle .robot-pose {
+    position: relative;
+    background-image: none;
+  }
+  .idle .robot-pose::before,
+  .idle .robot-pose::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--idle-atlas) calc(var(--facing) * 100% / 3) 0 / 400% 100%
+      no-repeat;
+  }
+  .idle .robot-pose::before {
+    clip-path: inset(24% 0 0);
+  }
+  .idle .robot-pose::after {
+    clip-path: inset(0 0 75%);
+    transform-origin: 50% 24%;
+    animation: tip-sway 4.5s 0.18s ease-in-out infinite;
+  }
+  .robot-pose[data-turn] {
+    animation: pivot 0.18s ease-out;
+    --lean: 7deg;
+  }
+  .idle .robot-pose[data-turn] {
+    animation:
+      robot-idle 4.5s ease-in-out infinite,
+      pivot 0.18s ease-out;
+  }
+  .robot-pose[data-turn="left"] {
+    --lean: -7deg;
+  }
+  .robot-eyes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: blink-mask 5.3s linear infinite;
+  }
+  .robot-eyes path {
+    animation: blink-lid 5.3s ease-in-out infinite;
+  }
+  .board .walking .robot-sprite {
+    animation:
+      stride var(--move) steps(4, end) infinite,
+      footfall var(--move) ease-in-out;
+  }
+  .board .robot-bump {
+    animation: stumble 0.38s ease-out both;
+  }
+  .board .robot-cheer {
+    animation: hooray 0.66s ease-in-out both;
+  }
+  @keyframes tip-sway {
+    25% {
+      rotate: 7deg;
+    }
+    75% {
+      rotate: -6deg;
+    }
+  }
+  @keyframes blink-mask {
+    0%,
+    69%,
+    74%,
+    100% {
+      opacity: 0;
+    }
+    69.3%,
+    73.7% {
+      opacity: 1;
+    }
+  }
+  @keyframes blink-lid {
+    0%,
+    69%,
+    74%,
+    100% {
+      transform: none;
+      d: path("M-10 131 C-9 116 9 116 10 131");
+    }
+    71%,
+    72% {
+      transform: translateY(1px);
+      d: path("M-10 131 C-9 130 9 130 10 131");
+    }
+  }
+  @keyframes pivot {
+    0% {
+      rotate: var(--lean);
+      scale: 0.84 1;
+    }
+    65% {
+      rotate: calc(-0.26 * var(--lean));
+      scale: 1.025 1;
+    }
+  }
+  @keyframes footfall {
+    25%,
+    70% {
+      translate: 0 -3.5%;
+    }
+    48%,
+    88% {
+      translate: 0 1%;
+    }
+  }
+  @keyframes stumble {
+    23% {
+      translate: 0 -8%;
+      rotate: -8deg;
+    }
+    49% {
+      translate: 3% 0;
+      rotate: 4deg;
+    }
+    68% {
+      translate: -2% 0;
+      rotate: -2deg;
+    }
+    84% {
+      translate: 1% 0;
+    }
+  }
+  @keyframes hooray {
+    12% {
+      translate: 0 2%;
+      animation-timing-function: ease-out;
+    }
+    43% {
+      translate: 0 -12%;
+      rotate: 5deg;
+      animation-timing-function: ease-in;
+    }
+    74% {
+      translate: 0 1%;
+      rotate: -2deg;
+    }
+    87% {
+      translate: 0 -2%;
     }
   }
 }

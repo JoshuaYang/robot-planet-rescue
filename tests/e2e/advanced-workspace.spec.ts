@@ -27,6 +27,9 @@ test("mine can assemble a repeat by touch, step into it, and earn a yellow gem",
   await expect(
     page.getByRole("list", { name: "内部指令" }).getByRole("listitem").first(),
   ).toHaveAttribute("aria-current", "step");
+  await expect(
+    page.locator(".repeat-program [data-active-parent] .step-light"),
+  ).toHaveCount(1);
   await page.screenshot({ path: info.outputPath("mine-step.png") });
   await tap(page, "继续");
   await expect(page.getByRole("dialog").getByText("循环小高手")).toBeVisible({
@@ -70,8 +73,10 @@ test("offline smart gate waits on red and opens on green with the same program",
   const branches = page.locator(".branch-summary span");
   await expect(branches).toHaveText(["如果红灯 · 2 条", "如果绿灯 · 0 条"]);
   await expect(branches.first()).toHaveAttribute("aria-current", "true");
+  await expect(branches.first()).toHaveAttribute("data-executing", "true");
   await tap(page, "绿灯");
   await expect(branches.last()).toHaveAttribute("aria-current", "true");
+  await expect(page.locator(".branch-summary [data-executing]")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "绿灯的程序" })).toBeVisible();
   await expect(page.getByRole("list", { name: "内部指令" })).toHaveCount(0);
   for (let i = 0; i < 6; i++) await tap(page, "前进一步");
@@ -109,6 +114,7 @@ test("workshop identifies the bad step, replaces a turn and displays a repaired 
     .getByRole("list", { name: "指令顺序" })
     .getByRole("listitem");
   await expect(rows.nth(3)).toHaveAttribute("aria-current", "step");
+  await expect(page.locator("[data-warning] .step-light")).toHaveCount(1);
   await expect(
     page.getByText("黄色这一步走不通。刚才转弯后，我朝哪边？"),
   ).toBeVisible();

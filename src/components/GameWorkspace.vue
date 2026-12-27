@@ -153,6 +153,19 @@ watch(
 const signalBranch = computed(() =>
   state.value.signals.main === "green" ? "then" : "otherwise",
 );
+// On the decision step the branch has not entered the location stack yet.
+const executingBranch = computed(() => {
+  const decision = state.value.events.find((event) => event.type === "branch");
+  if (decision?.type === "branch")
+    return decision.matched ? "then" : "otherwise";
+  return state.value.location?.branches[0];
+});
+const stepWarning = computed(
+  () =>
+    ["blocked", "invalid", "unsupported", "limit"].includes(
+      state.value.status,
+    ) || state.value.events.some((event) => event.type === "emptyOre"),
+);
 const hasActions = computed(() => {
   const first = state.value.program[0];
   return first?.kind === "if"
@@ -447,6 +460,7 @@ watch(list, (container, _, cleanup) => {
                 v-for="branch in ['otherwise', 'then'] as const"
                 :key="branch"
                 :data-branch="branch"
+                :data-executing="executingBranch === branch || undefined"
                 :aria-current="signalBranch === branch ? 'true' : undefined"
               >
                 {{ branch === "then" ? "如果绿灯" : "如果红灯" }} ·
@@ -463,6 +477,7 @@ watch(list, (container, _, cleanup) => {
                 ref="list"
                 :class="fixedRepeat ? 'repeat-program' : 'program-list'"
                 :data-status="state.status"
+                :data-warning="stepWarning || undefined"
               >
                 <ProgramList
                   v-if="state.program.length"
@@ -470,6 +485,7 @@ watch(list, (container, _, cleanup) => {
                   :fixed-repeat="fixedRepeat"
                   :prefix="[]"
                   :active="state.location?.path ?? null"
+                  :step="state.steps"
                   :signal-branch="signalBranch"
                   :busy="busy"
                   @change="changeProgram"

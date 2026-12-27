@@ -12,6 +12,7 @@ const props = defineProps<{
   prefix: ProgramPath;
   active: ProgramPath | null;
   busy: boolean;
+  step: number;
   signalBranch?: "then" | "otherwise";
 }>();
 const emit = defineEmits<{ change: [Program] }>();
@@ -67,6 +68,12 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
         class="instruction-row"
       >
         <span class="instruction-name">
+          <span
+            v-if="match(active, pathAt(index))"
+            :key="step"
+            class="step-light"
+            aria-hidden="true"
+          />
           <b>{{ index + 1 }}.</b
           ><UiIcon
             :name="instruction.kind === 'mine' ? 'dig' : instruction.kind"
@@ -126,6 +133,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             :prefix="[...pathAt(index), 'body']"
             :busy="busy"
             :active="active"
+            :step="step"
             @change="update(index, { ...instruction, body: $event })"
           />
         </div>
@@ -138,6 +146,7 @@ const pathAt = (index: number): ProgramPath => [...props.prefix, index];
             :prefix="[...pathAt(index), signalBranch]"
             :busy="busy"
             :active="active"
+            :step="step"
             @change="update(index, { ...instruction, [signalBranch]: $event })"
           />
         </div>

@@ -58,7 +58,7 @@ test("board decorations stop during execution and respect reduced motion", async
   await tap("运行程序");
   await expect(page.locator(".walking .robot-sprite")).toHaveCSS(
     "animation-name",
-    "stride",
+    /stride, footfall/,
   );
   await expect(gem).toHaveCSS("animation-name", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -192,4 +192,42 @@ test("map effects pause with the teacher and hide for reduced motion", async ({
   await expect(page.getByRole("button", { name: /迷宫森林/ })).toBeDisabled();
   await page.getByRole("button", { name: /指令训练基地/ }).tap();
   await expect(layers).toHaveCount(0);
+});
+
+test("training pilot keeps instant headings, resets after impact and respects reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./?practice=1");
+  const tap = (name: string | RegExp) =>
+    page.getByRole("button", { name, exact: typeof name === "string" }).tap();
+  await tap("开始救援");
+  await tap(/指令训练基地/);
+  const pilot = page.locator(".robot-piece");
+  const pose = pilot.locator(".robot-pose");
+  const eyes = pilot.locator(".robot-eyes");
+  await expect(eyes).toHaveCSS("animation-name", /blink-mask/);
+  await tap("向左转");
+  await expect(pose).toHaveAttribute("data-turn", "left");
+  await expect(eyes).toHaveCount(0);
+  await tap("向左转");
+  await expect(pilot).toHaveAttribute("data-direction", "west");
+  await tap("前进一步");
+  await expect(page.locator(".walking .robot-sprite")).toHaveCSS(
+    "animation-name",
+    /footfall/,
+  );
+  await tap("前进一步");
+  await expect(pilot.locator(".robot-bump")).toHaveCSS(
+    "animation-name",
+    /stumble/,
+  );
+  await tap("重置小布");
+  await expect(pilot).toHaveAttribute("data-direction", "east");
+  await expect(pose).not.toHaveAttribute("data-turn");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await tap("向右转");
+  await expect(pose).toHaveCSS("animation-name", "none");
+  await expect(eyes).toBeHidden();
+  await expect(pilot).toHaveAttribute("data-direction", "south");
 });
