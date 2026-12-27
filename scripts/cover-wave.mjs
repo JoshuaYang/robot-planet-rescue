@@ -68,12 +68,18 @@ try {
           ctx.drawImage(original, -620, -440);
         } else {
           paint(shell);
+          // The raised arm hides part of the cheek in the master. Complete
+          // that shell behind the arm, independently of the shoulder angle.
+          ctx.fillStyle = "#c8d1f4";
+          ctx.fill(
+            new Path2D(
+              "M77 389C177 363 264 336 274 216L254 237C184 260 149 348 77 379Z",
+            ),
+          );
           ctx.strokeStyle = "#03162c";
           ctx.lineCap = "round";
           ctx.lineWidth = 23;
-          ctx.stroke(
-            new Path2D("M77 389C161 372 178 306 247 263Q269 252 274 216"),
-          );
+          ctx.stroke(new Path2D("M77 389C177 363 264 336 274 216"));
           // Rotate the intact enamel shell around its mechanical shoulder.
           ctx.save();
           ctx.translate(118, 417);
