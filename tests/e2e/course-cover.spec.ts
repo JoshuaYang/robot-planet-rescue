@@ -142,3 +142,33 @@ test("missing wave artwork keeps the static cover usable", async ({ page }) => {
   await page.getByRole("button", { name: "开始救援" }).tap();
   await expect(page.getByRole("region", { name: "小布的故事" })).toBeVisible();
 });
+
+test("pilot blinks during idle and restores the original smile for reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+  await page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  await page.goto("./");
+  await expect(page.locator(".pilot-antenna")).toBeVisible();
+  const blinking = () =>
+    page
+      .locator(".pilot-eyes")
+      .evaluate(
+        (canvas: HTMLCanvasElement) =>
+          canvas.getContext("2d")!.getImageData(42, 149, 1, 1).data[3] === 255,
+      );
+  expect(await blinking()).toBe(false);
+  await page.clock.runFor(4570);
+  expect(await blinking()).toBe(true);
+  await page.clock.runFor(250);
+  expect(await blinking()).toBe(false);
+  await page.clock.runFor(4500);
+  expect(await blinking()).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(blinking).toBe(false);
+  await expect(page.locator(".pilot-antenna")).toBeHidden();
+});

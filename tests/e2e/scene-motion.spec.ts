@@ -5,7 +5,7 @@ test("cover motion pauses for the teacher and respects reduced motion across sce
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("./");
-  const pilot = page.locator(".rescue-bobo");
+  const pilot = page.locator(".pilot-rig");
   await expect(pilot).toHaveCSS("animation-name", "cover-hover");
   await page.getByRole("button", { name: "教师控制" }).tap();
   await expect(pilot).toHaveCSS("animation-play-state", "paused");

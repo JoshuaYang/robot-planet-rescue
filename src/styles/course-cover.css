@@ -69,11 +69,30 @@
   bottom: 24.8%;
   filter: drop-shadow(0 0.35cqw 0.2cqw #13246080);
 }
-:is(.rescue-bobo, .cover-wave) {
+.pilot-rig {
+  pointer-events: none;
+  aspect-ratio: 1;
   width: 31.55%;
   left: 59.3%;
   bottom: 19.7%;
   filter: drop-shadow(0 0.18cqw 0.12cqw #07357977);
+}
+.pilot-rig > * {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+.pilot-antenna {
+  display: none;
+  left: calc(38000% / 1254);
+  width: calc(20000% / 1254);
+  transform-origin: 57% 99%;
+}
+.pilot-eyes {
+  left: calc(34000% / 1254);
+  top: calc(50000% / 1254);
+  width: calc(46000% / 1254);
 }
 .rescue-cover::before,
 .rescue-cover::after {
@@ -224,9 +243,26 @@
     top: 37%;
     animation-delay: -3s;
   }
-  :is(.rescue-bobo, .cover-wave) {
-    animation: cover-hover 4.6s ease-in-out infinite;
-    --rise: -0.34cqw;
+  .pilot-rig {
+    animation: cover-hover 4.2s ease-in-out infinite;
+    --rise: -0.4cqw;
+    --lean: 0.55deg;
+    transform-origin: 50% 80%;
+  }
+  .pilot-idle :is(.rescue-bobo, .cover-wave) {
+    clip-path: inset(calc(20400% / 1254) 0 0);
+  }
+  .pilot-idle .pilot-antenna {
+    display: block;
+    animation: antenna-sway 4.2s 0.18s ease-in-out infinite;
+  }
+  @keyframes antenna-sway {
+    28% {
+      rotate: 3deg;
+    }
+    76% {
+      rotate: -2.6deg;
+    }
   }
   .rescue-ship {
     animation: cover-hover 6.2s ease-in-out infinite;
@@ -270,6 +306,7 @@
   @keyframes cover-hover {
     50% {
       translate: 0 var(--rise);
+      rotate: var(--lean, 0deg);
     }
   }
   @keyframes engine-glow {
