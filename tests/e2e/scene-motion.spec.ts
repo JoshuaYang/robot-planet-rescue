@@ -5,14 +5,24 @@ test("cover motion pauses for the teacher and respects reduced motion across sce
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("./");
+  const trail = page.locator(".sky-trail");
+  const lamp = page.locator(".ship-led").first();
+  await expect(lamp).toHaveCSS("animation-name", "led-pulse");
+  const first = await trail.elementHandle();
+  await trail.evaluate((el) => el.getAnimations()[0]!.finish());
+  await expect.poll(() => first.evaluate((el) => el.isConnected)).toBe(false);
   const pilot = page.locator(".pilot-rig");
   await expect(pilot).toHaveCSS("animation-name", "cover-hover");
   await page.getByRole("button", { name: "教师控制" }).tap();
   await expect(pilot).toHaveCSS("animation-play-state", "paused");
+  await expect(trail).toHaveCSS("animation-play-state", "paused");
+  await expect(lamp).toHaveCSS("animation-play-state", "paused");
   await page.getByRole("button", { name: "关闭", exact: true }).tap();
   await expect(pilot).toHaveCSS("animation-play-state", "running");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(pilot).toHaveCSS("animation-name", "none");
+  await expect(trail).toBeHidden();
+  await expect(lamp).toBeHidden();
   await expect(page.locator(".rescue-bobo")).toHaveCSS("opacity", "1");
   await page.getByRole("button", { name: "开始救援" }).tap();
   await expect(page.locator(".pose:visible")).toHaveCSS(

@@ -7,6 +7,7 @@ import {
   ref,
   watch,
 } from "vue";
+import CoverSky from "./components/CoverSky.vue";
 import CoverPilot from "./components/CoverPilot.vue";
 import { assetUrl, preloadImages, shellArt } from "./resources/catalog";
 import {
@@ -248,9 +249,7 @@ function advance() {
           alt=""
           fetchpriority="high"
         />
-        <div class="cover-stars" aria-hidden="true">
-          <i v-for="n in 5" :key="n" />
-        </div>
+        <CoverSky />
         <div class="rescue-gems" aria-hidden="true">
           <img
             v-for="(id, i) in levelOrder"
@@ -268,11 +267,13 @@ function advance() {
           />
         </h1>
         <p>和小布一起，找回五颗能量宝石。</p>
-        <img
-          class="rescue-ship"
-          :src="assetUrl('spaceship/spaceship.png')"
-          alt="五槽救援飞船"
-        />
+        <div class="rescue-ship">
+          <img :src="assetUrl('spaceship/spaceship.png')" alt="五槽救援飞船" />
+          <div class="ship-lights" aria-hidden="true">
+            <span class="canopy-glint" />
+            <i v-for="n in 3" :key="n" class="ship-led" />
+          </div>
+        </div>
         <CoverPilot :paused="teacherOpen" />
         <button type="button" class="rescue-start" @click="navigate('start')">
           <UiIcon name="launch" />开始救援
