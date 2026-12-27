@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "build:offline": "pnpm typecheck && vite build --mode usb",
+    "build:pages": "pnpm typecheck && node scripts/pages.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",

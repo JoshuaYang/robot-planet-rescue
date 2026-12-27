@@ -1,7 +1,8 @@
+import { embedded } from "../resources/embedded";
 import { ref } from "vue";
 
 type Status = "unsupported" | "installing" | "ready" | "failed" | "previous";
-export const offlineStatus = ref<Status>("unsupported");
+export const offlineStatus = ref<Status>(embedded ? "ready" : "unsupported");
 
 function check(worker: ServiceWorker, repair: boolean) {
   return new Promise<boolean>((resolve) => {
@@ -31,7 +32,7 @@ async function verify(repair = false, failedUpdate = false) {
 }
 
 export function checkOffline() {
-  if (offlineStatus.value === "ready") void verify();
+  if (!embedded && offlineStatus.value === "ready") void verify();
 }
 const observed = new WeakSet<ServiceWorker>();
 function observe(worker: ServiceWorker) {
@@ -51,7 +52,8 @@ function observe(worker: ServiceWorker) {
 let registration: ServiceWorkerRegistration | undefined;
 
 export async function prepareOffline(retry = false) {
-  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  if (embedded || !import.meta.env.PROD || !("serviceWorker" in navigator))
+    return;
   const sw = navigator.serviceWorker;
   offlineStatus.value = "installing";
   try {

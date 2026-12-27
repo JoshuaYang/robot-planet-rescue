@@ -1,3 +1,4 @@
+import { resourceUrl } from "./embedded";
 import index from "../../docs/asset-index.json";
 
 export const assets = new Map(
@@ -15,7 +16,7 @@ export function assetUrl(
   if (path === "tiles/workspace/v5/workshop/machine-broken.png")
     path = "tiles/workspace/v6/workshop/machine-broken.png";
   if (!assets.has(path)) throw new Error(`Unknown game asset: ${path}`);
-  return `${base}assets/${path}`;
+  return resourceUrl(path, base);
 }
 
 export function rewardGemPath(gem: import("../domain/model").GemId) {

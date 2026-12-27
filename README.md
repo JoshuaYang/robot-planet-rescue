@@ -31,3 +31,21 @@ pnpm test:e2e
 第四阶段 B 接通关卡奖励、飞船发射和集体荣誉。可在入口追加 `?demo=reward`、`?demo=launch` 或 `?demo=celebration` 分别验收，详见[交付记录](docs/stage-04b.md)。
 
 第四阶段 C 的教师验收入口为 `/?teacher=true`。详情见[交付记录](docs/stage-04c.md)与[下一阶段视觉优化清单](docs/visual-backlog.md)。
+
+## U 盘单文件版
+
+在开发机运行 `pnpm build:offline`。将 `dist-usb/机器人星球救援计划/` 复制到 U 盘。打开压缩包时先完整解压，再双击「双击开始救援.html」，推荐使用 Chrome 或 Edge。两份 PDF 可单独打印，游戏只需要 HTML 文件，无需安装 Node.js 或启动服务。
+
+进度保存在本机浏览器中。换设备、浏览器、盘符、路径或使用隐私模式后，可能无法续课。请在授课设备提前试开，遇到学校策略限制本地文件时请联系设备管理员。请勿将唯一存档寄托在 U 盘上。
+
+导出后可运行 `node scripts/check-usb.mjs` 检查断网启动、图片解码和刷新恢复。使用 Playwright 的 Chromium，或通过环境变量 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指定本机浏览器。授课手册和速查表从 `output/pdf/` 复制，更新教案时需同步更新 PDF。
+
+## GitHub Pages 课堂网址
+
+[在线打开机器人星球救援计划](https://joshuayang.github.io/robot-planet-rescue/)
+
+在授课设备先联网打开，点击右下角齿轮，等到「离线已就绪」再试断网刷新。网站与 U 盘文件各自保存进度。
+
+推送到 `main` 或合并到 `main` 后，[GitHub Actions](https://github.com/JoshuaYang/robot-planet-rescue/actions/workflows/pages.yml) 自动运行单元测试、类型检查和构建，成功后发布到 GitHub Pages。网站仅包含课堂应用和运行资源。可从 Actions 页选择 main 手动重新运行。Pages 来源保持 GitHub Actions，旧 gh-pages 分支只留作历史备份。
+
+本地运行 `pnpm build:pages` 可检查发布文件，输出目录见命令末行。该命令不会推送或发布。U 盘版仍用 `pnpm build:offline` 单独导出。

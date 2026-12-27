@@ -5,6 +5,30 @@ import vue from "@vitejs/plugin-vue";
 import { defineConfig, type Plugin } from "vite";
 import index from "./docs/asset-index.json";
 
+// Embed the same small icon in the website and the standalone file.
+function tabIcon(): Plugin {
+  return {
+    name: "classroom-tab-icon",
+    transformIndexHtml() {
+      const icon = readFileSync(
+        new URL("./src/styles/bobo-icon.svg", import.meta.url),
+        "base64",
+      );
+      return [
+        {
+          tag: "link",
+          attrs: {
+            rel: "icon",
+            type: "image/svg+xml",
+            sizes: "any",
+            href: "data:image/svg+xml;base64," + icon,
+          },
+        },
+      ];
+    },
+  };
+}
+
 // Keep review sheets and historical variants available online only.
 function classroomAsset({ path }: { path: string }) {
   if (path === "characters/bobo-actions/collision.png") return false;
@@ -72,7 +96,82 @@ function offlineAssets(): Plugin {
   };
 }
 
-export default defineConfig({
-  base: process.env.VITE_BASE_PATH ?? "/",
-  plugins: [vue(), offlineAssets()],
-});
+function singleFile(): Plugin {
+  return {
+    name: "classroom-usb",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_, bundle) {
+      const html = bundle["index.html"];
+      const js = Object.values(bundle).filter((x) => x.type === "chunk");
+      const css = Object.values(bundle).find((x) =>
+        x.fileName.endsWith(".css"),
+      );
+      if (
+        html?.type !== "asset" ||
+        css?.type !== "asset" ||
+        js.length !== 1 ||
+        !js[0] ||
+        Object.keys(bundle).length !== 3
+      )
+        throw new Error("Expected a single JS, CSS and HTML entry");
+      const files: Record<string, string> = {};
+      for (const path of [
+        ...index.derivatives.filter(classroomAsset).map((a) => a.path),
+        "audio/effects.wav",
+      ]) {
+        files[path] = readFileSync(resolve("public/assets", path), "base64");
+      }
+      const code = js[0].code.replace(/<\/script/gi, "<\\/script");
+      const page = String(html.source)
+        .replace(/<script [^>]*src="[^"]+"[^>]*><\/script>/, "")
+        .replace(
+          /<link [^>]*rel="stylesheet"[^>]*>/,
+          () => "<style>" + css.source + "</style>",
+        )
+        .replace(
+          "</body>",
+          () =>
+            `<script>globalThis.classroomFiles=${JSON.stringify(files)}</script><script type="module">${code}</script></body>`,
+        );
+      if (
+        !page.includes("<style>") ||
+        /<script [^>]*src=/.test(page.slice(0, 1000))
+      )
+        throw new Error("Unexpected HTML template");
+      for (const key of Object.keys(bundle)) delete bundle[key];
+      this.emitFile({
+        type: "asset",
+        fileName: "双击开始救援.html",
+        source: page,
+      });
+      for (const [file, name] of [
+        ["teacher-guide", "教师授课手册"],
+        ["teacher-card", "教师速查表"],
+      ] as const)
+        this.emitFile({
+          type: "asset",
+          fileName: name + ".pdf",
+          source: readFileSync("output/pdf/" + file + ".pdf"),
+        });
+    },
+  };
+}
+export default defineConfig(({ mode }) =>
+  mode === "usb"
+    ? {
+        base: "./",
+        plugins: [vue(), tabIcon(), singleFile()],
+        build: {
+          outDir: "dist-usb/机器人星球救援计划",
+          copyPublicDir: false,
+          assetsInlineLimit: Infinity,
+          modulePreload: false,
+          cssCodeSplit: false,
+        },
+      }
+    : {
+        base: process.env.VITE_BASE_PATH ?? "/",
+        plugins: [vue(), tabIcon(), offlineAssets()],
+      },
+);

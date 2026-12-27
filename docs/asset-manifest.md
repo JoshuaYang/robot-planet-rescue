@@ -167,3 +167,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 小布碰撞动作
 
 `scripts/collision.py` 从原版动作图集按完整轮廓导出 `characters/bobo-actions/v2/collision.webp`，440 × 440 无损，保留左耳和右侧撞击标记。旧等分切片保留存档，课堂离线清单使用新版本。
+
+## 标签页图标
+
+`src/styles/bobo-icon.svg` 为小布笑脸的简化矢量图标，沿用蓝色耳罩、天线和青色笑眼。由 Vite 内嵌至开发页、网站和 U 盘单文件，无需单独请求。

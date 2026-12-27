@@ -1,3 +1,4 @@
+import { resourceUrl } from "../resources/embedded";
 import { Howl, Howler, type SoundSpriteDefinitions } from "howler";
 import sprite from "./effects.json";
 
@@ -68,7 +69,7 @@ export function attachEffects() {
       if (offset !== undefined && duration) clips[name] = [offset, duration];
     }
     bank = new Howl({
-      src: [import.meta.env.BASE_URL + "assets/audio/effects.wav"],
+      src: [resourceUrl("audio/effects.wav")],
       sprite: clips,
       volume: 0.72,
     });
