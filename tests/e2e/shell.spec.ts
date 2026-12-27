@@ -37,9 +37,9 @@ test("production app reloads offline after the worker takes control", async ({
   expect(
     await page.evaluate(async () => {
       const response = await fetch(
-        "./assets/tiles/workspace/v5/mine/crystal.png",
+        "./assets/lossless/tiles/workspace/v5/mine/crystal.webp",
       );
       return [response.ok, response.headers.get("content-type")];
     }),
-  ).toEqual([true, "image/png"]);
+  ).toEqual([true, "image/webp"]);
 });

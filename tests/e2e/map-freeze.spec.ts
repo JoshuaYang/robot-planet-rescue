@@ -57,7 +57,7 @@ import { expect, test } from "@playwright/test";
         if (i < 2)
           await expect(board.locator('img[src*="/v6/"]')).toHaveCount(0);
         if (i === 2)
-          await expect(board.locator('img[src*="/crystal.png"]')).toHaveCount(
+          await expect(board.locator('img[src*="/crystal.webp"]')).toHaveCount(
             3,
           );
         if (i === 4)

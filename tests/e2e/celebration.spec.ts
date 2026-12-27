@@ -48,7 +48,7 @@ test("offline class photo settles and all five formal medals toggle without refl
     await expect(button).toHaveAccessibleName(name);
     await expect(button.locator("img")).toHaveAttribute(
       "src",
-      new RegExp("badges/badges/" + id + "\\.png$"),
+      new RegExp("badges/badges/" + id + "\\.webp$"),
     );
     await button.tap();
     await expect(text).toHaveText(name + "：" + message);

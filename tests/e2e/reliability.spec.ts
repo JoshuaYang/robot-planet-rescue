@@ -94,7 +94,7 @@ test("a missing offline resource is detected and repaired", async ({
       const cache = await caches.open(name);
       return [
         !!(await cache.match("./assets/review.html")),
-        await cache.delete("./assets/tiles/forest/v1.2/grass-f.png"),
+        await cache.delete("./assets/lossless/tiles/forest/v1.2/grass-f.webp"),
       ];
     }),
   ).toEqual([false, true]);

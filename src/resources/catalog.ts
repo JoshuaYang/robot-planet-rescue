@@ -1,3 +1,4 @@
+import { deliveryPath } from "./classroomAssets";
 import { resourceUrl } from "./embedded";
 import index from "../../docs/asset-index.json";
 
@@ -16,7 +17,7 @@ export function assetUrl(
   if (path === "tiles/workspace/v5/workshop/machine-broken.png")
     path = "tiles/workspace/v6/workshop/machine-broken.png";
   if (!assets.has(path)) throw new Error(`Unknown game asset: ${path}`);
-  return resourceUrl(path, base);
+  return resourceUrl(deliveryPath(path), base);
 }
 
 export function rewardGemPath(gem: import("../domain/model").GemId) {

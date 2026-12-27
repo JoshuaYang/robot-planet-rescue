@@ -91,7 +91,7 @@ test("offline smart gate waits on red and opens on green with the same program",
     page.getByRole("list", { name: "内部指令" }).getByRole("listitem"),
   ).toHaveCount(6);
   const gate = page.getByRole("img", { name: "智能门开启" });
-  await expect(gate).toHaveAttribute("src", /door-open\.png$/);
+  await expect(gate).toHaveAttribute("src", /door-open\.webp$/);
   await expect(page.getByRole("img", { name: "智能门关闭" })).toHaveCount(0);
   await gate.evaluate((image: HTMLImageElement) => image.decode());
   await page.screenshot({ path: info.outputPath("checkpoint-green.png") });

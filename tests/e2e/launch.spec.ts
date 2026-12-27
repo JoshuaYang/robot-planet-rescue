@@ -43,7 +43,7 @@ test("offline launch fills five aligned sockets, waits for a tap and lifts off v
     );
     await expect(stage.locator(".ship-energy-gem").nth(i)).toHaveAttribute(
       "src",
-      new RegExp(slot.gem + "\\.png"),
+      new RegExp(slot.gem + "\\.webp"),
     );
   }
   await expect(stage.locator(".rack .loaded")).toHaveCount(5);

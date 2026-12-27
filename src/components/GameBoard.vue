@@ -75,20 +75,21 @@ const tiles = computed(() =>
         kind: fixed ? "fixed" : "fault",
       };
     }
+    const tilePath =
+      props.level.id === "forest"
+        ? forestTile(cell.tile, index, props.level.map.columns)
+        : workspaceTile(
+            cell.tile,
+            index,
+            props.level.map.columns,
+            Boolean(cell.ore && !excavated),
+            Boolean(cell.scenery),
+          );
     return {
+      gear: tilePath.endsWith("/workshop/gear.png"),
       variants: [
         {
-          src: assetUrl(
-            props.level.id === "forest"
-              ? forestTile(cell.tile, index, props.level.map.columns)
-              : workspaceTile(
-                  cell.tile,
-                  index,
-                  props.level.map.columns,
-                  Boolean(cell.ore && !excavated),
-                  Boolean(cell.scenery),
-                ),
-          ),
+          src: assetUrl(tilePath),
           label: cell.ore ? (excavated ? "已挖矿石" : "可挖矿石") : "",
         },
       ],
@@ -197,7 +198,7 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
           draggable="false"
         />
         <span
-          v-if="tile.variants[0]?.src.endsWith('/workshop/gear.png')"
+          v-if="tile.gear && tile.variants[0]"
           class="gear-inset"
           aria-hidden="true"
           :style="{ backgroundImage: 'url(' + tile.variants[0].src + ')' }"

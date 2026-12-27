@@ -117,11 +117,11 @@ test("finishes all five real missions and the full classroom finale", async ({
     }
     await expect(reward.locator(".prize")).toHaveAttribute(
       "src",
-      new RegExp(level.reward.gem + "\\.png$"),
+      new RegExp(level.reward.gem + "\\.webp$"),
     );
     await expect(reward.locator(".medal")).toHaveAttribute(
       "src",
-      new RegExp(level.reward.badge + "\\.png$"),
+      new RegExp(level.reward.badge + "\\.webp$"),
     );
     expect(
       await reward.locator(".panel").evaluate((panel) =>

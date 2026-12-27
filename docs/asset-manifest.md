@@ -175,3 +175,17 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 封面挥手序列
 
 `node scripts/cover-wave.mjs` 用 Playwright Chromium 读取原始高清挥手图，沿用原图圆润的手掌与光照，分层渲染肩部转动、胸部轮廓和提示线，输出 `public/assets/course-cover/v2/wave-frames.webp` 并登记索引。可通过 PLAYWRIGHT_CHROMIUM_EXECUTABLE 指定浏览器。图集按行排列，7 列，每格 544 × 544，使用前 45 帧，覆盖原图坐标 (640,416) 起的局部。全量素材加工保留该图集。样片见 design/review/cover-wave。
+
+## 正式课堂图片的无损 WebP 派生版
+
+- 保留 `docs/asset-index.json` 中的原路径、尺寸和锚点，以及 `public/assets` 内的 PNG。课堂用 PNG 由 `src/resources/classroomAssets.ts` 映射到 `public/assets/lossless/<原相对路径去除扩展名>.webp`，例如 `spaceship/spaceship.png` 对应 `lossless/spaceship/spaceship.webp`。
+- 首批 106 张 PNG 共 7,627,114 字节，生成 5,522,600 字节。已有 28 张 WebP 原样保留。正式发布图片共 134 张，合计 12,562,332 字节。
+- 改动源图或课堂清单后，在项目根目录运行 `python3 scripts/lossless-images.py`。使用 Node 22.12+、支持 WebP 的 Pillow 和 libwebp 的 cwebp，参数为 `-lossless -exact -m 5`。用 `python3 scripts/lossless-images.py --check` 只核对格式、尺寸、RGBA 和 ICC。派生文件随代码提交，正常构建无需安装图片工具。
+- 网页缓存、GitHub Pages 和 U 盘共用映射。普通 Vite 的 dist 目录还含源图和审核资料，统计正式发布体积请使用 `pnpm build:pages` 的 site 目录或 U 盘 HTML。
+
+## 正式发布清单精简
+
+`src/resources/publishedAssets.ts` 只在构建时计算清单。对照第一批发布包，本批剔除旧挥手图和头像 2 张、旧动作 6 张、旧表情 7 张及未选用的瓦片 11 张。保留源文件、派生文件及原索引，106 张无损派生图仍可全部复验。正式包保留 108 张图片，共 11,578,698 字节。
+
+- 地图按五关基础与进阶的真实布局计算，包含矿石下方的地面。训练基地发电机、红绿灯、开关门和维修前后机器单独保留。
+- 角色清单保留碰撞、通关、困惑头像和充能完成等条件素材。新增角色或特殊机关时同步更新清单，并在断网状态验证对应场景。
