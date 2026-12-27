@@ -51,6 +51,16 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
       await expect(pose).toHaveJSProperty("naturalWidth", 1254);
       await expect(pose).toHaveJSProperty("naturalHeight", 1254);
     }
+    await expect(stage.locator(".story-gems img")).toHaveCount(
+      step === 3 ? 5 : 0,
+    );
+    await expect(
+      stage.getByRole("button", { name: "和小布打招呼" }),
+    ).toHaveCount(0);
+    // Measure resting bounds after the shared press feedback has finished.
+    await stage.locator(".gold").evaluate(async (button) => {
+      await Promise.allSettled(button.getAnimations().map((a) => a.finished));
+    });
     const current = await layout();
     initial ??= current;
     expect(current).toEqual(initial);

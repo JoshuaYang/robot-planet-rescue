@@ -108,7 +108,7 @@ test("the welcome wave pauses, repeats after a rest and never blocks navigation"
     });
   });
   await page.goto("./");
-  const wave = page.locator(".cover-wave");
+  const wave = page.locator(".rescue-cover .cover-wave");
   const tap = (name: string) =>
     page.getByRole("button", { name, exact: true }).tap();
   const frame = () => wave.getAttribute("data-test-frame");
@@ -131,6 +131,7 @@ test("the welcome wave pauses, repeats after a rest and never blocks navigation"
   await expect(wave).toHaveCSS("opacity", "1");
   await tap("开始救援");
   await expect(wave).toHaveCount(0);
+  await expect(page.locator(".story-stage .cover-wave")).toHaveCount(1);
   await tap("返回封面");
   await expect(page.locator(".rescue-bobo")).toHaveCSS("opacity", "1");
 });

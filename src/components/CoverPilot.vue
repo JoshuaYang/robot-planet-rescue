@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { playEffect } from "../services/audio";
 import { assetUrl } from "../resources/catalog";
 
-const props = defineProps<{ paused: boolean }>();
+const props = defineProps<{ paused: boolean; story?: boolean }>();
 const pilot = ref<HTMLImageElement>();
 const surface = ref<HTMLCanvasElement>();
 const antenna = ref<HTMLCanvasElement>();
@@ -75,6 +75,7 @@ function clearIdle() {
 }
 function scheduleIdle() {
   clearIdle();
+  if (props.story) return;
   if (!idle.value || motion.matches || props.paused || document.hidden) return;
   lookTimer = window.setTimeout(
     () => {
@@ -99,7 +100,14 @@ function scheduleIdle() {
 }
 function greet() {
   const now = performance.now();
-  if (props.paused || document.hidden || now < cooldown || action.value) return;
+  if (
+    props.story ||
+    props.paused ||
+    document.hidden ||
+    now < cooldown ||
+    action.value
+  )
+    return;
   cooldown = now + 1300;
   if (!idle.value || motion.matches) {
     playEffect("unlock", 1.2);
@@ -172,8 +180,10 @@ function sync() {
 }
 watch(() => props.paused, syncMotion);
 onMounted(async () => {
-  window.addEventListener("pointerdown", scheduleIdle, true);
-  window.addEventListener("keydown", scheduleIdle, true);
+  if (!props.story) {
+    window.addEventListener("pointerdown", scheduleIdle, true);
+    window.addEventListener("keydown", scheduleIdle, true);
+  }
   motion.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   const image = new Image();
@@ -209,9 +219,9 @@ onBeforeUnmount(() => {
     class="pilot-rig"
     :class="{ 'pilot-idle': idle }"
     :data-action="action"
-    role="button"
-    tabindex="0"
-    aria-label="和小布打招呼"
+    :role="story ? undefined : 'button'"
+    :tabindex="story ? undefined : 0"
+    :aria-label="story ? undefined : '和小布打招呼'"
     @click.stop="greet"
     @keydown.enter.prevent="greet"
     @keydown.space.prevent
@@ -221,6 +231,7 @@ onBeforeUnmount(() => {
     <img
       ref="pilot"
       class="rescue-bobo"
+      :class="{ pose: story }"
       :style="{ opacity: ready ? 0 : 1 }"
       :src="assetUrl('course-cover/v2/bobo-wave-hd.webp')"
       alt="挥手的小布"

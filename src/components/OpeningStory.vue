@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { playEffect } from "../services/audio";
 import { watch } from "vue";
+import CoverPilot from "./CoverPilot.vue";
+import { levelOrder, levels } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 import { assets, assetUrl } from "../resources/catalog";
 
@@ -15,13 +17,7 @@ const lines = [
   "我需要正确的指令才能行动。你们愿意当我的小小程序员吗？",
   "太棒了！我们一起找回五颗能量宝石，帮飞船恢复能量吧！",
 ];
-const poses = ["wave", "surprise", "think", "approval"].map((name) => {
-  // The cover has a larger transparent canvas. Match the original foot anchor.
-  if (name === "wave")
-    return {
-      src: assetUrl("course-cover/v2/bobo-wave-hd.webp"),
-      style: { width: "27.85%", transform: "translate(-46.8%, -95.3%)" },
-    };
+const poses = ["surprise", "think", "approval"].map((name) => {
   const path = `story/v2/${name}.webp`;
   const { anchor, width, height } = assets.get(path)!;
   const [x = width / 2, y = height] = anchor ?? [];
@@ -62,16 +58,46 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
       />
       <div class="feet"></div>
 
-      <img
+      <CoverPilot v-if="slide === 0" story :paused="false" class="story-wave" />
+      <div
         v-for="(pose, i) in poses"
-        v-show="slide === i"
+        v-show="slide === i + 1"
         :key="pose.src"
-        class="pose"
-        :class="{ 'sheet-pose': i > 0 }"
+        class="actor"
         :style="pose.style"
-        :src="pose.src"
-        alt="小布"
-      />
+      >
+        <img class="pose sheet-pose" :src="pose.src" alt="小布" />
+        <img v-if="i === 0" class="alarm-tip" :src="pose.src" alt="" />
+        <svg
+          v-if="i === 1"
+          class="thought"
+          viewBox="0 0 300 367"
+          aria-hidden="true"
+        >
+          <path
+            d="M112 198 Q110 178 129 176 Q144 175 148 192 M185 185 Q185 165 201 164 Q217 163 219 180"
+            fill="none"
+            stroke="#142436"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <image
+            class="thought-eyes"
+            :href="pose.src"
+            width="300"
+            height="367"
+          />
+        </svg>
+      </div>
+      <div v-if="slide === 2" class="story-gems" aria-hidden="true">
+        <img
+          v-for="(id, i) in levelOrder"
+          :key="id"
+          :src="assetUrl(`gems/v2/${levels[id].basic.reward.gem}.png`)"
+          alt=""
+          :style="{ animationDelay: i * 0.24 + 's' }"
+        />
+      </div>
       <div class="craft">
         <img
           :src="assetUrl('spaceship/spaceship.png')"
@@ -213,9 +239,40 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
 .sheet-pose {
   filter: url(#bobo-detail);
 }
-.pose {
+.actor,
+.story-stage .story-wave {
   left: 30.5%;
   top: 67.1%;
+}
+.story-stage .story-wave {
+  width: 27.85%;
+  transform: translate(-46.8%, -95.3%);
+  bottom: auto;
+  pointer-events: none;
+  filter: none;
+}
+.actor img {
+  display: block;
+  width: 100%;
+}
+.actor .alarm-tip,
+.thought {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.story-gems {
+  left: 39.8%;
+  width: 24.6%;
+  top: 15.6%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.story-gems img {
+  width: 16%;
+  object-fit: contain;
 }
 .feet,
 .craft:before {
@@ -322,22 +379,142 @@ strong {
   color: #522a09;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pose {
+  .actor,
+  .story-stage .story-wave {
     animation:
       story-hop 0.55s ease-out,
       story-idle 4.5s 0.55s ease-in-out infinite;
     --lift: -0.65cqw;
   }
-  [data-slide="1"] .pose {
+  [data-slide="1"] .actor {
     --lift: -1.5cqw;
-    animation-duration: 0.42s, 3.6s;
+    animation:
+      story-hop 0.48s ease-out,
+      recoil 0.7s ease-out,
+      story-idle 3.6s 0.7s ease-in-out infinite;
   }
-  [data-slide="2"] .pose {
+  /* Separate only the straight stem, retaining the exclamation marks. */
+  .actor:has(.alarm-tip) .pose {
+    clip-path: polygon(
+      0 0,
+      43% 0,
+      43% 15%,
+      61% 15%,
+      61% 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+  .actor .alarm-tip {
+    display: block;
+    clip-path: inset(0 39% 84.6% 43%);
+    transform-origin: 52% 15%;
+    animation: rattle 0.65s ease-out;
+  }
+  [data-slide="2"] .actor {
     animation: ponder 5s ease-in-out infinite;
-    transform-origin: 30% 65%;
   }
-  [data-slide="3"] .pose {
-    --lift: -1.1cqw;
+  .thought {
+    display: block;
+    animation: glance 5s ease-in-out infinite;
+  }
+  .thought-eyes {
+    clip-path: polygon(35% 46%, 66% 42%, 71% 43%, 75% 48%, 75% 51%, 35% 57%);
+    animation: seek 5s ease-in-out infinite;
+  }
+  .story-gems img {
+    animation: recall 5s ease-in-out infinite;
+  }
+  [data-slide="3"] .actor {
+    animation:
+      cheer 0.94s ease-in-out,
+      story-idle 4s 0.94s ease-in-out infinite;
+  }
+  [data-slide="3"] .feet {
+    animation: shadow-hop 0.94s ease-in-out;
+  }
+  @keyframes recoil {
+    24% {
+      rotate: -6deg;
+    }
+    56% {
+      rotate: 2deg;
+    }
+    78% {
+      rotate: -1deg;
+    }
+  }
+  @keyframes rattle {
+    18% {
+      rotate: 9deg;
+    }
+    38% {
+      rotate: -7deg;
+    }
+    57% {
+      rotate: 5deg;
+    }
+    78% {
+      rotate: -2deg;
+    }
+  }
+  @keyframes glance {
+    0%,
+    12%,
+    65%,
+    100% {
+      opacity: 0;
+    }
+    15%,
+    61% {
+      opacity: 1;
+    }
+  }
+  @keyframes seek {
+    18%,
+    53% {
+      translate: 2.4% -1.4%;
+    }
+    12%,
+    64% {
+      translate: 0;
+    }
+  }
+  @keyframes recall {
+    0%,
+    32%,
+    100% {
+      filter: brightness(0.9);
+    }
+    16% {
+      filter: brightness(1.3) drop-shadow(0 0 0.55cqw #a2ffff);
+      translate: 0 -0.45cqw;
+    }
+  }
+  @keyframes cheer {
+    14% {
+      translate: 0 0.35cqw;
+      animation-timing-function: ease-out;
+    }
+    44% {
+      translate: 0 -3.2cqw;
+      rotate: 4deg;
+      animation-timing-function: ease-in;
+    }
+    73% {
+      translate: 0 0.22cqw;
+      rotate: -1deg;
+    }
+    86% {
+      translate: 0 -0.32cqw;
+    }
+  }
+  @keyframes shadow-hop {
+    44% {
+      scale: 0.73;
+      opacity: 0.52;
+    }
   }
   @keyframes story-hop {
     36% {
