@@ -1,5 +1,7 @@
 # 机器人星球救援计划
 
+[40 分钟授课手册与五关参考解](docs/classroom-guide.md) · [A4 教师速查表](output/pdf/teacher-card.pdf)
+
 面向小学二年级的编程启蒙课堂互动项目。全班帮助小布收集五颗能量宝石，学习指令、顺序、循环、判断和调试。当前版本可玩指令训练基地、迷宫森林、能量矿洞、智能关卡和程序维修站，每关有基础与进阶练习。启动后点击「开始救援」，再选关。默认开发入口为 `http://localhost:5173/`。
 
 采用 Vite、Vue 3、严格 TypeScript、Pinia、CSS Grid、CSS、GSAP 和 Howler.js。使用 Vitest、Playwright、ESLint 和 Prettier。Node.js 使用 22.12 或更高版本，包管理器及锁文件使用 pnpm。
