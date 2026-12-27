@@ -108,6 +108,9 @@
   color: #ffda38;
   filter: drop-shadow(0 1px 1.5px #703d00) drop-shadow(0 0 4px #ffa100);
 }
+.planet-routes .unlock-trail {
+  opacity: 0;
+}
 .planet-routes .stream {
   stroke: white;
   stroke-dasharray: 12 76;
@@ -163,7 +166,7 @@
   animation: planet-float 5s ease-in-out infinite;
   pointer-events: none;
 }
-.island-art img:first-child {
+.island-art > img:first-child {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -175,8 +178,12 @@
 .hangar .island-art {
   inset: 3% 0 8%;
 }
-.hangar .island-art img:first-child {
+.hangar .island-art > img:first-child {
   object-fit: fill;
+}
+.parked-ship img {
+  width: 100%;
+  display: block;
 }
 .hangar .parked-ship {
   position: absolute;
@@ -231,8 +238,6 @@
     0 0 0.85cqw #ffcd00,
     inset 0 -0.22cqw #f49200;
   text-shadow: 0 0.09cqw white;
-
-  animation: planet-pop 0.42s ease-out;
 }
 .current .island-art {
   filter: drop-shadow(0 0 0.65cqw #55faff) drop-shadow(0 0 0.28cqw #b4ffff);
@@ -293,11 +298,48 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The first pass follows the real route, including the longer fourth arc. */
+  .planet-routes .unlock-trail {
+    stroke: #fffde5;
+    stroke-width: 5;
+    stroke-dasharray: 10 110;
+    animation: route-arrival 0.78s 0.28s ease-in-out;
+  }
+  @keyframes route-arrival {
+    from {
+      stroke-dashoffset: 10;
+      opacity: 0;
+    }
+    18%,
+    78% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  .planet-stop.arriving .stop-title {
+    animation: unlock-pop 0.5s 0.94s ease-out;
+  }
+  @keyframes unlock-pop {
+    0%,
+    100% {
+      scale: 1;
+    }
+    40% {
+      scale: 1.085;
+    }
+    75% {
+      scale: 0.99;
+    }
+  }
   .mission-stage .current .stop-title::before {
     content: "";
     position: absolute;
     inset: -0.16cqw;
     border-radius: inherit;
+    border: 0.12cqw solid #fff8aa;
     box-shadow: 0 0 1.1cqw 0.18cqw #ffe94d;
     pointer-events: none;
     animation: route-beacon 3.6s ease-in-out infinite;
@@ -316,6 +358,7 @@
       opacity: 0;
     }
     50% {
+      scale: 1.035;
       opacity: 0.85;
     }
   }
@@ -339,5 +382,75 @@
     55% {
       scale: 1.17;
     }
+  }
+}
+
+.map-space {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-space {
+    display: block;
+  }
+  .map-space svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #89ffff;
+    stroke-width: 12;
+    filter: blur(0.95cqw);
+    animation: horizon-pulse 7.6s ease-in-out infinite alternate;
+  }
+  @keyframes horizon-pulse {
+    from {
+      opacity: 0.08;
+    }
+    to {
+      opacity: 0.65;
+    }
+  }
+  /* Two narrow passes in the sky above the open routes. */
+  .map-space .sky-trail {
+    left: 72%;
+    top: 11%;
+    width: 6cqw;
+    animation: map-meteor 34s linear 4s infinite;
+  }
+  .map-space .sky-trail:last-child {
+    left: 37%;
+    top: 12%;;
+    animation-delay: 20s;
+  }
+  @keyframes map-meteor {
+    0% {
+      opacity: 0;
+      transform: translateX(1cqw);
+    }
+    1%,
+    2% {
+      opacity: 0.76;
+    }
+    3.5%,
+    100% {
+      opacity: 0;
+      transform: translateX(-9cqw);
+    }
+  }
+  .parked-ship .ship-lights {
+    opacity: 0.72;
+  }
+  .parked-ship .ship-lights::before,
+  .parked-ship .ship-lights::after {
+    height: 12%;
+    animation-duration: 3.7s;
+  }
+  .parked-ship .ship-led {
+    animation-duration: 5.2s;
   }
 }

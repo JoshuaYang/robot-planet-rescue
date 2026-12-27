@@ -92,8 +92,13 @@ test("skipping reward settles artwork and the newly earned map gem lights once",
   await tap("继续救援");
   const earned = page.locator(".planet-gem.earned");
   await expect(earned).toHaveCSS("animation-name", /map-arrival/);
+  const next = page.locator(".forest .stop-title");
+  await expect(next).toHaveCSS("animation-name", "unlock-pop");
+  await expect(page.locator(".open .unlock-trail")).toHaveCount(1);
   await tap(/迷宫森林/);
   await tap("任务地图");
+  await expect(next).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".unlock-trail")).toHaveCount(0);
   await expect(earned).toHaveCSS("animation-name", "map-shimmer");
 });
 
@@ -146,4 +151,45 @@ test("rapid edits keep repeat controls and delete targets fixed", async ({
       .last()
       .evaluate((el) => el.getAnimations().length),
   ).toBe(0);
+});
+
+test("map effects pause with the teacher and hide for reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  await page.getByRole("button", { name: "开始救援" }).tap();
+  await page.getByRole("button", { name: "跳过故事" }).tap();
+  const layers = page.locator(".mission-stage .island-motion");
+  await expect(layers).toHaveCount(5);
+  for (const layer of await layers.all()) {
+    await expect(layer).toHaveCSS("pointer-events", "none");
+    expect(
+      await layer.evaluate((el) => el.getAnimations({ subtree: true }).length),
+    ).toBeGreaterThan(0);
+  }
+  const gear = layers.locator(".gear");
+  const sky = page.locator(".map-space");
+  const ship = page.locator(".parked-ship .ship-lights");
+  await expect(sky).toBeVisible();
+  await expect(sky.locator(".sky-trail")).toHaveCount(2);
+  await expect(ship).toBeVisible();
+  await page.getByRole("button", { name: "教师控制" }).tap();
+  for (const part of [
+    gear,
+    sky.locator("svg"),
+    sky.locator(".sky-trail").first(),
+    ship.locator("i").first(),
+  ]) {
+    await expect(part).toHaveCSS("animation-play-state", "paused");
+  }
+  await page.getByRole("button", { name: "关闭", exact: true }).tap();
+  await expect(gear).toHaveCSS("animation-play-state", "running");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(sky).toBeHidden();
+  await expect(ship).toBeHidden();
+  await expect(page.locator(".island-motion:visible")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /迷宫森林/ })).toBeDisabled();
+  await page.getByRole("button", { name: /指令训练基地/ }).tap();
+  await expect(layers).toHaveCount(0);
 });

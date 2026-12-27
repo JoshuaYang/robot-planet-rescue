@@ -5,6 +5,7 @@ import { hasAllGems, type Flight } from "../domain/flight";
 import { canEnter } from "../domain/classroom";
 import { levelOrder, levels } from "../levels/catalog";
 import { assetUrl } from "../resources/catalog";
+import IslandMotion from "./IslandMotion.vue";
 import UiIcon from "./UiIcon.vue";
 import TeacherEntry from "./TeacherEntry.vue";
 import GemProgress from "./workspace/GemProgress.vue";
@@ -12,6 +13,7 @@ import RobotDialogue from "./workspace/RobotDialogue.vue";
 
 const props = defineProps<{
   newCompletion?: LevelId;
+  newUnlock?: LevelId;
   progress: GameProgress;
   flight: Flight;
 }>();
@@ -66,6 +68,13 @@ function routeState(i: number) {
   <main class="viewport">
     <div class="mission-stage workkit">
       <img class="planet-sky" :src="art('sky')" alt="" />
+      <div class="map-space" aria-hidden="true">
+        <svg viewBox="0 0 800 450">
+          <path d="M-4 414 C180 315 609 310 804 425" />
+        </svg>
+        <span class="sky-trail" />
+        <span class="sky-trail" />
+      </div>
       <header class="planet-header">
         <button
           class="course-button"
@@ -82,7 +91,15 @@ function routeState(i: number) {
       <svg class="planet-routes" viewBox="0 0 960 540" aria-hidden="true">
         <g v-for="(d, i) in paths" :key="d" :class="routeState(i)">
           <path :d="d" />
-          <path v-if="routeState(i) === 'open'" class="stream" :d="d" />
+          <template v-if="routeState(i) === 'open'">
+            <path class="stream" :d="d" />
+            <path
+              v-if="newUnlock && levelOrder[i + 1] === newUnlock"
+              class="unlock-trail"
+              pathLength="100"
+              :d="d"
+            />
+          </template>
           <path
             class="direction"
             d="M-5 -6 L3 0 -5 6"
@@ -106,6 +123,7 @@ function routeState(i: number) {
           id,
           {
             current: focus === id,
+            arriving: newUnlock === id,
             complete: progress.results[id] === 'completed',
           },
         ]"
@@ -113,7 +131,9 @@ function routeState(i: number) {
         @click="$emit('enter', id)"
       >
         <span class="island-art" :style="{ animationDelay: -i * 0.85 + 's' }"
-          ><img :src="art(id)" alt=""
+          ><img :src="art(id)" alt="" /><IslandMotion
+            :island="id"
+            :src="art(id)"
         /></span>
         <img
           class="planet-gem"
@@ -167,12 +187,15 @@ function routeState(i: number) {
         "
         @click="$emit('openFlight')"
       >
-        <span class="island-art"
-          ><img :src="art('base')" alt="" /><img
-            class="parked-ship"
-            :src="assetUrl('spaceship/spaceship.png')"
-            alt=""
-        /></span>
+        <span class="island-art">
+          <img :src="art('base')" alt="" />
+          <span class="parked-ship">
+            <img :src="assetUrl('spaceship/spaceship.png')" alt="" />
+            <span class="ship-lights" aria-hidden="true">
+              <i v-for="n in 3" :key="n" class="ship-led" />
+            </span>
+          </span>
+        </span>
         <span class="stop-title"
           ><span>救援飞船基地</span>
           <span class="stop-action"

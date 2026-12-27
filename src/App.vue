@@ -64,7 +64,7 @@ watch(
   { flush: "sync" },
 );
 const newCompletion = ref<PlayableLevel>();
-let unlocked = false;
+const newUnlock = ref<PlayableLevel>();
 watch(
   () => session.progress,
   (next, before) => {
@@ -75,10 +75,10 @@ watch(
           before.results[id] !== "completed",
       );
     }
-    unlocked =
-      session.scene === "workspace" &&
-      !teacherOpen.value &&
-      levelOrder.some((id) => !canEnter(before, id) && canEnter(next, id));
+    newUnlock.value =
+      session.scene === "workspace" && !teacherOpen.value
+        ? levelOrder.find((id) => !canEnter(before, id) && canEnter(next, id))
+        : undefined;
   },
   { flush: "sync" },
 );
@@ -86,9 +86,10 @@ watch(
   () => session.scene,
   (scene) => {
     stopEffects();
-    if (scene !== "map") newCompletion.value = undefined;
-    if (scene === "map" && unlocked) playEffect("unlock");
-    unlocked = false;
+    if (scene !== "map") {
+      newCompletion.value = undefined;
+      newUnlock.value = undefined;
+    } else if (newUnlock.value) playEffect("unlock");
   },
   { flush: "sync" },
 );
@@ -204,6 +205,7 @@ function advance() {
     <MissionMap
       v-else-if="session.scene === 'map'"
       :new-completion="newCompletion"
+      :new-unlock="newUnlock"
       :progress="session.progress"
       :flight="session.flight"
       @teacher="openTeacher"
