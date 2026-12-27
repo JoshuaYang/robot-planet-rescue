@@ -121,25 +121,40 @@ onBeforeUnmount(() => entrance?.kill());
               <stop offset=".62" stop-color="#fff348" />
               <stop offset="1" stop-color="#ff9d00" />
             </linearGradient>
+            <linearGradient id="victory-light" x1="0" x2="1" y2=".2">
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset=".5" stop-color="white" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </linearGradient>
           </defs>
           <use href="#victory-letters" stroke="#883100" stroke-width="11" />
           <defs>
-            <text
-              id="victory-letters"
-              x="18"
-              y="83"
-              stroke-linejoin="round"
-              paint-order="stroke"
-              fill="url(#title-gold)"
-            >
-              救援成功！
-            </text>
+            <clipPath id="victory-shape">
+              <text
+                id="victory-letters"
+                x="18"
+                y="83"
+                stroke-linejoin="round"
+                paint-order="stroke"
+                fill="url(#title-gold)"
+              >
+                救援成功！
+              </text>
+            </clipPath>
           </defs>
           <use
             href="#victory-letters"
             stroke="url(#title-gold)"
             stroke-width="2.3"
           />
+          <g clip-path="url(#victory-shape)" aria-hidden="true">
+            <rect
+              class="title-sweep"
+              width="96"
+              height="106"
+              fill="url(#victory-light)"
+            />
+          </g>
         </svg>
       </h1>
       <h2 class="honor">星际小小程序员</h2>

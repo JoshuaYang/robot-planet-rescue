@@ -410,3 +410,159 @@
     }
   }
 }
+
+.launch-stage :is(.charge-lamps, .charge-sweep, .nozzle-core) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launch-stage .charge-lamps {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .launch-stage .charge-lamps .ship-led {
+    animation: energy-relay 0.38s ease-in-out both;
+  }
+  .launch-stage .charge-lamps .ship-led:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .launch-stage .charge-lamps .ship-led:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .launch-stage.ready .charge-lamps .ship-led {
+    animation: energy-relay 2.2s ease-in-out infinite;
+  }
+  .launch-stage.countdown .charge-lamps .ship-led {
+    animation-duration: 1s;
+  }
+  .launch-stage .gauge div {
+    position: relative;
+    overflow: hidden;
+  }
+  .launch-stage .charge-sweep {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      #ffffffaa 50%,
+      transparent 70%
+    );
+    animation: power-sweep 0.55s ease-out both;
+  }
+  .launch-stage .nozzle-core {
+    display: block;
+    position: absolute;
+    translate: -50% -50%;
+    width: 15%;
+    aspect-ratio: 1.6;
+    background: radial-gradient(
+      ellipse,
+      #fff 2%,
+      #afffff 11%,
+      #00dbff99 31%,
+      transparent 70%
+    );
+    animation: engine-warmup 3s ease-in both;
+  }
+  .launch-stage.liftoff .nozzle-core {
+    animation: core-pulse 0.34s ease-in-out infinite alternate;
+  }
+  .launch-stage.countdown .ship-flame {
+    animation: engine-start 2s ease-out both;
+  }
+  .launch-stage.liftoff .halo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0.75cqw #8effff,
+      inset 0 0 0.5cqw white;
+    border: 0.14cqw solid white;
+    animation: pad-wave 1.1s ease-out both;
+  }
+  @keyframes energy-relay {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+  @keyframes power-sweep {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 100%;
+    }
+  }
+  @keyframes engine-warmup {
+    from {
+      scale: 0.35;
+      opacity: 0;
+    }
+    30% {
+      scale: 0.57;
+      opacity: 0.66;
+    }
+    45% {
+      opacity: 0.46;
+    }
+    72% {
+      scale: 0.78;
+      opacity: 0.92;
+    }
+    80% {
+      opacity: 0.74;
+    }
+    to {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+  @keyframes engine-start {
+    from {
+      scale: 0.42 0.08;
+      opacity: 0;
+    }
+    18% {
+      scale: 0.6 0.45;
+      opacity: 1;
+    }
+    42% {
+      scale: 0.58 0.38;
+    }
+    62% {
+      scale: 0.76 0.65;
+    }
+    81% {
+      scale: 0.73 0.54;
+    }
+    to {
+      scale: 1;
+    }
+  }
+  @keyframes core-pulse {
+    to {
+      scale: 1.25;
+      opacity: 0.78;
+    }
+  }
+  @keyframes pad-wave {
+    from {
+      scale: 0.65;
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.92;
+    }
+    to {
+      scale: 1.4 1.65;
+      opacity: 0;
+    }
+  }
+}

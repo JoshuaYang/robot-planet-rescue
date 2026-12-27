@@ -234,19 +234,40 @@ onBeforeUnmount(() => motion?.kill());
           :installed="flight.installed"
           :lifting="flight.phase === 'liftoff'"
           :igniting="flight.phase === 'countdown' && countdown <= 2"
-        />
-        <span
-          v-if="pulseSlot && loading"
-          :key="pulseSlot.gem"
-          class="slot-wave"
-          aria-hidden="true"
-          :style="{
-            left: (100 * pulseSlot.center[0]!) / placement.canvas[0]! + '%',
-            top: (100 * pulseSlot.center[1]!) / placement.canvas[1]! + '%',
-            width:
-              (100 * pulseSlot.displaySize[0]!) / placement.canvas[0]! + '%',
-          }"
-        />
+        >
+          <span
+            v-if="count"
+            :key="count"
+            class="charge-lamps"
+            aria-hidden="true"
+          >
+            <i v-for="n in 3" :key="n" class="ship-led" />
+          </span>
+          <template v-if="!loading">
+            <span
+              v-for="(point, index) in placement.thrusters"
+              :key="index"
+              class="nozzle-core"
+              aria-hidden="true"
+              :style="{
+                left: (100 * point[0]!) / placement.canvas[0]! + '%',
+                top: (100 * point[1]!) / placement.canvas[1]! + '%',
+              }"
+            />
+          </template>
+          <span
+            v-if="pulseSlot && loading"
+            :key="pulseSlot.gem"
+            class="slot-wave"
+            aria-hidden="true"
+            :style="{
+              left: (100 * pulseSlot.center[0]!) / placement.canvas[0]! + '%',
+              top: (100 * pulseSlot.center[1]!) / placement.canvas[1]! + '%',
+              width:
+                (100 * pulseSlot.displaySize[0]!) / placement.canvas[0]! + '%',
+            }"
+          />
+        </FlightShip>
         <img
           v-for="gem in energyGems"
           :key="gem"
@@ -304,7 +325,14 @@ onBeforeUnmount(() => motion?.kill());
           aria-valuemin="0"
           aria-valuemax="100"
         >
-          <div></div>
+          <div>
+            <i
+              v-if="pulseSlot && loading"
+              :key="pulseSlot.gem"
+              class="charge-sweep"
+              aria-hidden="true"
+            />
+          </div>
           <span v-if="count">{{ count * 20 }}%</span>
         </div>
         <div class="action">

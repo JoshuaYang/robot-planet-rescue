@@ -75,12 +75,16 @@ test("offline launch fills five aligned sockets, waits for a tap and lifts off v
       ),
     ).toBeLessThan(1);
   }
+  await expect(stage.locator(".charge-lamps .ship-led")).toHaveCount(3);
+  await expect(stage.locator(".nozzle-core")).toHaveCount(0);
   await capture("charged");
   await tap("启动飞船");
   for (const n of [5, 4, 3, 2, 1]) {
     await expect(stage.locator(".launch-countdown")).toHaveText(String(n), {
       timeout: 2000,
     });
+    await expect(stage.locator(".nozzle-core")).toHaveCount(2);
+    await expect(stage.locator(".ship-flame")).toHaveCount(n <= 2 ? 2 : 0);
     if (n === 3) {
       await stage
         .locator(".launch-countdown span")

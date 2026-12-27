@@ -50,5 +50,6 @@ const slotWidth = (size: number[]) =>
         }"
       />
     </template>
+    <slot />
   </div>
 </template>
