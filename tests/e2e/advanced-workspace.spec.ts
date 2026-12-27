@@ -66,9 +66,7 @@ test("offline smart gate waits on red and opens on green with the same program",
     "data-x",
     "2",
   );
-  await expect(
-    page.getByRole("status").filter({ hasText: "如果红灯" }),
-  ).toBeVisible();
+  await expect(page.locator(".editor .execution-trace")).toHaveCount(0);
   const branches = page.locator(".branch-summary span");
   await expect(branches).toHaveText(["如果红灯 · 2 条", "如果绿灯 · 0 条"]);
   await expect(branches.first()).toHaveAttribute("aria-current", "true");

@@ -163,18 +163,11 @@ function guidedPath(program: Program): ProgramPath {
       ? [0, signalBranch.value]
       : [];
 }
-const trace = computed(() => {
-  const { location, events } = state.value;
-  if (!location) return "";
-  const parts = location.loops.map(
-    ({ iteration, total }) => `循环第 ${iteration}/${total} 次`,
-  );
-  for (const branch of location.branches)
-    parts.push(branch === "then" ? "如果绿灯" : "如果红灯");
-  const decision = events.find((event) => event.type === "branch");
-  if (decision) parts.push(decision.matched ? "如果绿灯" : "如果红灯");
-  return parts.join(" · ");
-});
+const trace = computed(() =>
+  state.value.location?.loops
+    .map(({ iteration, total }) => `循环第 ${iteration}/${total} 次`)
+    .join(" · "),
+);
 const busy = computed(
   () => state.value.status === "running" || state.value.status === "paused",
 );

@@ -288,14 +288,19 @@
   }
   .workkit .repeat-body > .instruction-list {
     gap: 0.3cqw;
-    grid-auto-rows: var(--repeat-row-height, auto);
   }
-  .workkit .repeat-body > .instruction-list > li {
+  .workkit .program-list:not(.repeat-body) .instruction-list {
+    gap: 0.36cqw;
+  }
+  .workkit .program-list .instruction-list {
+    grid-auto-rows: var(--program-row-height, auto);
+  }
+  .workkit .program-list .instruction-list > li:has(> .instruction-row) {
     display: grid;
     align-items: center;
     padding-block: 0;
   }
-  .workkit .repeat-body .instruction-row {
+  .workkit .program-list .instruction-row {
     min-height: 44px;
   }
 }

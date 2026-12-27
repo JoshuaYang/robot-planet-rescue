@@ -1,20 +1,26 @@
-// The mine keeps its count controls outside the scrollport. Fit whole rows
-// to the remaining space, including when the execution trace appears.
-function alignRepeat(body: HTMLElement, follow: "end" | "step") {
-  const rows = body.querySelector<HTMLElement>(":scope > .instruction-list");
+// The repeat controls and signal summary stay outside the scrollport.
+// Distribute spare height across whole rows without shrinking touch targets.
+export function alignProgram(list: HTMLElement, follow: "end" | "step") {
+  const body = list.querySelector<HTMLElement>(".repeat-body") ?? list;
+  const lane = body.querySelector<HTMLElement>(".branch-lane");
+  const rows = (lane ?? body).querySelector<HTMLElement>(
+    ":scope > .instruction-list",
+  );
   const row = rows?.querySelector<HTMLElement>(".instruction-row");
   if (!rows || !row) return;
   const gap = parseFloat(getComputedStyle(rows).rowGap);
-  const border = parseFloat(getComputedStyle(rows.children[0]!).borderTopWidth);
-  const minHeight = row.getBoundingClientRect().height + 2 * border;
-  const style = getComputedStyle(body);
+  const card = getComputedStyle(rows.children[0]!);
+  const minHeight =
+    row.getBoundingClientRect().height +
+    parseFloat(card.borderTopWidth) +
+    parseFloat(card.borderBottomWidth);
   const height =
     body.clientHeight -
-    parseFloat(style.paddingTop) -
-    parseFloat(style.paddingBottom);
+    verticalPadding(body) -
+    (lane ? verticalPadding(lane) : 0);
   const count = Math.max(1, Math.floor((height + gap) / (minHeight + gap)));
   rows.style.setProperty(
-    "--repeat-row-height",
+    "--program-row-height",
     Math.max(minHeight, (height + gap) / count - gap) + "px",
   );
   if (follow === "end") {
@@ -36,46 +42,7 @@ function alignRepeat(body: HTMLElement, follow: "end" | "step") {
     body.scrollTop = offset;
 }
 
-// Keep the unused fraction of a row outside the scrollport. The editor still
-// reserves the full slot, so the controls below it never move.
-export function alignProgram(list: HTMLElement, follow: "end" | "step") {
-  const body = list.querySelector<HTMLElement>(".repeat-body");
-  if (body) return alignRepeat(body, follow);
-  const slot = list.parentElement!;
-  const cards = [
-    ...list.querySelectorAll<HTMLElement>(
-      "li:has(> .instruction-row > .danger-action)",
-    ),
-  ];
-  const last = cards.at(-1);
-  if (!last) {
-    list.style.maxHeight = "";
-    return;
-  }
-  const top = list.getBoundingClientRect().top;
-  const height = slot.clientHeight;
-  const header = list.querySelector<HTMLElement>(".compound-controls");
-  const inset = (header?.getBoundingClientRect().height ?? 0) + 2;
-  const bottom = last.getBoundingClientRect().bottom;
-  // The nested loop has extra padding after its final card. Counting that
-  // padding on every step would expose part of the following delete button.
-  const tail = 3;
-  let first = last;
-  for (let i = cards.length - 2; i >= 0; i--) {
-    const card = cards[i]!;
-    if (bottom - card.getBoundingClientRect().top + inset + tail > height)
-      break;
-    first = card;
-  }
-  const start = first.getBoundingClientRect().top;
-  const current = list.querySelector<HTMLElement>('li[aria-current="step"]');
-  const target =
-    follow === "end" ? start : current?.getBoundingClientRect().top;
-  const scroll =
-    target === undefined
-      ? undefined
-      : list.scrollTop + Math.min(target, start) - top - inset;
-  list.style.maxHeight =
-    first === cards[0] ? "" : Math.ceil(bottom - start + inset + tail) + "px";
-  if (scroll !== undefined) list.scrollTop = scroll;
+function verticalPadding(element: HTMLElement) {
+  const style = getComputedStyle(element);
+  return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
 }

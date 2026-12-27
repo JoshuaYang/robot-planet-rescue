@@ -54,12 +54,14 @@ for (const [name, setup] of [
 
 for (const [name, width] of [
   ["迷宫森林", 1280],
+  ["迷宫森林", 1920],
   ["能量矿洞", 1280],
   ["能量矿洞", 1920],
   ["智能关卡", 1280],
   ["智能关卡", 1366],
   ["智能关卡", 1920],
   ["程序维修站", 1280],
+  ["程序维修站", 1920],
 ] as const) {
   test(
     name + " " + width + " 长列表自动滚动保留完整删除按钮，允许手动回看",
@@ -104,18 +106,25 @@ for (const [name, width] of [
       await expect.poll(() => visible(true)).toBe(true);
       const header = page.locator(".compound-controls");
       const fixed = name === "能量矿洞" ? await header.boundingBox() : null;
+      const box = (await list.boundingBox())!;
+      const run = (await page.locator(".run-controls").boundingBox())!;
+      expect(run.y - box.y - box.height).toBeLessThan(width * 0.01);
       if (fixed) {
         await expect(list.locator(".compound-controls")).toHaveCount(0);
-        const box = (await list.boundingBox())!;
         expect(box.y).toBeGreaterThanOrEqual(fixed.y + fixed.height - 1);
-        const run = (await page.locator(".run-controls").boundingBox())!;
-        expect(run.y - box.y - box.height).toBeLessThan(width * 0.01);
         await expect(list.locator(".danger-action").nth(6)).toBeInViewport({
           ratio: 1,
         });
       }
+      if (width === 1920 && (name === "迷宫森林" || name === "程序维修站"))
+        await expect(list.locator(".danger-action").nth(-5)).toBeInViewport({
+          ratio: 1,
+        });
       await list.hover();
-      await page.mouse.wheel(0, -900);
+      await page.mouse.wheel(
+        0,
+        -(await list.evaluate((el) => el.scrollHeight)),
+      );
       await expect(list.locator(".danger-action").first()).toBeInViewport({
         ratio: 1,
       });
@@ -123,6 +132,10 @@ for (const [name, width] of [
       const steps = name === "程序维修站" ? 2 : name === "迷宫森林" ? 10 : 11;
       for (let i = 0; i < steps; i++) {
         await tap("单步");
+        if (name === "智能关卡") {
+          await expect(page.locator(".editor .execution-trace")).toHaveCount(0);
+          expect(await list.boundingBox()).toEqual(box);
+        }
         if (i === 0 && (name === "能量矿洞" || name === "智能关卡")) continue;
         await expect.poll(() => visible(false)).toBe(true);
       }
