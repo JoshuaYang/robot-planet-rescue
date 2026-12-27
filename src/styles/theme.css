@@ -4,6 +4,10 @@
   --stage-top: 2%;
   --teacher-bottom: 4%;
   --teacher-size: max(48px, min(4.8vw, 8.533svh));
+  --dialogue-height: 12.2%;
+  --dialogue-bottom: calc(
+    var(--teacher-bottom) + (var(--teacher-size) - var(--dialogue-height)) / 2
+  );
   color-scheme: dark;
   --space: #081b3a;
   --snow: #f5fbff;

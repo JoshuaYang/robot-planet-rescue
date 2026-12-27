@@ -67,9 +67,7 @@ test("starting again replaces the previous classroom while resume preserves it",
   await tap("继续");
   await tap("返回封面");
   await tap("继续上次救援");
-  await expect(page.locator('.story-dots [aria-current="step"]')).toHaveText(
-    "2",
-  );
+  await expect(page.locator(".story-stage")).toHaveAttribute("data-slide", "1");
   await tap("跳过故事");
   await tap("教师控制");
   await tap("补齐宝石");
@@ -81,9 +79,7 @@ test("starting again replaces the previous classroom while resume preserves it",
   await expect(page.locator(".gem-progress")).toHaveText("能量宝石 5/5");
   await tap("返回封面");
   await tap("开始救援");
-  await expect(page.locator('.story-dots [aria-current="step"]')).toHaveText(
-    "1",
-  );
+  await expect(page.locator(".story-stage")).toHaveAttribute("data-slide", "0");
   await tap("跳过故事");
   await page.reload();
   await expect(page.locator(".gem-progress")).toHaveText("能量宝石 0/5");

@@ -171,15 +171,6 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
           </button>
         </div>
       </section>
-      <ol class="story-dots" aria-label="故事进度">
-        <li
-          v-for="(_, i) in lines"
-          :key="i"
-          :aria-current="i === slide ? 'step' : undefined"
-        >
-          {{ i + 1 }}
-        </li>
-      </ol>
     </div>
   </main>
 </template>
@@ -309,8 +300,8 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   filter: drop-shadow(0 0 3px cyan);
 }
 .story-stage .course-dialogue {
-  inset: 79% var(--stage-side) auto;
-  height: 13%;
+  inset: auto var(--stage-side) var(--dialogue-bottom);
+  height: var(--dialogue-height);
   padding: 0 1.1cqw;
   gap: 1cqw;
   flex-wrap: nowrap;
@@ -343,8 +334,7 @@ strong {
   line-height: 1.36;
   white-space: pre-line;
 }
-.story-actions,
-.story-dots {
+.story-actions {
   display: flex;
   gap: 0.85cqw;
 }
@@ -354,29 +344,6 @@ strong {
   width: max(48px, 11cqw);
   flex: none;
   padding-inline: 0.45cqw;
-}
-.story-dots {
-  bottom: 4%;
-  left: 50%;
-  transform: translate(-50%, 50%);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.story-dots li {
-  display: grid;
-  place-items: center;
-  width: 2.35cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #053572;
-  color: white;
-  font-size: 1.5cqw;
-  font-weight: 900;
-}
-.story-dots [aria-current] {
-  background: #ffda41;
-  color: #522a09;
 }
 @media (prefers-reduced-motion: no-preference) {
   .actor,

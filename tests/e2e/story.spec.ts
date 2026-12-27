@@ -20,7 +20,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
   await expect(stage.getByText("上一句")).toHaveCount(0);
   const layout = () =>
     stage
-      .locator("section, .face, strong, .gold, .story-dots")
+      .locator("section, .face, strong, .gold")
       .evaluateAll((nodes) =>
         nodes.map((node) => node.getBoundingClientRect().toJSON()),
       );
@@ -33,9 +33,8 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
       await expect(stage.locator(".fault")).toHaveCount(0);
       await tap("继续");
     }
-    await expect(stage.locator('[aria-current="step"]')).toHaveText(
-      String(step),
-    );
+    await expect(stage).toHaveAttribute("data-slide", String(step - 1));
+    await expect(stage.locator("ol")).toHaveCount(0);
     await expect(stage.locator(".fault")).toHaveCount(step === 2 ? 1 : 0);
     await expect(stage.locator(".pose:visible")).toHaveCount(1);
     await stage
@@ -64,11 +63,6 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
     const current = await layout();
     initial ??= current;
     expect(current).toEqual(initial);
-    const dots = await stage.locator(".story-dots").boundingBox();
-    expect(dots!.x + dots!.width / 2).toBeCloseTo(
-      page.viewportSize()!.width / 2,
-      1,
-    );
     const face = stage.locator(".face");
     await expect(face).toHaveCSS("object-fit", "contain");
     expect(
@@ -90,8 +84,14 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
         animations: "disabled",
       });
   }
+  const story = (await stage.locator(".course-dialogue").boundingBox())!;
   await tap("开始");
   await expect(
     page.getByRole("heading", { name: "星球任务地图" }),
   ).toBeVisible();
+  const map = (await page
+    .locator(".mission-stage .play-footer")
+    .boundingBox())!;
+  expect(story.y).toBeCloseTo(map.y, 1);
+  expect(story.height).toBeCloseTo(map.height, 1);
 });

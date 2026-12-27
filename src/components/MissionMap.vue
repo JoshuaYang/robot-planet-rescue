@@ -44,13 +44,45 @@ const message = computed(() => {
   return "还有宝石没找到，回到跳过或演示过的关卡再试试吧！";
 });
 // Coordinates follow the 960 × 540 master. The long lower arc bypasses the base.
+// Center a hidden dash under each midpoint arrow so adjacent dashes keep round ends.
 const paths = [
-  "M245 153 Q322 119 401 129",
-  "M558 129 Q640 119 717 154",
-  "M847 177 Q917 226 866 292",
-  "M766 349 C708 474 252 474 194 349",
-  "M235 333 Q304 380 391 322",
-];
+  {
+    d: "M245 153 Q322 119 401 129",
+    x: 322.5,
+    y: 130,
+    angle: -8.75,
+    dashOffset: -4.58,
+  },
+  {
+    d: "M558 129 Q640 119 717 154",
+    x: 638.75,
+    y: 130.25,
+    angle: 8.94,
+    dashOffset: -4.52,
+  },
+  {
+    d: "M847 177 Q917 226 866 292",
+    x: 886.25,
+    y: 251.5,
+    angle: 101.46,
+  },
+  {
+    d: "M766 349 C708 474 252 474 194 349",
+    x: 480,
+    y: 442.75,
+    angle: 180,
+    dashOffset: -2.39,
+  },
+  {
+    d: "M235 333 Q304 380 391 322",
+    x: 323.64,
+    y: 351.73,
+    angle: -11.06,
+  },
+].map((route, i) => ({
+  ...route,
+  mask: `url(#arrow-gap-${i})`,
+}));
 function routeState(i: number) {
   const target = levelOrder[i + 1];
   if (!target)
@@ -89,29 +121,37 @@ function routeState(i: number) {
         <GemProgress :gems="progress.earnedGems" />
       </header>
       <svg class="planet-routes" viewBox="0 0 960 540" aria-hidden="true">
-        <g v-for="(d, i) in paths" :key="d" :class="routeState(i)">
-          <path :d="d" />
+        <g
+          v-for="({ d, x, y, angle, mask, dashOffset }, i) in paths"
+          :key="d"
+          :class="routeState(i)"
+        >
+          <mask
+            :id="`arrow-gap-${i}`"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="960"
+            height="540"
+          >
+            <rect width="960" height="540" fill="white" />
+            <circle :cx="x" :cy="y" r="12" fill="black" />
+          </mask>
+          <path :d="d" :mask="mask" :stroke-dashoffset="dashOffset" />
           <template v-if="routeState(i) === 'open'">
-            <path class="stream" :d="d" />
+            <path class="stream" :d="d" :mask="mask" />
             <path
               v-if="newUnlock && levelOrder[i + 1] === newUnlock"
               class="unlock-trail"
               pathLength="100"
               :d="d"
+              :mask="mask"
             />
           </template>
           <path
             class="direction"
-            d="M-5 -6 L3 0 -5 6"
-            :transform="
-              [
-                'translate(322 131) rotate(-9)',
-                'translate(638 131) rotate(9)',
-                'translate(886.88 231.06) rotate(81.5)',
-                'translate(480 443) rotate(180)',
-                'translate(310 352) rotate(-3)',
-              ][i]
-            "
+            d="M-2 -6 L6 0 -2 6 M-6 0 H6"
+            :transform="`translate(${x} ${y}) rotate(${angle})`"
           />
         </g>
       </svg>

@@ -9,9 +9,10 @@ const paths: Record<string, string> = {
   gear: "M10 2h4l.5 2.5 2 .9 2.3-1.2 2.6 3-1.4 2 .6 1.5 2.4.6v3.3l-2.6.5-.9 1.7 1.1 2-2.8 2.5-2-1.3-1.5.6-.5 2.4h-3.6l-.6-2.5-1.8-.8-2.2 1.1-2.4-2.7 1.3-2.2-.8-1.8L1 14v-4l2.6-.5.9-1.9-1.1-2L6 3.1l2.1 1.3 1.4-.5z M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0",
   shrink: "M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4",
   close: "M5 5l14 14M19 5 5 19",
-  screen: "M2 4h20M4 4v13h16V4M12 17v2l-4 3m4-3 4 3",
-  chat: "M6 18 3 22l6-2a10 8.5 0 1 0-3-2M8 12h.1m4 0h.1m4 0h.1",
-  party: "M3 21 8 8l8 8zM6 13l5 5M13 7l2-4m2 8 4-2M6 3v2m-1-1h2m12 0v2m-1-1h2",
+  screen: "M2.5 4h19M4 4v12h16V4M12 16v2l-4 3m4-3 4 3",
+  chat: "M12 3C6.4 3 2.3 6.5 2.3 11.3c0 2.4 1.1 4.5 3.1 6L4.3 21l5.1-1.7c.8.2 1.7.3 2.6.3 5.6 0 9.7-3.5 9.7-8.3S17.6 3 12 3Z M8 11.4h.01M12 11.4h.01M16 11.4h.01",
+  party:
+    "M2.6 21.4 7 8.6 15.4 17zM5.5 13l5.5 5.5M12 7q2-1.5 1.8-4.4M17 12q1.6-2 4.4-1.8M16 8l3-3M6 3.5h.01M20.5 18h.01",
   fullscreen: "M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5",
 
   mine: "M3 19h18M4 16l4-9 4 6 4-10 5 13z",
@@ -24,9 +25,6 @@ const paths: Record<string, string> = {
   halt: "M6 6h12v12H6z",
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",
-  launch:
-    "M13 11l4-4m-7 12-2-3-3-2 3-2 3 1m2 2 1 3-2 3-2-3m-7 2 3-3m-3 0 2-2m3 5 2-2M9 14c1-5 5-9 11-10 0 6-4 11-9 12z",
-  levels: "M4 5h5v5H4zM15 5h5v5h-5zM4 14h5v5H4zM15 14h5v5h-5z",
   back: "M10 6l-6 6 6 6M4 12h16",
   next: "M14 6l6 6-6 6M20 12H4",
   training: "M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4m-7 4v8",
@@ -61,6 +59,26 @@ const paths: Record<string, string> = {
     aria-hidden="true"
     focusable="false"
   >
-    <path :d="paths[name]" />
+    <g v-if="name === 'launch'" fill="currentColor" stroke="none">
+      <path
+        fill-rule="evenodd"
+        d="M7 12.7C9.5 6.6 14.5 2.3 21 2a1 1 0 0 1 1 1c-.3 6.5-4.6 11.5-10.7 14L7 12.7ZM17.9 8.5a2.4 2.4 0 1 0-4.8 0 2.4 2.4 0 1 0 4.8 0Z"
+      />
+      <path
+        d="M8.3 7.8C5.6 7.8 3.5 9 2 11.6q-.5.9.5 1l3.1.1Q6.7 10 8.3 7.8ZM16.2 15.7c0 2.7-1.2 4.8-3.8 6.3q-.9.5-1-.5l-.1-3.1q2.7-1.1 4.9-2.7ZM6.2 14.1l3.7 3.7C8.5 20.5 5.5 21.5 2 22c.5-3.5 1.5-6.5 4.2-7.9Z"
+      />
+    </g>
+    <g v-else-if="name === 'levels'">
+      <rect
+        v-for="(x, i) in [3.5, 14.5, 3.5, 14.5]"
+        :key="i"
+        :x="x"
+        :y="i < 2 ? 3.5 : 14.5"
+        width="6"
+        height="6"
+        rx="0.8"
+      />
+    </g>
+    <path v-else :d="paths[name]" />
   </svg>
 </template>
