@@ -4,6 +4,7 @@
   --rim-light: #abfaff;
   --rim-dark: #035094;
   --pad: #6ac6ed;
+  --badge-bottom: 10%;
 }
 .play-viewport[data-theme="mine"] {
   --rim: #ffa513;
@@ -42,19 +43,6 @@
         0 0.52vw 0.66vw 0.42vw #00377059;
     }
     .level-title::after {
-      background:
-        radial-gradient(
-          circle,
-          var(--rim-light) 0 13%,
-          var(--rim) 15% 26%,
-          transparent 28%
-        ),
-        radial-gradient(
-          circle,
-          transparent 36%,
-          var(--rim) 37% 42%,
-          transparent 43%
-        );
       transform: none;
     }
     .toolbox {
@@ -514,14 +502,10 @@
 }
 
 @media (min-width: 901px) {
-  .play-viewport:is(
-      [data-theme="mine"],
-      [data-theme="checkpoint"],
-      [data-theme="workshop"]
-    )
-    .workkit {
+  .play-viewport:not([data-theme="forest"]) .workkit {
     .level-title::after {
       background: var(--theme-badge) right bottom / contain no-repeat;
+      bottom: var(--badge-bottom, 0);
       width: 3.65cqw;
       height: 86%;
       right: 0.48cqw;
@@ -534,5 +518,12 @@
         linear-gradient(#f6fcff, #d5f1ff);
       background-clip: padding-box;
     }
+  }
+  .play-viewport[data-theme="training"] .workkit .toolbox {
+    background:
+      var(--theme-badge) left 0.9cqw bottom 0.15cqw / 30% auto no-repeat,
+      var(--theme-vignette) right bottom 0.15cqw / 149% auto no-repeat,
+      linear-gradient(#f6fcff, #d5f1ff);
+    background-clip: padding-box;
   }
 }

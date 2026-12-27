@@ -7655,6 +7655,26 @@
         201,
         389
       ]
+    },
+    {
+      "path": "characters/bobo-actions/v2/collision.webp",
+      "source": "design/originals/characters/bobo-actions.png",
+      "crop": [
+        1307,
+        4,
+        1747,
+        444
+      ],
+      "width": 440,
+      "height": 440,
+      "bytes": 124136,
+      "sha256": "b89006a76c5e964c7ed359237755f086d455b2c4bcbd2fa9edf86870b234922e",
+      "status": "processed",
+      "statusDetail": "characters-bobo-actions-v2",
+      "anchor": [
+        220,
+        429
+      ]
     }
   ],
   "configuration": {

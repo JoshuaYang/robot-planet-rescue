@@ -163,3 +163,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 ## 大屏宝石与小布
 
 `scripts/process_assets.py` 按原图 `design/originals/gems/gems.png` 的透明间隔分离五颗宝石，等比例输出至 `public/assets/gems/v2/`（512 × 512）。保留旧版小图。第三关奖励中央继续用 `reward/v2/loop.png`（406 × 406），保留已校准的尺寸。飞船基地和练习封面复用 `course-cover/v2/bobo-wave-hd.webp`，基地充满后复用 `celebration/v2/cheer.webp`。
+
+## 小布碰撞动作
+
+`scripts/collision.py` 从原版动作图集按完整轮廓导出 `characters/bobo-actions/v2/collision.webp`，440 × 440 无损，保留左耳和右侧撞击标记。旧等分切片保留存档，课堂离线清单使用新版本。

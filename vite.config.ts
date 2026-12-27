@@ -7,6 +7,7 @@ import index from "./docs/asset-index.json";
 
 // Keep review sheets and historical variants available online only.
 function classroomAsset({ path }: { path: string }) {
+  if (path === "characters/bobo-actions/collision.png") return false;
   if (path.startsWith("tiles/"))
     return (
       /^(tiles\/workspace\/|tiles\/forest\/v1\.[23]\/)/.test(path) &&

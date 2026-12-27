@@ -93,7 +93,12 @@ defineExpose({ loadReference, step: stepReference, run: runReference });
 
 const workspaceArt = computed(() => {
   const theme = props.level.id;
-  if (theme === "forest" || theme === "training") return {};
+  if (theme === "forest") return {};
+  if (theme === "training")
+    return {
+      "--theme-badge": `url('${assetUrl("tiles/workspace/v5/training/generator.png")}')`,
+      "--theme-vignette": `url('${assetUrl("ui/workspace/ornaments-v1/checkpoint/vignette.png")}')`,
+    };
   const art = (name: string) =>
     `url('${assetUrl(`ui/workspace/ornaments-v1/${theme}/${name}.png`)}')`;
   return {

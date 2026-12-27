@@ -266,6 +266,8 @@ from story import register_story
 register_story(index)
 from celebration import register_celebration
 register_celebration(index)
+from collision import register_collision
+register_collision(index)
 INDEX.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
 template=(ROOT/'scripts/asset-review.html').read_text()
 (OUT/'review.html').write_text(template.replace('__ASSET_DATA__',json.dumps({'art':records,'ship':ship})))
