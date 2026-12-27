@@ -292,12 +292,7 @@
     pointer-events: none;
   }
   .workkit .board .facing {
-    width: 32%;
-    font-weight: 900;
-    font-size: 1.6vw;
-    z-index: 2;
-    background: #003b84;
-    box-shadow: 0 0.08vw 0.2vw #0005;
+    width: 28%;
   }
   .workkit .editor {
     gap: 0.56cqw;

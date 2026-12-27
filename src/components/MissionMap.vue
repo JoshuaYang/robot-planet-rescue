@@ -90,7 +90,7 @@ function routeState(i: number) {
               [
                 'translate(322 131) rotate(-9)',
                 'translate(638 131) rotate(9)',
-                'translate(880 235) rotate(85)',
+                'translate(886.88 231.06) rotate(81.5)',
                 'translate(480 443) rotate(180)',
                 'translate(310 352) rotate(-3)',
               ][i]

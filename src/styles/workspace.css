@@ -211,14 +211,26 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  background: #093968;
-  color: #fff;
+  z-index: 2;
+  pointer-events: none;
+  color: white;
   border-radius: 50%;
-  font-size: clamp(0.62rem, 1.2vw, 1.45rem);
-  line-height: 1;
+  background: linear-gradient(#12bfff, #0070db 46%, #003777);
+  border: max(1px, 0.11cqw) solid #b8f6ff;
+  box-shadow:
+    0 0 0 max(1px, 0.08cqw) #0058ac,
+    inset 0 0.1cqw 0.16cqw #ffffffb0,
+    0 0.16cqw 0.22cqw #002c6199;
+}
+.facing .ui-icon {
+  width: 93%;
+  height: 93%;
+  stroke-width: 4;
+  filter: drop-shadow(0 1px 1px #002a68aa);
 }
 .collision .facing {
-  background: #a6341b;
+  background: linear-gradient(#ffac47, #ed5020 46%, #a32912);
+  border-color: #fff5cf;
 }
 .program-list {
   position: relative;

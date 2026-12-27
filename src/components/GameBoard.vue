@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UiIcon from "./UiIcon.vue";
 import { computed, ref, watch } from "vue";
 import type { Direction } from "../domain/model";
 import type { ExecutionState } from "../engine/executor";
@@ -15,12 +16,12 @@ const props = defineProps<{
 }>();
 const directions: Record<
   Direction,
-  { row: number; arrow: string; name: string }
+  { row: number; angle: number; name: string }
 > = {
-  south: { row: 0, arrow: "↓", name: "下" },
-  north: { row: 1, arrow: "↑", name: "上" },
-  west: { row: 2, arrow: "←", name: "左" },
-  east: { row: 3, arrow: "→", name: "右" },
+  south: { row: 0, angle: 180, name: "下" },
+  north: { row: 1, angle: 0, name: "上" },
+  west: { row: 2, angle: -90, name: "左" },
+  east: { row: 3, angle: 90, name: "右" },
 };
 const facing = computed(() => directions[props.state.robot.direction]);
 const tiles = computed(() =>
@@ -230,8 +231,9 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
           v-if="state.status !== 'success'"
           class="facing"
           aria-hidden="true"
-          >{{ facing.arrow }}</span
         >
+          <UiIcon name="forward" :style="{ rotate: facing.angle + 'deg' }" />
+        </span>
       </div>
     </div>
   </div>
