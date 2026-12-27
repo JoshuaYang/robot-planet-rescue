@@ -1,0 +1,92 @@
+{
+  "units": "asset-pixels",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "anchor": [
+    512,
+    960
+  ],
+  "slots": [
+    {
+      "gem": "command",
+      "center": [
+        283,
+        608
+      ],
+      "displaySize": [
+        88,
+        88
+      ]
+    },
+    {
+      "gem": "sequence",
+      "center": [
+        398,
+        608
+      ],
+      "displaySize": [
+        88,
+        88
+      ]
+    },
+    {
+      "gem": "loop",
+      "center": [
+        512,
+        608
+      ],
+      "displaySize": [
+        88,
+        88
+      ]
+    },
+    {
+      "gem": "condition",
+      "center": [
+        626,
+        608
+      ],
+      "displaySize": [
+        88,
+        88
+      ]
+    },
+    {
+      "gem": "debug",
+      "center": [
+        740,
+        608
+      ],
+      "displaySize": [
+        88,
+        88
+      ]
+    }
+  ],
+  "thrusters": [
+    [
+      141,
+      828
+    ],
+    [
+      883,
+      828
+    ]
+  ],
+  "platformMode": "embedded-in-launch-bg",
+  "alternatePlatform": {
+    "background": "backgrounds/planet-bg.webp",
+    "layer": "spaceship/launch-platform.png"
+  },
+  "flameAnchor": [
+    128,
+    16
+  ],
+  "previewPlacement": {
+    "shipLeft": 0.35,
+    "shipTop": 0.21,
+    "shipWidth": 0.3
+  }
+}
