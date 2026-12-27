@@ -61,6 +61,15 @@ test("board decorations stop during execution and respect reduced motion", async
     /stride, footfall/,
   );
   await expect(gem).toHaveCSS("animation-name", "none");
+  expect(
+    await page
+      .locator(".board")
+      .evaluate((el) =>
+        el
+          .getAnimations({ subtree: true })
+          .some((a) => (a as CSSAnimation).animationName?.includes("firefly")),
+      ),
+  ).toBe(false);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await tap("重置小布");
   await expect(gem).toHaveCSS("animation-name", "none");
@@ -88,7 +97,14 @@ test("skipping reward settles artwork and the newly earned map gem lights once",
     "animation-name",
     "none",
   );
-  await expect(page.locator(".prize")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".prize-slot")).toHaveCSS("animation-name", "none");
+  await expect
+    .poll(() =>
+      page
+        .locator(".award .panel")
+        .evaluate((el) => el.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
   await tap("继续救援");
   const earned = page.locator(".planet-gem.earned");
   await expect(earned).toHaveCSS("animation-name", /map-arrival/);
@@ -230,4 +246,31 @@ test("training pilot keeps instant headings, resets after impact and respects re
   await expect(pose).toHaveCSS("animation-name", "none");
   await expect(eyes).toBeHidden();
   await expect(pilot).toHaveAttribute("data-direction", "south");
+});
+
+test("reward reflections follow the two silhouettes and settle on reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./?demo=reward");
+  for (const selector of [".prize-slot", ".medal-slot"]) {
+    const layer = page.locator(selector);
+    const image = await layer.locator("img").getAttribute("src");
+    const reflection = await layer.evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      return { mask: style.maskImage, name: style.animationName };
+    });
+    expect(reflection.mask).toContain(image);
+    expect(reflection.name).toContain("reward-glint");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".award .skip")).toHaveCount(0);
+  await expect(page.locator(".recap")).toHaveCSS("opacity", "1");
+  await expect
+    .poll(() =>
+      page
+        .locator(".award .panel")
+        .evaluate((el) => el.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
 });

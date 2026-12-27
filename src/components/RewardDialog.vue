@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { playEffect } from "../services/audio";
-import { onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
 import RewardFrame from "./RewardFrame.vue";
@@ -9,12 +9,18 @@ import GemProgress from "./GemProgress.vue";
 import UiIcon from "./UiIcon.vue";
 import { assetUrl, rewardGemPath } from "../resources/catalog";
 
-defineProps<{
+const props = defineProps<{
   level: TeachingLevel;
   gems: readonly GemId[];
   classroomMap?: boolean;
 }>();
 defineEmits<{ back: []; retry: []; advance: []; teacher: [] }>();
+const prizeSrc = computed(() =>
+  assetUrl(rewardGemPath(props.level.reward.gem)),
+);
+const medalSrc = computed(() =>
+  assetUrl(`badges/badges/${props.level.reward.badge}.png`),
+);
 const title = "任务完成！";
 const dialog = ref<HTMLDialogElement>();
 const colors: Record<GemId, string> = {
@@ -24,14 +30,24 @@ const colors: Record<GemId, string> = {
   condition: "紫色",
   debug: "橙色",
 };
-const playing = ref(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const playing = ref(!motion.matches);
 const skipped = ref(false);
 const primary = ref<HTMLButtonElement>();
 function finishMotion() {
   playing.value = false;
   if (dialog.value?.querySelector(".skip:focus")) primary.value?.focus();
 }
+function stopMotion() {
+  skipped.value = true;
+  finishMotion();
+}
+function syncMotion() {
+  if (motion.matches) stopMotion();
+}
+onBeforeUnmount(() => motion.removeEventListener("change", syncMotion));
 onMounted(() => {
+  motion.addEventListener("change", syncMotion);
   dialog.value?.showModal();
   playEffect("reward");
 });
@@ -55,30 +71,21 @@ onMounted(() => {
         :src="assetUrl('celebration/v2/cheer.webp')"
         alt="欢呼的小布"
       />
-      <img
-        class="prize"
+      <span
+        class="prize-slot"
         :class="{ 'loop-prize': level.reward.gem === 'loop' }"
-        :src="assetUrl(rewardGemPath(level.reward.gem))"
-        alt="本关能量宝石"
-      />
-      <img
-        class="medal"
-        :src="assetUrl(`badges/badges/${level.reward.badge}.png`)"
-        :alt="level.badgeName"
-      />
+        :style="{ '--art': 'url(' + prizeSrc + ')' }"
+      >
+        <img class="prize" :src="prizeSrc" alt="本关能量宝石" />
+      </span>
+      <span class="medal-slot" :style="{ '--art': 'url(' + medalSrc + ')' }">
+        <img class="medal" :src="medalSrc" :alt="level.badgeName" />
+      </span>
       <strong class="gem-name">{{ colors[level.reward.gem] }}能量宝石</strong>
       <strong class="badge-name">{{ level.badgeName }}</strong>
       <GemProgress :gems="gems" />
       <p class="recap" @animationend.self="finishMotion">{{ level.recap }}</p>
-      <button
-        v-if="playing"
-        type="button"
-        class="skip"
-        @click="
-          skipped = true;
-          finishMotion();
-        "
-      >
+      <button v-if="playing" type="button" class="skip" @click="stopMotion">
         <UiIcon name="step" />跳过动画
       </button>
       <div class="choices">
@@ -196,7 +203,17 @@ h2 span:last-child {
   top: 21.25%;
   left: 11.9%;
 }
-.prize {
+.prize,
+.medal {
+  display: block;
+  width: 100%;
+}
+.prize-slot,
+.medal-slot {
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.prize-slot {
   width: 22.4%;
   top: 19.6%;
   left: 38.8%;
@@ -207,7 +224,7 @@ h2 span:last-child {
   top: 22.85%;
   left: 41.275%;
 }
-.medal {
+.medal-slot {
   width: 21%;
   left: 66%;
   top: 23.2%;
@@ -334,10 +351,10 @@ h2 span:last-child {
 }
 .playing h2,
 .playing .cheer,
-.playing .prize,
+.playing .prize-slot,
 .playing .gem-name,
 .playing .badge-name,
-.playing .medal,
+.playing .medal-slot,
 .playing .recap {
   animation: reward-pop 0.42s cubic-bezier(0.22, 1.55, 0.46, 1) both;
 }
@@ -345,11 +362,11 @@ h2 span:last-child {
   animation-delay: 0.15s;
 }
 .playing .gem-name,
-.playing .prize {
+.playing .prize-slot {
   animation-delay: 0.35s;
 }
 .playing .badge-name,
-.playing .medal {
+.playing .medal-slot {
   animation-delay: 0.57s;
 }
 .playing .recap {
@@ -366,21 +383,51 @@ h2 span:last-child {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .award:not(.skipped):not(.playing) .prize {
+  .award:not(.skipped):not(.playing) .prize-slot {
     animation: prize-hover 4s ease-in-out infinite;
   }
-  .award:not(.skipped):not(.playing) .medal {
-    animation: medal-shine 7s ease-in-out infinite;
+  /* Mask the reflection with the actual reward, including the mine's full-size gem. */
+  .award:not(.skipped) :is(.prize-slot, .medal-slot)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mask: var(--art) center / contain no-repeat;
+    background: linear-gradient(
+        115deg,
+        transparent 39%,
+        #ffffff36 45%,
+        #ffffffac 49%,
+        transparent 51%,
+        #ffffff70 53%,
+        transparent 59%
+      )
+      100% 0 / 300% 100% no-repeat;
+    animation: reward-glint 8s 0.73s ease-in-out infinite both;
+  }
+  .award:not(.skipped) .medal-slot::after {
+    animation-delay: 1.38s;
   }
   .playing .cheer {
     animation:
       reward-pop 0.42s 0.15s ease-out both,
-      cheer-jump 0.5s 0.55s ease-out;
+      cheer-jump 0.69s 0.52s ease-in-out;
   }
   @keyframes cheer-jump {
-    40% {
-      translate: 0 -6%;
-      rotate: -3deg;
+    12% {
+      translate: 0 1%;
+      animation-timing-function: ease-out;
+    }
+    43% {
+      translate: 0 -9%;
+      rotate: -5deg;
+      animation-timing-function: ease-in;
+    }
+    73% {
+      translate: 0 1%;
+      rotate: 2deg;
+    }
+    87% {
+      translate: 0 -1.5%;
     }
   }
   @keyframes prize-hover {
@@ -388,14 +435,13 @@ h2 span:last-child {
       translate: 0 -3.5%;
     }
   }
-  @keyframes medal-shine {
-    0%,
-    17%,
-    100% {
-      filter: brightness(1);
+  @keyframes reward-glint {
+    from {
+      background-position: 100% 0;
     }
-    8% {
-      filter: brightness(1.17) drop-shadow(0 0 0.3cqw #ffe355);
+    10%,
+    100% {
+      background-position: 0 0;
     }
   }
 }

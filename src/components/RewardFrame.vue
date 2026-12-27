@@ -169,7 +169,15 @@
       <path stroke="#31c4ff" d="M565 169q-2-11 13-15" />
       <path stroke="#3ada49" d="M47 137q5 11 15 13" />
     </g>
-    <ellipse cx="146" cy="254" rx="43" ry="7" fill="#60caff" opacity=".7" />
+    <ellipse
+      class="cheer-shadow"
+      cx="146"
+      cy="254"
+      rx="43"
+      ry="7"
+      fill="#60caff"
+      opacity=".7"
+    />
     <g stroke="#167db3" stroke-width="2">
       <path
         d="M255 214L240 237Q315 270 390 237L375 214Z"
@@ -210,6 +218,20 @@
   filter: drop-shadow(0 0 3px cyan);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .award.playing .cheer-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cheer-shadow 0.69s 0.52s ease-in-out;
+  }
+  @keyframes cheer-shadow {
+    43% {
+      scale: 0.73;
+      opacity: 0.38;
+    }
+    73% {
+      scale: 1.04;
+    }
+  }
   .award:not(.skipped) .reward-rays {
     transform-origin: 315px 164px;
     animation: reward-turn 80s linear infinite;

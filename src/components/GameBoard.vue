@@ -196,6 +196,12 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
           :alt="variant.label"
           draggable="false"
         />
+        <span
+          v-if="tile.variants[0]?.src.endsWith('/workshop/gear.png')"
+          class="gear-inset"
+          aria-hidden="true"
+          :style="{ backgroundImage: 'url(' + tile.variants[0].src + ')' }"
+        />
         <span v-if="tile.marker" class="tile-marker" aria-hidden="true">{{
           tile.marker
         }}</span>
@@ -426,13 +432,133 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
       scale: 1.15;
     }
   }
+  /* Only the illuminated lens pulses. Its symbol and label stay untouched. */
   .idle :is([data-kind="stop"], [data-kind="go"])::before {
     content: "";
     position: absolute;
-    inset: 7% 15%;
-    border-radius: 24%;
-    box-shadow: 0 0 0.45vw 0.12vw #fff;
+    z-index: 1;
+    left: 35%;
+    top: 19%;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: #ff5c49;
+    box-shadow:
+      0 0 0.55vw 0.13vw currentColor,
+      inset 0 0 0.22vw #fff9;
     animation: standby-light 3.6s ease-in-out infinite;
+  }
+  .idle [data-kind="go"]::before {
+    top: 51%;
+    color: #78ff56;
+  }
+  [data-theme="training"] .idle .gem-piece::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    border: 0.13vw solid #fff;
+    box-shadow:
+      0 0 0.35vw #31eaff,
+      inset 0 0 0.35vw #31eaff;
+    animation: target-pulse 3.8s ease-out infinite;
+  }
+  @keyframes target-pulse {
+    0%,
+    34% {
+      opacity: 0;
+      scale: 0.68;
+    }
+    47% {
+      opacity: 0.9;
+    }
+    77%,
+    100% {
+      opacity: 0;
+      scale: 1.18;
+    }
+  }
+  .idle
+    [data-terrain="forest.bush"]:nth-child(
+      6n + 2 of [data-terrain="forest.bush"]
+    )::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 24%;
+    width: 5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffdb;
+    box-shadow: 0 0 0.26vw 0.12vw #efff3b;
+    animation: firefly 7.8s ease-in-out infinite;
+  }
+  .idle
+    [data-terrain="forest.bush"]:nth-child(
+      12n + 2 of [data-terrain="forest.bush"]
+    )::before {
+    animation-delay: -3.9s;
+  }
+  .idle
+    [data-terrain="forest.bush"]:nth-child(
+      18n + 8 of [data-terrain="forest.bush"]
+    )::before {
+    animation-delay: -1.9s;
+  }
+  @keyframes firefly {
+    0%,
+    40%,
+    100% {
+      opacity: 0;
+    }
+    17% {
+      opacity: 1;
+      translate: 320% -440%;
+    }
+    40% {
+      translate: 850% -110%;
+    }
+  }
+  .idle .ore-present .tile {
+    animation: ore-light 6s ease-in-out infinite;
+  }
+  .idle .ore-present:nth-child(2 of .ore-present) .tile {
+    animation-delay: -2s;
+  }
+  .idle .ore-present:nth-child(3 of .ore-present) .tile {
+    animation-delay: -4s;
+  }
+  @keyframes ore-light {
+    0%,
+    23%,
+    100% {
+      filter: brightness(1) drop-shadow(0 0 0 transparent);
+    }
+    10% {
+      filter: brightness(1.17) drop-shadow(0 0 0.32vw #ffcb31);
+    }
+  }
+  /* The original tile remains stationary outside the circular gear housing. */
+  .idle .gear-inset {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-size: 100% 100%;
+    clip-path: circle(26% at 49.5% 48%);
+    transform-origin: 49.5% 48%;
+    animation: gear-drive 20s linear infinite;
+    pointer-events: none;
+  }
+  @media (min-width: 901px) {
+    .idle .gear-inset {
+      inset: 10.5%;
+    }
+  }
+  @keyframes gear-drive {
+    to {
+      rotate: 360deg;
+    }
   }
   @keyframes standby-light {
     0%,
@@ -445,6 +571,7 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
   }
 }
 
+.gear-inset,
 .robot-eyes {
   display: none;
 }

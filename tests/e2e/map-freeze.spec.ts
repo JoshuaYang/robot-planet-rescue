@@ -11,6 +11,34 @@ import { expect, test } from "@playwright/test";
         if (mode === "advanced")
           await page.getByRole("button", { name: "进阶", exact: true }).tap();
         const board = page.locator(".board");
+        const animations = () =>
+          board.evaluate((el) =>
+            el
+              .getAnimations({ subtree: true })
+              .map((a) => (a as CSSAnimation).animationName)
+              .join(" "),
+          );
+        const cue = [
+          "target-pulse",
+          "firefly",
+          "ore-light",
+          "standby-light",
+          "gear-drive",
+        ][i]!;
+        await expect.poll(animations).toContain(cue);
+        if (i === 3) {
+          const lens = board
+            .locator('[data-kind="stop"],[data-kind="go"]')
+            .first();
+          expect(
+            await lens.evaluate(
+              (el) => getComputedStyle(el, "::before").animationName,
+            ),
+          ).toContain("standby-light");
+        }
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await expect.poll(animations).not.toContain(cue);
+        await page.emulateMedia({ reducedMotion: "no-preference" });
         const robot = board.locator(".robot-piece");
         await expect(robot.locator(".robot-pose")).toHaveCSS(
           "animation-name",
