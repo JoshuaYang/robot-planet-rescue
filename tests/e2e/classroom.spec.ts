@@ -10,7 +10,7 @@ test("opens the story manually, unlocks the map through play, and restores progr
   await expect(story).toContainText("大家好！");
   await page.getByRole("button", { name: "继续", exact: true }).tap();
   await expect(story).toContainText("飞船出了故障");
-  await page.getByRole("button", { name: "上一句" }).tap();
+  await page.getByRole("button", { name: "返回", exact: true }).tap();
   await expect(story).toContainText("大家好！");
   for (let i = 0; i < 3; i++)
     await page.getByRole("button", { name: "继续", exact: true }).tap();

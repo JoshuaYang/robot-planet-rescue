@@ -478,6 +478,8 @@ test("teacher gear is identical across scenes", async ({ page }, info) => {
   };
   await page.goto("./");
   await check("cover");
+  await tap(page, "开场对白");
+  await check("story");
   await tap(page, "任务地图");
   await check("map");
   await panel(page)

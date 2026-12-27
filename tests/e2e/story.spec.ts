@@ -17,7 +17,9 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
   await tap("返回封面");
   await tap("开始救援");
   const stage = page.locator(".story-stage");
-  await expect(stage.getByText("上一句")).toHaveCount(0);
+  await expect(
+    stage.getByRole("button", { name: "返回", exact: true }),
+  ).toHaveCount(0);
   const layout = () =>
     stage
       .locator("section, .face, strong, .gold")
@@ -29,7 +31,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
   for (let step = 1; step <= 4; step++) {
     if (step > 1) await tap("继续");
     if (step === 2) {
-      await tap("上一句");
+      await tap("返回");
       await expect(stage.locator(".fault")).toHaveCount(0);
       await tap("继续");
     }
@@ -43,7 +45,20 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
         Promise.all(nodes.map((n) => (n as HTMLImageElement).decode())),
       );
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole("button", { name: "教师控制" })).toHaveCount(0);
+    await tap("教师控制");
+    const panel = page.getByRole("dialog", { name: "教师控制面板" });
+    await expect(panel).toBeVisible();
+    if (step === 2) {
+      await tap("重置整堂课");
+      await expect(page.getByRole("alertdialog")).toBeVisible();
+      await page.touchscreen.tap(5, 5);
+      await expect(page.getByRole("alertdialog")).toHaveCount(0);
+      await expect(panel).toBeVisible();
+    }
+    if (step === 1) await page.mouse.click(5, 5);
+    else await page.touchscreen.tap(5, 5);
+    await expect(panel).toHaveCount(0);
+    await expect(stage).toHaveAttribute("data-slide", String(step - 1));
     await expect(stage.locator(".story-actions button:active")).toHaveCount(0);
     const pose = stage.locator(".pose:visible");
     if (step === 1) {
@@ -72,7 +87,9 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
       ]),
     ).toEqual([424, 376]);
     if (step > 1) {
-      const back = await stage.getByText("上一句").boundingBox();
+      const back = await stage
+        .getByRole("button", { name: "返回", exact: true })
+        .boundingBox();
       const next = await stage.locator(".story-actions .gold").boundingBox();
       expect(back!.width).toBe(next!.width);
       previous ??= back;
@@ -92,6 +109,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
   const map = (await page
     .locator(".mission-stage .play-footer")
     .boundingBox())!;
+  expect(story.width).toBeCloseTo(map.width, 1);
   expect(story.y).toBeCloseTo(map.y, 1);
   expect(story.height).toBeCloseTo(map.height, 1);
 });

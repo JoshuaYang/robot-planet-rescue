@@ -62,6 +62,20 @@ async function cancelConfirmation() {
   await nextTick();
   if (trigger?.isConnected) trigger.focus({ preventScroll: true });
 }
+function dismiss() {
+  if (confirmation.value) void cancelConfirmation();
+  else emit("close");
+}
+function onBackdropClick(event: MouseEvent) {
+  const rect = panel.value!.getBoundingClientRect();
+  if (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  )
+    dismiss();
+}
 function approve() {
   const pending = confirmation.value;
   confirmation.value = undefined;
@@ -111,7 +125,8 @@ onBeforeUnmount(() =>
     ref="panel"
     class="teacher-panel"
     aria-labelledby="teacher-title"
-    @cancel.prevent="confirmation ? cancelConfirmation() : emit('close')"
+    @cancel.prevent="dismiss"
+    @click.self="onBackdropClick"
   >
     <header class="teacher-header" :inert="Boolean(confirmation)">
       <h2 id="teacher-title"><UiIcon name="gear" />教师控制面板</h2>

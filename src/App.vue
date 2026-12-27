@@ -199,6 +199,8 @@ function advance() {
     <OpeningStory
       v-else-if="session.scene === 'story'"
       v-model="session.story"
+      :suspended="teacherOpen"
+      @teacher="openTeacher"
       @back="navigate('back')"
       @done="navigate('finishStory')"
     />

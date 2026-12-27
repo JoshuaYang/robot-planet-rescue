@@ -846,9 +846,7 @@
 /* The dialogue and gear share a centerline on the 16:9 stage. */
 .workkit .play-footer {
   position: absolute;
-  inset: auto calc(var(--stage-side) + var(--teacher-size) + 1.7%)
-    var(--dialogue-bottom)
-    var(--stage-side);
+  inset: auto var(--dialogue-right) var(--dialogue-bottom) var(--stage-side);
   height: var(--dialogue-height);
   margin: 0;
   z-index: 3;

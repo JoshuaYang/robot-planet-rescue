@@ -46,7 +46,7 @@ for (const width of [1280, 1920, 2560]) {
     await tap("开始救援");
     await tap("继续");
     await capture("story");
-    await expect(page.locator(".story-stage button")).toHaveCount(4);
+    await expect(page.locator(".story-stage .course-button")).toHaveCount(4);
     await tap("跳过故事");
     await capture("planet");
     await page.getByRole("button", { name: /指令训练基地/ }).tap();

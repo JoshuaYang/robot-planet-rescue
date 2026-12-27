@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { playEffect } from "../services/audio";
 import { watch } from "vue";
+import TeacherEntry from "./TeacherEntry.vue";
 import CoverPilot from "./CoverPilot.vue";
 import { levelOrder, levels } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 import { assets, assetUrl } from "../resources/catalog";
 
-defineEmits<{ back: []; done: [] }>();
+defineProps<{ suspended: boolean }>();
+defineEmits<{ teacher: []; back: []; done: [] }>();
 const slide = defineModel<number>({ default: 0 });
 watch(slide, (index) => {
   if (index === 1) playEffect("fault");
@@ -58,7 +60,12 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
       />
       <div class="feet"></div>
 
-      <CoverPilot v-if="slide === 0" story :paused="false" class="story-wave" />
+      <CoverPilot
+        v-if="slide === 0"
+        story
+        :paused="suspended"
+        class="story-wave"
+      />
       <div
         v-for="(pose, i) in poses"
         v-show="slide === i + 1"
@@ -151,7 +158,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
             class="course-button"
             @click="slide--"
           >
-            <UiIcon name="back" />上一句
+            <UiIcon name="back" />返回
           </button>
           <button
             v-if="slide < lines.length - 1"
@@ -171,6 +178,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
           </button>
         </div>
       </section>
+      <TeacherEntry @open="$emit('teacher')" />
     </div>
   </main>
 </template>
@@ -196,7 +204,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
 .course-top {
   inset: var(--stage-top) var(--stage-side) auto;
 }
-.story-stage button {
+.story-stage button:where(.course-button) {
   font: inherit;
   -webkit-tap-highlight-color: transparent;
   font-weight: 900;
@@ -208,16 +216,16 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   background: linear-gradient(#1db9ff, #006fd1 42%, #004eae);
   white-space: nowrap;
 }
-.story-stage button:active {
+.story-stage button:where(.course-button):active {
   transform: translateY(0.16cqw);
 }
-.story-stage button.gold {
+.story-stage button:where(.course-button).gold {
   background: linear-gradient(#fff878, #ffdc24 45%, #ffa908);
 }
-.story-stage button:hover {
+.story-stage button:where(.course-button):hover {
   filter: brightness(1.08);
 }
-.story-stage :deep(button svg) {
+.story-stage :deep(.course-button svg) {
   width: 1.3em;
   height: 1.3em;
 }
@@ -300,7 +308,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   filter: drop-shadow(0 0 3px cyan);
 }
 .story-stage .course-dialogue {
-  inset: auto var(--stage-side) var(--dialogue-bottom);
+  inset: auto var(--dialogue-right) var(--dialogue-bottom) var(--stage-side);
   height: var(--dialogue-height);
   padding: 0 1.1cqw;
   gap: 1cqw;
@@ -341,7 +349,7 @@ strong {
 .story-actions button {
   font-size: 1.5cqw;
   min-height: max(44px, 3.55cqw);
-  width: max(48px, 11cqw);
+  width: max(48px, 9cqw);
   flex: none;
   padding-inline: 0.45cqw;
 }
@@ -539,7 +547,7 @@ strong {
   }
 }
 @container (width < 1000px) {
-  .story-stage button {
+  .story-stage button:where(.course-button) {
     font-size: max(12px, 1.6cqw);
   }
 }
