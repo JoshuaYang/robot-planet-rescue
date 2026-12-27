@@ -40,7 +40,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   <main class="viewport">
     <div class="story-stage" :data-slide="slide">
       <img
-        class="sky"
+        class="cover-sky"
         :src="assetUrl('course-cover/v2/background.webp')"
         alt=""
       />
@@ -188,18 +188,13 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   container-type: inline-size;
   width: min(100%, 177.77778svh);
   aspect-ratio: 16/9;
-  background: linear-gradient(#3971db, #445fc0);
+  --pilot-ground: 75.5%;
+  background: #063788;
   font-family: var(--display-font);
   isolation: isolate;
 }
 .story-stage > * {
   position: absolute;
-}
-.sky {
-  width: 100%;
-  height: 89%;
-  mask-image: linear-gradient(black 95%, transparent);
-  z-index: -1;
 }
 .course-top {
   inset: var(--stage-top) var(--stage-side) auto;
@@ -231,7 +226,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
 }
 .pad {
   left: 16%;
-  top: 61%;
+  top: calc(var(--pilot-ground) - 6.1%);
   width: 29%;
   height: 14%;
 }
@@ -241,7 +236,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
 .actor,
 .story-stage .story-wave {
   left: 30.5%;
-  top: 67.1%;
+  top: var(--pilot-ground);
 }
 .story-stage .story-wave {
   width: 27.85%;
@@ -262,7 +257,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   width: 100%;
 }
 .story-gems {
-  left: 39.8%;
+  left: 36%;
   width: 24.6%;
   top: 15.6%;
   display: flex;
@@ -279,12 +274,12 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
   width: 17%;
   height: 4%;
   left: 22%;
-  top: 65.2%;
+  top: calc(var(--pilot-ground) - 1.9%);
 }
 .craft {
   width: 31%;
-  left: 56.8%;
-  top: 18.5%;
+  left: 58%;
+  top: 26.5%;
 }
 .craft img {
   width: 100%;

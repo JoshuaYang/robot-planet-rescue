@@ -13,6 +13,13 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
   await page.reload();
   const tap = (name: string) =>
     page.getByRole("button", { name, exact: true }).tap();
+  const background = () =>
+    page.locator(".cover-sky").evaluate((img: HTMLImageElement) => ({
+      src: img.currentSrc,
+      bounds: img.getBoundingClientRect().toJSON(),
+      mask: getComputedStyle(img).maskImage,
+    }));
+  const cover = await background();
   await tap("开始救援");
   await tap("返回封面");
   await tap("开始救援");
@@ -75,6 +82,7 @@ test("four offline story scenes stay synchronized during touch navigation", asyn
     await stage.locator(".gold").evaluate(async (button) => {
       await Promise.allSettled(button.getAnimations().map((a) => a.finished));
     });
+    expect(await background()).toEqual(cover);
     const current = await layout();
     initial ??= current;
     expect(current).toEqual(initial);
