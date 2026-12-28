@@ -34,10 +34,13 @@ const emit = defineEmits<{
   back: [];
   advance: [];
   completed: [demonstration: boolean];
+  interrupt: [];
+  award: [];
   draft: [Draft];
   teacher: [];
   difficulty: [PlayableDifficulty];
 }>();
+let newAward = false;
 const demonstration = ref(props.savedDraft?.demonstration ?? false);
 const speed = computed(() => props.speed);
 const {
@@ -56,6 +59,8 @@ const {
   props.level,
   speed,
   () => {
+    newAward =
+      !demonstration.value && !props.gems.includes(props.level.reward.gem);
     emit("completed", demonstration.value);
     return !demonstration.value;
   },
@@ -65,6 +70,11 @@ const {
     signal: props.savedDraft?.signal,
   },
 );
+watch(rewardVisible, (visible) => {
+  if (visible && newAward) emit("award");
+  if (!visible) emit("interrupt");
+});
+watch(state, () => emit("interrupt"));
 watch(
   [() => state.value.program, () => state.value.signals.main, demonstration],
   ([program, signal, demo]) =>

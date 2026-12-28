@@ -13,7 +13,7 @@ import UiIcon from "./UiIcon.vue";
 import CelebrationDecor from "./CelebrationDecor.vue";
 
 const props = defineProps<{ progress: GameProgress; flight: Flight }>();
-defineEmits<{ back: []; map: []; teacher: [] }>();
+const emit = defineEmits<{ review: []; back: []; map: []; teacher: [] }>();
 
 const review = {
   training: ["指令", "给机器人清楚、准确的命令。"],
@@ -47,6 +47,7 @@ watch(animationsEnabled, (enabled) => {
   if (!enabled) settle();
 });
 function toggle(id: LevelId) {
+  emit("review");
   playEffect("medal");
   settle();
   selected.value = selected.value === id ? undefined : id;

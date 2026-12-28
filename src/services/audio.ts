@@ -19,7 +19,7 @@ export function setEffects(enabledNow: boolean) {
   if (!enabled) stopEffects();
 }
 
-export function playEffect(name: Effect, rate = 1) {
+export function playEffect(name: Effect, rate = 1, gain = 1) {
   if (
     !bank ||
     !enabled ||
@@ -36,6 +36,7 @@ export function playEffect(name: Effect, rate = 1) {
     if (prior && bank.playing(prior.id)) bank.stop(prior.id);
     lastCue = now;
     const id = bank.play(name);
+    bank.volume(0.72 * gain, id);
     last.set(name, { time: now, id });
     if (rate !== 1) bank.rate(rate, id);
   } catch {

@@ -7,6 +7,7 @@ import {
   ref,
   watch,
 } from "vue";
+import { useNarration } from "./composables/useNarration";
 import CoverSky from "./components/CoverSky.vue";
 import CoverPilot from "./components/CoverPilot.vue";
 import { assetUrl, preloadImages, shellArt } from "./resources/catalog";
@@ -52,6 +53,7 @@ const teacherOpen = ref(
   new URLSearchParams(location.search).get("teacher") === "true",
 );
 const disposeEffects = attachEffects();
+const narration = useNarration(teacherOpen);
 watch(() => session.teacher.audio.effects, setEffects, {
   immediate: true,
   flush: "sync",
@@ -188,6 +190,8 @@ function advance() {
       @back="navigate('levels')"
       @advance="advance"
       @draft="session.saveDraft"
+      @interrupt="narration.stop"
+      @award="narration.reward"
       @teacher="openTeacher"
       @completed="
         $event
@@ -223,6 +227,8 @@ function advance() {
       :suspended="teacherOpen"
       @back="navigate('levels')"
       @teacher="openTeacher"
+      @voice="narration.speak"
+      @interrupt="narration.stop"
       @install="session.equip"
       @launch="session.launch"
       @flight-event="session.flightEvent"
@@ -232,6 +238,7 @@ function advance() {
       :progress="session.progress"
       :flight="session.flight"
       @teacher="openTeacher"
+      @review="narration.stop"
       @map="navigate('levels')"
       @back="navigate('back')"
     />

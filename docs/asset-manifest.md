@@ -192,3 +192,9 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 
 ## 开场小布对白
 用户提供 voicestudio-146b80d8.wav，选用 B-Robot 版四段 MP3。src/audio/story/act-1.mp3 至 act-4.mp3 依次对应自我介绍、飞船故障、邀请编程和出发。网页构建随离线清单缓存，U 盘构建内嵌。
+
+## 小布课堂配音
+
+用户提供 voicestudio-3ee15959.wav（单声道，24 kHz，16 位，100.807625 秒）。原件在仓库外。使用 Python、NumPy 和 FFmpeg 运行 `python3 scripts/xiaobu_voice.py /path/to/voicestudio-3ee15959.wav`，输出 src/audio/classroom 下的 28 条 MP3。截取区间及 B 版处理见脚本。普通句子使用 0.93 倍速，五个连读数字分别按 0.72 倍速处理。目标响度为 −18 LUFS，保留独立的倒数和升空提示音。
+
+[逐条配音及播放清单](xiaobu-voice-plan.md)按录音顺序列出 11 条基地与庆典、2 条地图、10 条关卡及 5 条奖励语音。开场四幕仍在 src/audio/story 下。网页构建随离线资源缓存，U 盘版内嵌。

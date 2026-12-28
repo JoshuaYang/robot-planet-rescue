@@ -53,6 +53,12 @@ export const useSession = defineStore("session", () => {
     }
   }
   const saved = read();
+  const voiceCues = ref<string[]>(
+    Array.isArray(saved?.voiceCues)
+      ? saved.voiceCues.filter((key: unknown) => typeof key === "string")
+      : [],
+  );
+  const naturalLanding = ref(false);
   const progress = ref(
     preview
       ? levelOrder
@@ -118,6 +124,7 @@ export const useSession = defineStore("session", () => {
       JSON.stringify({
         ...progress.value,
         version: 2,
+        voiceCues: voiceCues.value,
         flight: flight.value,
         ended: ended.value,
         scene: scene.value,
@@ -135,6 +142,7 @@ export const useSession = defineStore("session", () => {
     watch(
       [
         progress,
+        voiceCues,
         flight,
         ended,
         scene,
@@ -278,7 +286,10 @@ export const useSession = defineStore("session", () => {
     if (scene.value !== "launch") return;
     const next = advanceFlight(launchFlight.value, event);
     launchFlight.value = next;
-    if (next.phase === "success") send("land");
+    if (next.phase === "success") {
+      naturalLanding.value = event === "finish";
+      send("land");
+    }
   }
 
   function assistMission(level: LevelId) {
@@ -332,6 +343,8 @@ export const useSession = defineStore("session", () => {
     flightEvent("skip");
   }
   function resetClassroom() {
+    voiceCues.value = [];
+    naturalLanding.value = false;
     progress.value = freshProgress();
     flight.value = freshFlight();
     replay.value = freshFlight();
@@ -359,6 +372,8 @@ export const useSession = defineStore("session", () => {
   }
 
   return {
+    voiceCues,
+    naturalLanding,
     scene,
     difficulty,
     story,

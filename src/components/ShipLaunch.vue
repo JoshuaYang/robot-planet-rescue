@@ -23,6 +23,8 @@ const emit = defineEmits<{
   teacher: [];
   install: [GemId];
   launch: [];
+  voice: [name: string, delay?: number];
+  interrupt: [];
   flightEvent: ["ignite" | "finish"];
 }>();
 const complete = computed(() => hasAllGems(props.earned));
@@ -90,6 +92,7 @@ function charge() {
     props.suspended
   )
     return;
+  emit("interrupt");
   charging.value = true;
   const rig = rocket.value!.getBoundingClientRect();
   const timeline = gsap.timeline({
@@ -146,6 +149,20 @@ function charge() {
   }
 }
 
+watch(
+  [complete, ready, charging, loading],
+  ([full, filled, busy, idle]) => {
+    if (!full || busy || !idle) return;
+    if (filled) emit("voice", "base-ready", 300);
+    else emit("voice", count.value ? "base-resume" : "base-load");
+  },
+  { immediate: true },
+);
+function countBeat(n: number) {
+  countdown.value = n;
+  playEffect("tick", 1, 0.32);
+  emit("voice", "count-" + n);
+}
 watch(count, (value, previous) => {
   if (value > previous) playEffect("charge", 0.88 + 0.09 * (value - 1));
 });
@@ -161,20 +178,12 @@ watch(
     const timeline = gsap.timeline({ paused: props.suspended });
     motion = timeline;
     if (phase === "countdown") {
-      countdown.value = 5;
-      playEffect("tick");
-      for (let n = 4; n >= 1; n--)
-        timeline.call(
-          () => {
-            countdown.value = n;
-            playEffect("tick");
-          },
-          [],
-          5 - n,
-        );
+      countBeat(5);
+      for (let n = 4; n >= 1; n--) timeline.call(() => countBeat(n), [], 5 - n);
       timeline.call(() => emit("flightEvent", "ignite"), [], 5);
     } else if (phase === "liftoff") {
-      playEffect("liftoff");
+      playEffect("liftoff", 1, 0.45);
+      emit("voice", "liftoff", 130);
       timeline
         .to(rocket.value!, {
           yPercent: !animationsEnabled.value ? 0 : -155,
