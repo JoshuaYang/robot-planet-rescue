@@ -16,6 +16,7 @@ let frame = 1;
 let remaining = 375;
 let deadline = 0;
 let sheet: HTMLImageElement | undefined;
+let loading = false;
 // Native coordinates on the 1254 px master. Keep the smile's tilted baseline.
 const smile = new Path2D(
   "M382 649 C378 559 494 548 510 627 M645 604 C641 520 745 506 765 585",
@@ -23,10 +24,11 @@ const smile = new Path2D(
 let blinkTimer = 0;
 function scheduleBlink(mode: "idle" | "double" | "look" = "idle") {
   window.clearTimeout(blinkTimer);
+  if (!idle.value) return;
   const ctx = eyes.value?.getContext("2d");
   if (!ctx) return;
   ctx.clearRect(0, 0, 460, 180);
-  if (!idle.value || motion.matches || props.paused || document.hidden) return;
+  if (motion.matches || props.paused || document.hidden) return;
 
   const looking = mode === "look";
   const frames = looking ? [0.3, 0.7, 1, 0.7, 0.3] : [0.53, 0, 0.22, 0.75, 1];
@@ -126,7 +128,18 @@ function greet() {
   }
 }
 function syncMotion() {
-  if (motion.matches) action.value = undefined;
+  if (motion.matches) {
+    action.value = undefined;
+    idle.value = false;
+    if (sheet) {
+      sheet = undefined;
+      // Reset existing backing stores without creating contexts on static visits.
+      for (const canvas of [surface.value, antenna.value, eyes.value])
+        if (canvas) canvas.setAttribute("width", String(canvas.width));
+    }
+  } else if (!sheet && !loading && !props.paused && !document.hidden) {
+    void loadMotion();
+  }
   scheduleIdle();
   sync();
   scheduleBlink();
@@ -179,32 +192,45 @@ function sync() {
   }, remaining);
 }
 watch(() => props.paused, syncMotion);
-onMounted(async () => {
+onMounted(() => {
   if (!props.story) {
     window.addEventListener("pointerdown", scheduleIdle, true);
     window.addEventListener("keydown", scheduleIdle, true);
   }
   motion.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
+  syncMotion();
+});
+
+async function loadMotion() {
+  const still = pilot.value;
+  if (!still) return;
+  loading = true;
   const image = new Image();
-  image.fetchPriority = "low";
-  image.src = assetUrl("course-cover/v2/wave-frames.webp");
   try {
-    await Promise.all([image.decode(), pilot.value!.decode()]);
+    // Give the visible pilot priority over the offscreen animation sheet.
+    await still.decode();
+    if (!surface.value || motion.matches || props.paused || document.hidden)
+      return;
+    image.fetchPriority = "low";
+    image.src = assetUrl("course-cover/v2/wave-frames.webp");
+    await image.decode();
   } catch {
     return;
+  } finally {
+    loading = false;
   }
-  if (!surface.value || !pilot.value) return;
-  surface.value.getContext("2d")?.drawImage(pilot.value, 0, 0);
+  if (!surface.value || motion.matches) return;
+  surface.value.getContext("2d")?.drawImage(still, 0, 0);
   // Split only across the straight shaft, with a small overlap at its base.
   const tip = antenna.value?.getContext("2d");
   if (tip) {
-    tip.drawImage(pilot.value, 380, 0, 200, 207, 0, 0, 200, 207);
+    tip.drawImage(still, 380, 0, 200, 207, 0, 0, 200, 207);
     idle.value = true;
   }
   sheet = image;
   syncMotion();
-});
+}
 onBeforeUnmount(() => {
   stop();
   clearIdle();
@@ -231,6 +257,7 @@ onBeforeUnmount(() => {
     <img
       ref="pilot"
       class="rescue-bobo"
+      fetchpriority="high"
       :class="{ pose: story }"
       :style="{ opacity: ready ? 0 : 1 }"
       :src="assetUrl('course-cover/v2/bobo-wave-hd.webp')"

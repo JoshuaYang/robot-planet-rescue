@@ -207,3 +207,58 @@ test("pilot greetings cool down and restart the idle countdown", async ({
   await page.getByRole("button", { name: "开始救援" }).tap();
   await expect(pilot).toHaveCount(0);
 });
+
+test("reduced motion defers the sheet and canvases until motion resumes offline", async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const mark = (key: string) =>
+      document.documentElement.setAttribute(key, "yes");
+    const images = HTMLImageElement.prototype;
+    const decode = images.decode;
+    images.decode = function () {
+      if (this.src.endsWith("/wave-frames.webp")) mark("data-wave-decode");
+      return decode.call(this);
+    };
+    const canvases = HTMLCanvasElement.prototype;
+    canvases.getContext = new Proxy(canvases.getContext, {
+      apply(fn, canvas: HTMLCanvasElement, args) {
+        if (canvas.closest(".pilot-rig")) mark("data-pilot-context");
+        return Reflect.apply(fn, canvas, args);
+      },
+    });
+  });
+  await page.goto("./");
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true);
+  await context.setOffline(true);
+  const root = page.locator("html");
+  const still = page.locator(".rescue-bobo");
+  const tap = (name: string) =>
+    page.getByRole("button", { name, exact: true }).tap();
+  const checkStatic = async () => {
+    await expect(still).toHaveCSS("opacity", "1");
+    await still.evaluate((img: HTMLImageElement) => img.decode());
+    expect(await root.getAttribute("data-wave-decode")).toBeNull();
+    expect(await root.getAttribute("data-pilot-context")).toBeNull();
+  };
+  await checkStatic();
+  await tap("开始救援");
+  await expect(page.locator(".story-stage")).toBeVisible();
+  await checkStatic();
+  await tap("教师控制");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await checkStatic();
+  await tap("关闭");
+  await expect(page.locator(".cover-wave")).toHaveCSS("opacity", "1");
+  await expect(root).toHaveAttribute("data-wave-decode", "yes");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(still).toHaveCSS("opacity", "1");
+  await expect(page.locator(".pilot-antenna")).toBeHidden();
+  await tap("返回封面");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".cover-wave")).toHaveCSS("opacity", "1");
+});

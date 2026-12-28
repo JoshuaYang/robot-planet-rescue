@@ -272,7 +272,11 @@ function advance() {
         </h1>
         <p>和小布一起，找回五颗能量宝石。</p>
         <div class="rescue-ship">
-          <img :src="assetUrl('spaceship/spaceship.png')" alt="五槽救援飞船" />
+          <img
+            :src="assetUrl('spaceship/spaceship.png')"
+            alt="五槽救援飞船"
+            fetchpriority="high"
+          />
           <div class="ship-lights" aria-hidden="true">
             <span class="canopy-glint" />
             <i v-for="n in 3" :key="n" class="ship-led" />

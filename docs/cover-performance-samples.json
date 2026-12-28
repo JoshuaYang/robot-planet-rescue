@@ -1,0 +1,547 @@
+{
+  "before": [
+    {
+      "mode": "web",
+      "version": "159.0.8154.113",
+      "decoded": 261,
+      "atlas": 379,
+      "sw": 314,
+      "waveFrames": 44,
+      "firstWave": 755,
+      "waveDuration": 2794,
+      "rafP95": 16.7,
+      "over50": 2,
+      "frames": 301,
+      "storyMs": 57,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          451,
+          104
+        ]
+      },
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          488,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-web",
+      "version": "159.0.8154.113",
+      "decoded": 387,
+      "atlas": 498,
+      "sw": 410,
+      "waveFrames": 44,
+      "firstWave": 875,
+      "waveDuration": 3123,
+      "rafP95": 16.8,
+      "over50": 2,
+      "frames": 273,
+      "storyMs": 135,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          429,
+          104
+        ]
+      },
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          467,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "reduce-web",
+      "version": "159.0.8154.113",
+      "decoded": 226,
+      "atlas": 343,
+      "sw": 272,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.8,
+      "over50": 1,
+      "frames": 305,
+      "storyMs": 48,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          280,
+          104
+        ]
+      },
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          379,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-usb",
+      "version": "159.0.8154.113",
+      "decoded": 1331,
+      "atlas": 1375,
+      "sw": 0,
+      "waveFrames": 44,
+      "firstWave": 1752,
+      "waveDuration": 3096,
+      "rafP95": 16.8,
+      "over50": 4,
+      "frames": 287,
+      "storyMs": 246,
+      "memory5": {
+        "jsMiB": 11.3,
+        "rendererRssMiB": [
+          54,
+          489,
+          105
+        ]
+      },
+      "map": {
+        "jsMiB": 9.8,
+        "rendererRssMiB": [
+          54,
+          547,
+          105
+        ]
+      }
+    },
+    {
+      "mode": "slow-network",
+      "version": "159.0.8154.113",
+      "decoded": 5191,
+      "atlas": 6589,
+      "sw": 6481,
+      "waveFrames": 44,
+      "firstWave": 6967,
+      "waveDuration": 3154,
+      "rafP95": 16.8,
+      "over50": 2,
+      "frames": 555,
+      "storyMs": 132,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          440,
+          104
+        ]
+      },
+      "map": {
+        "jsMiB": 4,
+        "rendererRssMiB": [
+          54,
+          512,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "reduce-control",
+      "version": "159.0.8154.113",
+      "decoded": 303,
+      "atlas": 0,
+      "sw": 353,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.7,
+      "over50": 1,
+      "frames": 309,
+      "storyMs": 61,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          219,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          261,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "reduce-web",
+      "version": "159.0.8154.113",
+      "decoded": 264,
+      "atlas": 383,
+      "sw": 314,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.8,
+      "over50": 1,
+      "frames": 307,
+      "storyMs": 57,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          293,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          393,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "reduce-control",
+      "version": "159.0.8154.113",
+      "decoded": 236,
+      "atlas": 0,
+      "sw": 285,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.8,
+      "over50": 1,
+      "frames": 305,
+      "storyMs": 41,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          218,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          263,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-idle",
+      "version": "159.0.8154.113",
+      "decoded": 335,
+      "atlas": 446,
+      "sw": 367,
+      "waveFrames": 165,
+      "firstWave": 823,
+      "waveDuration": 3126,
+      "rafP95": 16.7,
+      "over50": 2,
+      "frames": 2077,
+      "storyMs": 173,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          429,
+          104
+        ]
+      },
+      "later": [
+        {
+          "jsMiB": 2.8,
+          "rendererRssMiB": [
+            54,
+            467,
+            104
+          ]
+        },
+        {
+          "jsMiB": 2.8,
+          "rendererRssMiB": [
+            54,
+            466,
+            104
+          ]
+        },
+        {
+          "jsMiB": 2.9,
+          "rendererRssMiB": [
+            54,
+            466,
+            106
+          ]
+        }
+      ],
+      "map": {
+        "jsMiB": 4,
+        "rendererRssMiB": [
+          54,
+          506,
+          106
+        ]
+      }
+    }
+  ],
+  "after": [
+    {
+      "mode": "reduce-web",
+      "version": "159.0.8154.113",
+      "decoded": 267,
+      "atlas": 0,
+      "sw": 328,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.8,
+      "over50": 1,
+      "frames": 307,
+      "storyMs": 62,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          220,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          267,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "reduce-web",
+      "version": "159.0.8154.113",
+      "decoded": 239,
+      "atlas": 0,
+      "sw": 290,
+      "waveFrames": 0,
+      "firstWave": 0,
+      "waveDuration": null,
+      "rafP95": 16.8,
+      "over50": 1,
+      "frames": 305,
+      "storyMs": 47,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          216,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          260,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-network",
+      "version": "159.0.8154.113",
+      "decoded": 4445,
+      "atlas": 4094,
+      "sw": 4444,
+      "waveFrames": 44,
+      "firstWave": 4472,
+      "waveDuration": 3141,
+      "rafP95": 16.7,
+      "over50": 2,
+      "frames": 507,
+      "storyMs": 166,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          446,
+          105
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          495,
+          105
+        ]
+      }
+    },
+    {
+      "mode": "web",
+      "version": "159.0.8154.113",
+      "decoded": 229,
+      "atlas": 356,
+      "sw": 299,
+      "waveFrames": 44,
+      "firstWave": 734,
+      "waveDuration": 2788,
+      "rafP95": 16.8,
+      "over50": 2,
+      "frames": 296,
+      "storyMs": 47,
+      "memory5": {
+        "jsMiB": 3.4,
+        "rendererRssMiB": [
+          54,
+          437,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          468,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-web",
+      "version": "159.0.8154.113",
+      "decoded": 333,
+      "atlas": 460,
+      "sw": 360,
+      "waveFrames": 44,
+      "firstWave": 838,
+      "waveDuration": 3147,
+      "rafP95": 16.8,
+      "over50": 2,
+      "frames": 273,
+      "storyMs": 171,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          431,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 5,
+        "rendererRssMiB": [
+          54,
+          468,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-usb",
+      "version": "159.0.8154.113",
+      "decoded": 1355,
+      "atlas": 1463,
+      "sw": 0,
+      "waveFrames": 44,
+      "firstWave": 1840,
+      "waveDuration": 3147,
+      "rafP95": 16.8,
+      "over50": 4,
+      "frames": 284,
+      "storyMs": 290,
+      "memory5": {
+        "jsMiB": 11.2,
+        "rendererRssMiB": [
+          54,
+          494,
+          104
+        ]
+      },
+      "later": [],
+      "map": {
+        "jsMiB": 9.8,
+        "rendererRssMiB": [
+          54,
+          549,
+          104
+        ]
+      }
+    },
+    {
+      "mode": "slow-idle",
+      "version": "159.0.8154.113",
+      "decoded": 402,
+      "atlas": 520,
+      "sw": 415,
+      "waveFrames": 165,
+      "firstWave": 898,
+      "waveDuration": 3152,
+      "rafP95": 16.7,
+      "over50": 2,
+      "frames": 2075,
+      "storyMs": 161,
+      "memory5": {
+        "jsMiB": 3.5,
+        "rendererRssMiB": [
+          54,
+          415,
+          104
+        ]
+      },
+      "later": [
+        {
+          "jsMiB": 2.8,
+          "rendererRssMiB": [
+            54,
+            453,
+            105
+          ]
+        },
+        {
+          "jsMiB": 2.8,
+          "rendererRssMiB": [
+            54,
+            452,
+            105
+          ]
+        },
+        {
+          "jsMiB": 2.9,
+          "rendererRssMiB": [
+            54,
+            452,
+            106
+          ]
+        }
+      ],
+      "map": {
+        "jsMiB": 4,
+        "rendererRssMiB": [
+          54,
+          494,
+          106
+        ]
+      }
+    }
+  ]
+}
