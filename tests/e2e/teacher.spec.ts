@@ -117,7 +117,11 @@ test("empty base stays locked until explicit gem fill, and reset clears the sess
   await page.keyboard.press("Control+Shift+M");
   await expect(panel(page)).toBeVisible();
   await tap(page, "关闭");
-  await tap(page, "跳过发射动画");
+  await expect(page.locator(".launch-countdown")).toHaveText("4");
+  await expect(page.getByRole("button", { name: "跳过发射动画" })).toHaveCount(
+    0,
+  );
+  await expect(page.locator(".victory")).toBeVisible({ timeout: 12000 });
   await expect(page.locator(".medals button:not(.supplement)")).toHaveCount(5);
   await expect(page.locator(".medals")).not.toContainText("补充介绍");
   await page.keyboard.press("Control+Shift+M");

@@ -186,7 +186,7 @@ test("finishes all five real missions and the full classroom finale", async ({
   await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
 });
 
-test("demo scenes work offline, allow skips, and leave classroom records untouched", async ({
+test("demo scenes work offline, finish launch automatically, and leave classroom records untouched", async ({
   page,
   context,
 }) => {
@@ -203,7 +203,11 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
   await page.goto("./?demo=launch");
   await equipAll(page);
   await tap(page, "启动飞船");
-  await tap(page, "跳过发射动画");
+  await expect(page.locator(".launch-countdown")).toHaveText("4");
+  await expect(page.getByRole("button", { name: "跳过发射动画" })).toHaveCount(
+    0,
+  );
+  await expect(page.locator(".victory")).toBeVisible({ timeout: 12000 });
   await expect(page.getByRole("heading", { name: "救援成功！" })).toBeVisible();
   await page.goto("./?demo=celebration");
   await expect(

@@ -145,9 +145,9 @@ test("teacher pause, exit and refresh preserve only completed insertions", async
   ).toBeEnabled();
   await page.screenshot({ path: info.outputPath("assisted-720.png") });
   await tap("启动飞船");
-  await expect(
-    page.getByRole("button", { name: "跳过发射动画" }),
-  ).toBeDisabled();
+  await expect(page.getByRole("button", { name: "跳过发射动画" })).toHaveCount(
+    0,
+  );
   await expect(page.locator(".launch-countdown")).toHaveText("4");
   await page.reload();
   await expect(meter).toContainText("5/5");

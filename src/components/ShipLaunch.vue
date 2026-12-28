@@ -23,7 +23,7 @@ const emit = defineEmits<{
   teacher: [];
   install: [GemId];
   launch: [];
-  flightEvent: ["ignite" | "finish" | "skip"];
+  flightEvent: ["ignite" | "finish"];
 }>();
 const complete = computed(() => hasAllGems(props.earned));
 const count = computed(() => props.flight.installed.length);
@@ -34,7 +34,6 @@ const loading = computed(() => props.flight.phase === "loading");
 const charging = ref(false);
 const pulseSlot = ref<(typeof placement.slots)[number]>();
 const countdown = ref(5);
-const skipEnabled = ref(false);
 const stage = ref<HTMLElement>();
 const rocket = ref<HTMLElement>();
 const names = {
@@ -164,15 +163,6 @@ watch(
     if (phase === "countdown") {
       countdown.value = 5;
       playEffect("tick");
-      // Keep a double tap on the launch control from immediately skipping the show.
-      skipEnabled.value = false;
-      timeline.call(
-        () => {
-          skipEnabled.value = true;
-        },
-        [],
-        0.55,
-      );
       for (let n = 4; n >= 1; n--)
         timeline.call(
           () => {
@@ -335,17 +325,9 @@ onBeforeUnmount(() => motion?.kill());
           </div>
           <span v-if="count">{{ count * 20 }}%</span>
         </div>
-        <div class="action">
+        <div v-if="loading" class="action">
           <button
-            v-if="!loading"
-            class="course-button skip"
-            :disabled="!skipEnabled"
-            @click="emit('flightEvent', 'skip')"
-          >
-            <UiIcon name="next" />跳过发射动画
-          </button>
-          <button
-            v-else-if="ready"
+            v-if="ready"
             class="course-button gold"
             @click="emit('launch')"
           >

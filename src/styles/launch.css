@@ -347,8 +347,8 @@
 .launch-stage.suspended * {
   animation-play-state: paused;
 }
-.launch-stage .action .skip:disabled {
-  filter: none;
+.launch-stage:not(.loading) .console p {
+  top: 72%;
 }
 .launch-stage .action .needs-gems:disabled {
   background: linear-gradient(#f1f5f8, #c5d3df);
