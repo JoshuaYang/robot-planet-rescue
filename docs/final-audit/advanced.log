@@ -1,0 +1,36 @@
+images 108
+voice act-1
+voice act-2
+voice act-3
+voice act-4
+voice map-start
+voice level-1-basic
+voice level-1-advanced
+voice reward-1
+reward 1 1
+voice level-2-basic
+voice level-2-advanced
+reopen 15 OK
+voice reward-2
+reward 2 2
+voice level-3-basic
+voice level-3-advanced
+voice reward-3
+reward 3 3
+voice level-4-basic
+voice level-4-advanced
+voice reward-4
+reward 4 4
+voice level-5-basic
+voice level-5-advanced
+voice reward-5
+reward 5 5
+voice base-load
+voice count-5
+voice count-4
+voice count-3
+voice count-2
+voice count-1
+voice liftoff
+voice victory
+medals 5

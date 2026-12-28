@@ -138,3 +138,35 @@ test("voice lights follow speech and stop on pause, motion off and mute", async 
   await tap(page, "继续");
   await expect.poll(intensity).toBe(0);
 });
+
+test("switching quickly skips the basic introduction without consuming it", async ({
+  page,
+}) => {
+  await page.goto("./?practice=1");
+  await tap(page, "开始救援");
+  await page.getByRole("button", { name: /迷宫森林/ }).tap();
+  await page.waitForTimeout(450);
+  await tap(page, "进阶");
+  await hear(page, "level-2-advanced");
+  await page.waitForTimeout(850);
+  await hear(page, "level-2-advanced");
+  await tap(page, "基础");
+  await hear(page, "level-2-basic");
+  expect(
+    await page.evaluate(
+      () => (window as Window & typeof globalThis & { log: string[] }).log,
+    ),
+  ).toEqual(["level-2-advanced", "level-2-basic"]);
+});
+
+test("editing immediately cancels pending guidance", async ({ page }) => {
+  await page.goto("./?practice=1");
+  await tap(page, "开始救援");
+  await page.getByRole("button", { name: /迷宫森林/ }).tap();
+  await tap(page, "前进一步");
+  await page.waitForTimeout(1100);
+  await hear(page);
+  await expect(
+    page.getByRole("button", { name: "删除第1条指令" }),
+  ).toBeVisible();
+});

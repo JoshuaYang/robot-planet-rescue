@@ -4,6 +4,8 @@ import { hasAllGems } from "../domain/flight";
 import { levelOrder } from "../levels/catalog";
 import { useSession } from "../stores/session";
 
+// Allow a direct switch to advanced before the default introduction starts.
+const basicIntroDelay = 800;
 const sources = import.meta.glob<string>("../audio/classroom/*.mp3", {
   eager: true,
   query: "?url",
@@ -83,7 +85,15 @@ export function useNarration(panel: Ref<boolean>) {
       stop();
       countdown.clear();
       if (scene === "workspace" && !session.draft) {
-        once(`level-${number()}-${session.difficulty}`);
+        const cue = `level-${number()}-${session.difficulty}`;
+        if (
+          session.difficulty === "basic" &&
+          !session.voiceCues.includes(cue)
+        ) {
+          // Share the cancellation path for editing, navigation and mute.
+          // A cancelled introduction remains available on returning to basic.
+          timer = window.setTimeout(() => once(cue), basicIntroDelay);
+        } else once(cue);
       } else if (scene === "launch") {
         for (const key of [
           "count-5",
