@@ -1,15 +1,51 @@
 <script setup lang="ts">
 import { playEffect } from "../services/audio";
-import { watch } from "vue";
+import { onMounted, onBeforeUnmount, ref, watch } from "vue";
+import greeting from "../audio/story/act-1.mp3";
+import fault from "../audio/story/act-2.mp3";
+import invitation from "../audio/story/act-3.mp3";
+import rescue from "../audio/story/act-4.mp3";
 import TeacherEntry from "./TeacherEntry.vue";
 import CoverPilot from "./CoverPilot.vue";
 import { levelOrder, levels } from "../levels/catalog";
 import UiIcon from "./UiIcon.vue";
 import { assets, assetUrl } from "../resources/catalog";
 
-defineProps<{ suspended: boolean }>();
+const props = defineProps<{ suspended: boolean; soundEnabled: boolean }>();
 defineEmits<{ teacher: []; back: []; done: [] }>();
 const slide = defineModel<number>({ default: 0 });
+const voices = [greeting, fault, invitation, rescue];
+const hidden = ref(document.hidden);
+function syncVisibility() {
+  hidden.value = document.hidden;
+}
+onMounted(() => document.addEventListener("visibilitychange", syncVisibility));
+onBeforeUnmount(() =>
+  document.removeEventListener("visibilitychange", syncVisibility),
+);
+
+watch(
+  slide,
+  (index, _, cleanup) => {
+    const source = voices[index];
+    if (!source) return;
+    const voice = new Audio(source);
+    const stopWatching = watch(
+      () => props.soundEnabled && !props.suspended && !hidden.value,
+      (audible) => {
+        if (!audible) voice.pause();
+        else if (!voice.ended) void voice.play().catch(() => {});
+      },
+      { immediate: true },
+    );
+    cleanup(() => {
+      stopWatching();
+      voice.pause();
+    });
+  },
+  { immediate: true },
+);
+
 watch(slide, (index) => {
   if (index === 1) playEffect("fault");
 });

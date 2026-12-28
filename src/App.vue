@@ -199,6 +199,7 @@ function advance() {
     <OpeningStory
       v-else-if="session.scene === 'story'"
       v-model="session.story"
+      :sound-enabled="session.teacher.audio.effects"
       :suspended="teacherOpen"
       @teacher="openTeacher"
       @back="navigate('back')"

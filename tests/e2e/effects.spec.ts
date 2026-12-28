@@ -161,3 +161,58 @@ test("pilot antenna chime follows the teacher mute switch", async ({
   );
   expect(await played(page)).toEqual([]);
 });
+
+test("story voice follows manual navigation and the teacher panel", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    const Original = window.Audio;
+    const clips: HTMLAudioElement[] = [];
+    window.Audio = new Proxy(Original, {
+      construct(target, args) {
+        const clip = new target(...args);
+        if (String(args[0]).includes("act-")) clips.push(clip);
+        return clip;
+      },
+    });
+    Object.assign(window, { clips });
+  });
+  await page.goto("./");
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  const playing = () =>
+    page.evaluate(() =>
+      (
+        window as Window & typeof globalThis & { clips: HTMLAudioElement[] }
+      ).clips
+        .filter((c) => !c.paused && c.currentTime > 0)
+        .map((c) => c.src.match(/act-\d/)?.[0]),
+    );
+  await tap(page, "开始救援");
+  await expect.poll(playing).toEqual(["act-1"]);
+  await tap(page, "教师控制");
+  await expect.poll(playing).toEqual([]);
+  await tap(page, "音效");
+  await tap(page, "关闭");
+  await tap(page, "继续");
+  await expect.poll(playing).toEqual([]);
+  await tap(page, "教师控制");
+  await tap(page, "音效");
+  await tap(page, "关闭");
+  await expect.poll(playing).toEqual(["act-2"]);
+  for (const [button, act] of [
+    ["返回", 1],
+    ["继续", 2],
+    ["继续", 3],
+    ["继续", 4],
+  ] as const) {
+    await tap(page, button);
+    await expect.poll(playing).toEqual(["act-" + act]);
+  }
+  await tap(page, "开始");
+  await expect.poll(playing).toEqual([]);
+});
