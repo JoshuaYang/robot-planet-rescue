@@ -232,11 +232,11 @@
       scale: 1.04;
     }
   }
-  .award:not(.skipped) .reward-rays {
+  .award .reward-rays {
     transform-origin: 315px 164px;
     animation: reward-turn 80s linear infinite;
   }
-  .award:not(.skipped) .reward-star {
+  .award .reward-star {
     animation: reward-star 3.6s ease-in-out var(--delay, 0s) infinite;
   }
   .reward-star + .reward-star {

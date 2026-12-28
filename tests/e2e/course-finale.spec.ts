@@ -191,7 +191,6 @@ test("demo scenes work offline, allow skips, and leave classroom records untouch
 }) => {
   await page.goto("./?demo=reward");
   await expect(page.getByRole("dialog")).toBeVisible();
-  await tap(page, "跳过动画");
   await expect(page.getByText("跳过动画")).toHaveCount(0);
   await expect(page.getByRole("dialog")).not.toHaveClass(/playing/);
   await expect

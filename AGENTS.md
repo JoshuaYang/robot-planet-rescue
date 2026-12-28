@@ -24,7 +24,7 @@
 
 开场剧情 V2 等待人工验收。四幕统一参考 design/ui-mockups/v2/story-master.png，规范见 docs/ui-design/02-story-dialogue.md。复用封面背景、五槽飞船及原版 A 动作图集，脚底锚点见 scripts/story.py。仅第二幕显示独立故障特效。四幕均显示右下角共用教师入口，移除底部数字进度，故事对白栏与任务地图等高并对齐。保留现有对白与手动推进。
 
-关卡奖励弹窗 V2 等待人工验收。母稿实际路径 design/ui-mockups/v2/reward-v2.png，规范见 docs/ui-design/05-mission-complete.md。五关共享 RewardDialog 和 RewardFrame，在真实关卡上叠加遮罩，面板保持标准圆角矩形。动态读取奖励、回顾和实际宝石进度。动画可跳过，完成后隐藏跳过按钮。正式课堂第五关「继续救援」沿用能源检查，能源齐备直接进入飞船启动环节。其他导航与练习模式保持原样。暂停后续页面重构。
+关卡奖励弹窗 V2 等待人工验收。母稿实际路径 design/ui-mockups/v2/reward-v2.png，规范见 docs/ui-design/05-mission-complete.md。五关共享 RewardDialog 和 RewardFrame，在真实关卡上叠加遮罩，面板保持标准圆角矩形。动态读取奖励、回顾和实际宝石进度。奖励弹窗不显示跳过动画按钮，底部操作无需等待。正式课堂第五关「继续救援」沿用能源检查，能源齐备直接进入飞船启动环节。其他导航与练习模式保持原样。暂停后续页面重构。
 
 救援飞船基地 V2 等待人工验收。设计稿实际位于 design/ui-mockups/v2/launch-v2.png，规范见 docs/ui-design/06-spaceship-launch.md。复用五槽配置、喷口锚点和共用导航、进度、对白、教师入口。一次点击按关卡顺序补齐宝石，落槽后记入进度，充满后手动启动，倒计时 5 至 1。刷新及退出不自动发射。保持教师授权规则、庆典和教师面板原样，暂停后续重构。
 

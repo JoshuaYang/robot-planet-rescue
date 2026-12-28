@@ -41,7 +41,6 @@ test("training touch actions animate, give the blue reward once and continue to 
   await expect(page.getByRole("img", { name: "已获得宝石" })).toBeAttached();
   await expect(page.locator(".robot-cheer")).toBeVisible();
   await expect(reward).toContainText("指令小达人");
-  await reward.getByRole("button", { name: "跳过动画" }).tap();
   await expect(reward.getByText("跳过动画")).toHaveCount(0);
   await expect(reward.locator(".recap")).toHaveCSS("opacity", "1");
   await expect(reward).toContainText("能量宝石 1/5");

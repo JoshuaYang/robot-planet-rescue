@@ -81,7 +81,7 @@ test("board decorations stop during execution and respect reduced motion", async
   );
 });
 
-test("skipping reward settles artwork and the newly earned map gem lights once", async ({
+test("reward navigation is immediate and the newly earned map gem lights once", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -92,19 +92,10 @@ test("skipping reward settles artwork and the newly earned map gem lights once",
   await tap("跳过故事");
   await tap(/指令训练基地/);
   for (let i = 0; i < 4; i++) await tap("前进一步");
-  await tap("跳过动画");
-  await expect(page.locator(".reward-rays")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  await expect(page.locator(".prize-slot")).toHaveCSS("animation-name", "none");
-  await expect
-    .poll(() =>
-      page
-        .locator(".award .panel")
-        .evaluate((el) => el.getAnimations({ subtree: true }).length),
-    )
-    .toBe(0);
+  const reward = page.getByRole("dialog", { name: "任务完成！" });
+  await expect(reward).toHaveClass(/playing/);
+  await expect(reward.getByText("跳过动画")).toHaveCount(0);
+  await expect(reward.locator(".choices button")).toHaveCount(3);
   await tap("继续救援");
   const earned = page.locator(".planet-gem.earned");
   await expect(earned).toHaveCSS("animation-name", /map-arrival/);

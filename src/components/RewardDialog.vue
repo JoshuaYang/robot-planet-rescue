@@ -32,18 +32,8 @@ const colors: Record<GemId, string> = {
 };
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const playing = ref(!motion.matches);
-const skipped = ref(false);
-const primary = ref<HTMLButtonElement>();
-function finishMotion() {
-  playing.value = false;
-  if (dialog.value?.querySelector(".skip:focus")) primary.value?.focus();
-}
-function stopMotion() {
-  skipped.value = true;
-  finishMotion();
-}
 function syncMotion() {
-  if (motion.matches) stopMotion();
+  if (motion.matches) playing.value = false;
 }
 onBeforeUnmount(() => motion.removeEventListener("change", syncMotion));
 onMounted(() => {
@@ -57,7 +47,7 @@ onMounted(() => {
   <dialog
     ref="dialog"
     class="award"
-    :class="{ playing, skipped }"
+    :class="{ playing }"
     aria-labelledby="reward-title"
     @cancel.prevent="$emit('retry')"
   >
@@ -84,10 +74,9 @@ onMounted(() => {
       <strong class="gem-name">{{ colors[level.reward.gem] }}能量宝石</strong>
       <strong class="badge-name">{{ level.badgeName }}</strong>
       <GemProgress :gems="gems" />
-      <p class="recap" @animationend.self="finishMotion">{{ level.recap }}</p>
-      <button v-if="playing" type="button" class="skip" @click="stopMotion">
-        <UiIcon name="step" />跳过动画
-      </button>
+      <p class="recap" @animationend.self="playing = false">
+        {{ level.recap }}
+      </p>
       <div class="choices">
         <button type="button" @click="$emit('back')">
           <UiIcon name="levels" />{{
@@ -98,7 +87,6 @@ onMounted(() => {
           <UiIcon name="reset" />重新挑战
         </button>
         <button
-          ref="primary"
           type="button"
           autofocus
           class="primary"
@@ -342,13 +330,6 @@ h2 span:last-child {
   outline: 0.28cqw solid #003b87;
   outline-offset: 0.3cqw;
 }
-.award .panel .skip {
-  right: 5%;
-  top: 7%;
-  width: 15%;
-  height: 7%;
-  font-size: 1.22cqw;
-}
 .playing h2,
 .playing .cheer,
 .playing .prize-slot,
@@ -383,11 +364,11 @@ h2 span:last-child {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .award:not(.skipped):not(.playing) .prize-slot {
+  .award:not(.playing) .prize-slot {
     animation: prize-hover 4s ease-in-out infinite;
   }
   /* Mask the reflection with the actual reward, including the mine's full-size gem. */
-  .award:not(.skipped) :is(.prize-slot, .medal-slot)::after {
+  .award :is(.prize-slot, .medal-slot)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -404,7 +385,7 @@ h2 span:last-child {
       100% 0 / 300% 100% no-repeat;
     animation: reward-glint 8s 0.73s ease-in-out infinite both;
   }
-  .award:not(.skipped) .medal-slot::after {
+  .award .medal-slot::after {
     animation-delay: 1.38s;
   }
   .playing .cheer {
