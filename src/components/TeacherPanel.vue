@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import {
+  animationsEnabled,
+  toggleAnimations,
+} from "../services/animationPreference";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import {
   checkOffline,
@@ -143,6 +147,15 @@ onBeforeUnmount(() =>
         @click="prepareOffline(true)"
       >
         重试
+      </button>
+      <button
+        type="button"
+        aria-label="动画"
+        :aria-pressed="animationsEnabled"
+        :title="animationsEnabled ? '关闭动画' : '开启动画'"
+        @click="toggleAnimations"
+      >
+        <UiIcon :name="animationsEnabled ? 'motion' : 'motionOff'" />
       </button>
       <button
         type="button"

@@ -1,3 +1,4 @@
+import { toggleAnimations } from "./animation-setting";
 import { expect, test } from "@playwright/test";
 
 test("opens the story manually, unlocks the map through play, and restores progress offline", async ({
@@ -68,7 +69,7 @@ test("map hover keeps the gem above the single mission label", async ({
   await page.getByRole("button", { name: "跳过故事" }).tap();
   const node = page.locator(".planet-stop.training");
   await expect(page.locator(".stop-title > .stop-action")).toHaveCount(6);
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   const bounds = async () =>
     node.evaluate((el) => {
       const gem = el.querySelector(".planet-gem")!.getBoundingClientRect();

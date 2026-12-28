@@ -1,3 +1,4 @@
+import { startWithoutAnimations, toggleAnimations } from "./animation-setting";
 import { test, expect } from "@playwright/test";
 
 test("formal cover loads offline and preserves teacher, story and resume navigation", async ({
@@ -165,7 +166,7 @@ test("pilot blinks during idle and restores the original smile for reduced motio
   expect(await blinking()).toBe(false);
   await page.clock.runFor(4500);
   expect(await blinking()).toBe(true);
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect.poll(blinking).toBe(false);
   await expect(page.locator(".pilot-antenna")).toBeHidden();
 });
@@ -212,7 +213,7 @@ test("reduced motion defers the sheet and canvases until motion resumes offline"
   page,
   context,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await startWithoutAnimations(page);
   await page.addInitScript(() => {
     const mark = (key: string) =>
       document.documentElement.setAttribute(key, "yes");
@@ -250,15 +251,15 @@ test("reduced motion defers the sheet and canvases until motion resumes offline"
   await expect(page.locator(".story-stage")).toBeVisible();
   await checkStatic();
   await tap("教师控制");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await toggleAnimations(page);
   await checkStatic();
   await tap("关闭");
   await expect(page.locator(".cover-wave")).toHaveCSS("opacity", "1");
   await expect(root).toHaveAttribute("data-wave-decode", "yes");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect(still).toHaveCSS("opacity", "1");
   await expect(page.locator(".pilot-antenna")).toBeHidden();
   await tap("返回封面");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await toggleAnimations(page);
   await expect(page.locator(".cover-wave")).toHaveCSS("opacity", "1");
 });

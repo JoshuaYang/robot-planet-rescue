@@ -159,8 +159,6 @@
     width: min(45%, 240px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ship-energy-gem {
-    animation: none;
-  }
+:where(html[data-animations="off"]) .ship-energy-gem {
+  animation: none;
 }

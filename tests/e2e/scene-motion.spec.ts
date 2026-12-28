@@ -1,3 +1,4 @@
+import { toggleAnimations } from "./animation-setting";
 import { expect, test } from "@playwright/test";
 
 test("cover motion pauses for the teacher and respects reduced motion across scenes", async ({
@@ -19,7 +20,7 @@ test("cover motion pauses for the teacher and respects reduced motion across sce
   await expect(lamp).toHaveCSS("animation-play-state", "paused");
   await page.getByRole("button", { name: "关闭", exact: true }).tap();
   await expect(pilot).toHaveCSS("animation-play-state", "running");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect(pilot).toHaveCSS("animation-name", "none");
   await expect(trail).toBeHidden();
   await expect(lamp).toBeHidden();
@@ -70,7 +71,7 @@ test("board decorations stop during execution and respect reduced motion", async
           .some((a) => (a as CSSAnimation).animationName?.includes("firefly")),
       ),
   ).toBe(false);
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await tap("重置小布");
   await expect(gem).toHaveCSS("animation-name", "none");
   await page.goto("./?demo=reward");
@@ -123,7 +124,7 @@ test("teacher dialogs enter without blocking confirmation focus or Escape", asyn
   await expect(confirm.getByRole("button", { name: "取消" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(reset).toBeFocused();
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect(panel).toHaveCSS("animation-name", "none");
   await reset.tap();
   await expect(confirm).toHaveCSS("animation-name", "none");
@@ -149,7 +150,7 @@ test("rapid edits keep repeat controls and delete targets fixed", async ({
   await first.tap();
   await expect(buttons).toHaveCount(1);
   expect(await header.boundingBox()).toEqual(before);
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await add.tap();
   await expect(buttons).toHaveCount(2);
   expect(
@@ -192,7 +193,7 @@ test("map effects pause with the teacher and hide for reduced motion", async ({
   }
   await page.getByRole("button", { name: "关闭", exact: true }).tap();
   await expect(gear).toHaveCSS("animation-play-state", "running");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect(sky).toBeHidden();
   await expect(ship).toBeHidden();
   await expect(page.locator(".island-motion:visible")).toHaveCount(0);
@@ -232,7 +233,7 @@ test("training pilot keeps instant headings, resets after impact and respects re
   await tap("重置小布");
   await expect(pilot).toHaveAttribute("data-direction", "east");
   await expect(pose).not.toHaveAttribute("data-turn");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await tap("向右转");
   await expect(pose).toHaveCSS("animation-name", "none");
   await expect(eyes).toBeHidden();
@@ -254,7 +255,7 @@ test("reward reflections follow the two silhouettes and settle on reduced motion
     expect(reflection.mask).toContain(image);
     expect(reflection.name).toContain("reward-glint");
   }
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggleAnimations(page);
   await expect(page.locator(".award .skip")).toHaveCount(0);
   await expect(page.locator(".recap")).toHaveCSS("opacity", "1");
   await expect
@@ -264,4 +265,19 @@ test("reward reflections follow the two silhouettes and settle on reduced motion
         .evaluate((el) => el.getAnimations({ subtree: true }).length),
     )
     .toBe(0);
+});
+
+test("classroom animations default on despite OS settings and remember the teacher choice", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const pilot = page.locator(".pilot-rig");
+  await expect(pilot).toHaveCSS("animation-name", "cover-hover");
+  await expect(page.locator(".cover-wave")).toHaveCSS("opacity", "1");
+  await toggleAnimations(page);
+  await page.reload();
+  await expect(pilot).toHaveCSS("animation-name", "none");
+  await toggleAnimations(page);
+  await expect(pilot).toHaveCSS("animation-name", "cover-hover");
 });

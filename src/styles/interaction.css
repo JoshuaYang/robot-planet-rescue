@@ -1,69 +1,70 @@
 /* Use individual scale so the existing pressed offsets and icon rotations survive. */
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-animations="on"])
   :where(
     button:enabled:not(.teacher-entry, .planet-stop),
     .planet-stop:enabled .stop-title
   ) {
-    transition: scale 145ms cubic-bezier(0.2, 0.85, 0.4, 1.35);
-  }
+  transition: scale 145ms cubic-bezier(0.2, 0.85, 0.4, 1.35);
+}
+:where(html[data-animations="on"])
   :where(
     button:enabled:not(.teacher-entry, .planet-stop):active,
     .planet-stop:enabled:active .stop-title
   ) {
-    scale: 0.975;
-    transition-duration: 75ms;
-    transition-timing-function: ease-out;
+  scale: 0.975;
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
+}
+:where(html[data-animations="on"]) .teacher-panel[open] {
+  animation: panel-in 210ms ease-out;
+}
+:where(html[data-animations="on"]) .teacher-panel[open]::backdrop {
+  animation: shade-in 170ms ease-out;
+}
+:where(html[data-animations="on"]) .teacher-confirm {
+  animation: panel-in 170ms ease-out;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0.45;
+    scale: 0.97;
   }
-
-  .teacher-panel[open] {
-    animation: panel-in 210ms ease-out;
+}
+@keyframes shade-in {
+  from {
+    opacity: 0;
   }
-  .teacher-panel[open]::backdrop {
-    animation: shade-in 170ms ease-out;
-  }
-  .teacher-confirm {
-    animation: panel-in 170ms ease-out;
-  }
-  @keyframes panel-in {
-    from {
-      opacity: 0.45;
-      scale: 0.97;
-    }
-  }
-  @keyframes shade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  .teacher-missions img {
-    transition: translate 160ms ease-out;
-  }
-  @media (hover: hover) {
-    .teacher-missions button:enabled:hover img {
-      translate: 0 -3%;
-    }
-  }
-  .teacher-missions button:focus-visible img {
+}
+:where(html[data-animations="on"]) .teacher-missions img {
+  transition: translate 160ms ease-out;
+}
+@media (hover: hover) {
+  :where(html[data-animations="on"])
+    .teacher-missions
+    button:enabled:hover
+    img {
     translate: 0 -3%;
   }
-
-  .program-list li {
-    transition:
-      border-color 110ms ease-out,
-      box-shadow 110ms ease-out;
-  }
+}
+:where(html[data-animations="on"]) .teacher-missions button:focus-visible img {
+  translate: 0 -3%;
+}
+:where(html[data-animations="on"]) .program-list li {
+  transition:
+    border-color 110ms ease-out,
+    box-shadow 110ms ease-out;
+}
+:where(html[data-animations="on"])
   .program-list
-    li[aria-current="step"]
-    > .instruction-row
-    .instruction-name
-    svg {
-    animation: step-cue 170ms ease-out;
-  }
-  @keyframes step-cue {
-    45% {
-      scale: 1.08;
-    }
+  li[aria-current="step"]
+  > .instruction-row
+  .instruction-name
+  svg {
+  animation: step-cue 170ms ease-out;
+}
+@keyframes step-cue {
+  45% {
+    scale: 1.08;
   }
 }
 
@@ -91,52 +92,50 @@
 .step-light {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .program-slot .instruction-name {
-    position: relative;
-    isolation: isolate;
+:where(html[data-animations="on"]) .program-slot .instruction-name {
+  position: relative;
+  isolation: isolate;
+}
+:where(html[data-animations="on"]) .program-slot .step-light {
+  z-index: -1;
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: 0.65cqw;
+  pointer-events: none;
+  background: linear-gradient(
+      110deg,
+      transparent 38%,
+      #fff9 49%,
+      transparent 60%
+    )
+    105% 0 / 280% 100% no-repeat;
+  animation: step-light-pass 380ms ease-out both;
+}
+:where(html[data-animations="on"]) .program-slot [data-warning] .step-light {
+  background: linear-gradient(90deg, #ff902dbb, #ffb53899 68%, transparent);
+  animation: step-warning 460ms ease-out both;
+}
+@keyframes step-light-pass {
+  to {
+    background-position: -5% 0;
   }
-  .program-slot .step-light {
-    z-index: -1;
-    display: block;
-    position: absolute;
-    inset: 0;
-    border-radius: 0.65cqw;
-    pointer-events: none;
-    background: linear-gradient(
-        110deg,
-        transparent 38%,
-        #fff9 49%,
-        transparent 60%
-      )
-      105% 0 / 280% 100% no-repeat;
-    animation: step-light-pass 380ms ease-out both;
+}
+@keyframes step-warning {
+  0%,
+  100% {
+    opacity: 0;
   }
-  .program-slot [data-warning] .step-light {
-    background: linear-gradient(90deg, #ff902dbb, #ffb53899 68%, transparent);
-    animation: step-warning 460ms ease-out both;
+  30%,
+  55% {
+    opacity: 1;
   }
-  @keyframes step-light-pass {
-    to {
-      background-position: -5% 0;
-    }
-  }
-  @keyframes step-warning {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    30%,
-    55% {
-      opacity: 1;
-    }
-  }
-  .branch-summary [data-executing] {
-    animation: branch-confirm 360ms ease-out;
-  }
-  @keyframes branch-confirm {
-    40% {
-      filter: brightness(1.25);
-    }
+}
+:where(html[data-animations="on"]) .branch-summary [data-executing] {
+  animation: branch-confirm 360ms ease-out;
+}
+@keyframes branch-confirm {
+  40% {
+    filter: brightness(1.25);
   }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { animationsEnabled } from "../services/animationPreference";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { playEffect } from "../services/audio";
 import { assetUrl } from "../resources/catalog";
@@ -10,7 +11,6 @@ const antenna = ref<HTMLCanvasElement>();
 const eyes = ref<HTMLCanvasElement>();
 const idle = ref(false);
 const ready = ref(false);
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let timer = 0;
 let frame = 1;
 let remaining = 375;
@@ -28,7 +28,7 @@ function scheduleBlink(mode: "idle" | "double" | "look" = "idle") {
   const ctx = eyes.value?.getContext("2d");
   if (!ctx) return;
   ctx.clearRect(0, 0, 460, 180);
-  if (motion.matches || props.paused || document.hidden) return;
+  if (!animationsEnabled.value || props.paused || document.hidden) return;
 
   const looking = mode === "look";
   const frames = looking ? [0.3, 0.7, 1, 0.7, 0.3] : [0.53, 0, 0.22, 0.75, 1];
@@ -78,7 +78,13 @@ function clearIdle() {
 function scheduleIdle() {
   clearIdle();
   if (props.story) return;
-  if (!idle.value || motion.matches || props.paused || document.hidden) return;
+  if (
+    !idle.value ||
+    !animationsEnabled.value ||
+    props.paused ||
+    document.hidden
+  )
+    return;
   lookTimer = window.setTimeout(
     () => {
       if (
@@ -111,7 +117,7 @@ function greet() {
   )
     return;
   cooldown = now + 1300;
-  if (!idle.value || motion.matches) {
+  if (!idle.value || !animationsEnabled.value) {
     playEffect("unlock", 1.2);
     return;
   }
@@ -127,8 +133,9 @@ function greet() {
     advance();
   }
 }
+watch(animationsEnabled, syncMotion);
 function syncMotion() {
-  if (motion.matches) {
+  if (!animationsEnabled.value) {
     action.value = undefined;
     idle.value = false;
     if (sheet) {
@@ -178,7 +185,7 @@ function sync() {
     timer = 0;
     remaining = Math.max(0, deadline - performance.now());
   }
-  if (motion.matches) {
+  if (!animationsEnabled.value) {
     ready.value = false;
     frame = 1;
     remaining = 375;
@@ -197,7 +204,6 @@ onMounted(() => {
     window.addEventListener("pointerdown", scheduleIdle, true);
     window.addEventListener("keydown", scheduleIdle, true);
   }
-  motion.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
 });
@@ -210,7 +216,12 @@ async function loadMotion() {
   try {
     // Give the visible pilot priority over the offscreen animation sheet.
     await still.decode();
-    if (!surface.value || motion.matches || props.paused || document.hidden)
+    if (
+      !surface.value ||
+      !animationsEnabled.value ||
+      props.paused ||
+      document.hidden
+    )
       return;
     image.fetchPriority = "low";
     image.src = assetUrl("course-cover/v2/wave-frames.webp");
@@ -220,7 +231,7 @@ async function loadMotion() {
   } finally {
     loading = false;
   }
-  if (!surface.value || motion.matches) return;
+  if (!surface.value || !animationsEnabled.value) return;
   surface.value.getContext("2d")?.drawImage(still, 0, 0);
   // Split only across the straight shaft, with a small overlap at its base.
   const tip = antenna.value?.getContext("2d");
@@ -236,7 +247,6 @@ onBeforeUnmount(() => {
   clearIdle();
   window.removeEventListener("pointerdown", scheduleIdle, true);
   window.removeEventListener("keydown", scheduleIdle, true);
-  motion.removeEventListener("change", syncMotion);
   document.removeEventListener("visibilitychange", syncMotion);
 });
 </script>

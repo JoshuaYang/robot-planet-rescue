@@ -1,3 +1,4 @@
+import { startWithoutAnimations } from "./animation-setting";
 import { test, expect } from "@playwright/test";
 const reviews = [
   ["指令", "command", "给机器人清楚、准确的命令。"],
@@ -75,7 +76,7 @@ test("the 720p photo stage fits, supports reduced motion and keeps controls usab
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await startWithoutAnimations(page);
   await page.goto("./?demo=celebration");
   const stage = page.locator(".victory");
   await expect(

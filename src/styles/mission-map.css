@@ -291,97 +291,102 @@
     gap: 0.3em;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mission-stage * {
-    animation: none !important;
+:where(html[data-animations="off"]) .mission-stage * {
+  animation: none !important;
+}
+
+/* The first pass follows the real route, including the longer fourth arc. */
+
+:where(html[data-animations="on"]) .planet-routes .unlock-trail {
+  stroke: #fffde5;
+  stroke-width: 5;
+  stroke-dasharray: 10 110;
+  animation: route-arrival 0.78s 0.28s ease-in-out;
+}
+
+@keyframes route-arrival {
+  from {
+    stroke-dashoffset: 10;
+    opacity: 0;
+  }
+  18%,
+  78% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* The first pass follows the real route, including the longer fourth arc. */
-  .planet-routes .unlock-trail {
-    stroke: #fffde5;
-    stroke-width: 5;
-    stroke-dasharray: 10 110;
-    animation: route-arrival 0.78s 0.28s ease-in-out;
+:where(html[data-animations="on"]) .planet-stop.arriving .stop-title {
+  animation: unlock-pop 0.5s 0.94s ease-out;
+}
+
+@keyframes unlock-pop {
+  0%,
+  100% {
+    scale: 1;
   }
-  @keyframes route-arrival {
-    from {
-      stroke-dashoffset: 10;
-      opacity: 0;
-    }
-    18%,
-    78% {
-      opacity: 1;
-    }
-    to {
-      stroke-dashoffset: -100;
-      opacity: 0;
-    }
+  40% {
+    scale: 1.085;
   }
-  .planet-stop.arriving .stop-title {
-    animation: unlock-pop 0.5s 0.94s ease-out;
+  75% {
+    scale: 0.99;
   }
-  @keyframes unlock-pop {
-    0%,
-    100% {
-      scale: 1;
-    }
-    40% {
-      scale: 1.085;
-    }
-    75% {
-      scale: 0.99;
-    }
+}
+
+:where(html[data-animations="on"]) .mission-stage .current .stop-title::before {
+  content: "";
+  position: absolute;
+  inset: -0.16cqw;
+  border-radius: inherit;
+  border: 0.12cqw solid #fff8aa;
+  box-shadow: 0 0 1.1cqw 0.18cqw #ffe94d;
+  pointer-events: none;
+  animation: route-beacon 3.6s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"]) .planet-gem.earned {
+  animation: map-shimmer 8s ease-in-out var(--delay) infinite;
+}
+
+:where(html[data-animations="on"]) .planet-gem.earned.fresh {
+  animation:
+    map-arrival 0.85s ease-out,
+    map-shimmer 8s ease-in-out var(--delay) infinite;
+}
+
+@keyframes route-beacon {
+  0%,
+  100% {
+    opacity: 0;
   }
-  .mission-stage .current .stop-title::before {
-    content: "";
-    position: absolute;
-    inset: -0.16cqw;
-    border-radius: inherit;
-    border: 0.12cqw solid #fff8aa;
-    box-shadow: 0 0 1.1cqw 0.18cqw #ffe94d;
-    pointer-events: none;
-    animation: route-beacon 3.6s ease-in-out infinite;
+  50% {
+    scale: 1.035;
+    opacity: 0.85;
   }
-  .planet-gem.earned {
-    animation: map-shimmer 8s ease-in-out var(--delay) infinite;
+}
+
+@keyframes map-shimmer {
+  0%,
+  84%,
+  100% {
+    filter: drop-shadow(0 0 0.35cqw white) drop-shadow(0 0.2cqw 0.2cqw #00294c);
   }
-  .planet-gem.earned.fresh {
-    animation:
-      map-arrival 0.85s ease-out,
-      map-shimmer 8s ease-in-out var(--delay) infinite;
+  92% {
+    filter: drop-shadow(0 0 0.65cqw #fffba9)
+      drop-shadow(0 0.2cqw 0.2cqw #00294c) brightness(1.25);
   }
-  @keyframes route-beacon {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    50% {
-      scale: 1.035;
-      opacity: 0.85;
-    }
+}
+
+@keyframes map-arrival {
+  from {
+    opacity: 0.3;
+    scale: 0.7;
   }
-  @keyframes map-shimmer {
-    0%,
-    84%,
-    100% {
-      filter: drop-shadow(0 0 0.35cqw white)
-        drop-shadow(0 0.2cqw 0.2cqw #00294c);
-    }
-    92% {
-      filter: drop-shadow(0 0 0.65cqw #fffba9)
-        drop-shadow(0 0.2cqw 0.2cqw #00294c) brightness(1.25);
-    }
-  }
-  @keyframes map-arrival {
-    from {
-      opacity: 0.3;
-      scale: 0.7;
-    }
-    55% {
-      scale: 1.17;
-    }
+  55% {
+    scale: 1.17;
   }
 }
 
@@ -392,65 +397,63 @@
   pointer-events: none;
   z-index: -1;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .map-space {
-    display: block;
+:where(html[data-animations="on"]) .map-space {
+  display: block;
+}
+:where(html[data-animations="on"]) .map-space svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #89ffff;
+  stroke-width: 12;
+  filter: blur(0.95cqw);
+  animation: horizon-pulse 7.6s ease-in-out infinite alternate;
+}
+@keyframes horizon-pulse {
+  from {
+    opacity: 0.08;
   }
-  .map-space svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: #89ffff;
-    stroke-width: 12;
-    filter: blur(0.95cqw);
-    animation: horizon-pulse 7.6s ease-in-out infinite alternate;
+  to {
+    opacity: 0.65;
   }
-  @keyframes horizon-pulse {
-    from {
-      opacity: 0.08;
-    }
-    to {
-      opacity: 0.65;
-    }
+}
+/* Two narrow passes in the sky above the open routes. */
+:where(html[data-animations="on"]) .map-space .sky-trail {
+  left: 72%;
+  top: 11%;
+  width: 6cqw;
+  animation: map-meteor 34s linear 4s infinite;
+}
+:where(html[data-animations="on"]) .map-space .sky-trail:last-child {
+  left: 37%;
+  top: 12%;
+  animation-delay: 20s;
+}
+@keyframes map-meteor {
+  0% {
+    opacity: 0;
+    transform: translateX(1cqw);
   }
-  /* Two narrow passes in the sky above the open routes. */
-  .map-space .sky-trail {
-    left: 72%;
-    top: 11%;
-    width: 6cqw;
-    animation: map-meteor 34s linear 4s infinite;
+  1%,
+  2% {
+    opacity: 0.76;
   }
-  .map-space .sky-trail:last-child {
-    left: 37%;
-    top: 12%;;
-    animation-delay: 20s;
+  3.5%,
+  100% {
+    opacity: 0;
+    transform: translateX(-9cqw);
   }
-  @keyframes map-meteor {
-    0% {
-      opacity: 0;
-      transform: translateX(1cqw);
-    }
-    1%,
-    2% {
-      opacity: 0.76;
-    }
-    3.5%,
-    100% {
-      opacity: 0;
-      transform: translateX(-9cqw);
-    }
-  }
-  .parked-ship .ship-lights {
-    opacity: 0.72;
-  }
-  .parked-ship .ship-lights::before,
-  .parked-ship .ship-lights::after {
-    height: 12%;
-    animation-duration: 3.7s;
-  }
-  .parked-ship .ship-led {
-    animation-duration: 5.2s;
-  }
+}
+:where(html[data-animations="on"]) .parked-ship .ship-lights {
+  opacity: 0.72;
+}
+:where(html[data-animations="on"]) .parked-ship .ship-lights::before,
+:where(html[data-animations="on"]) .parked-ship .ship-lights::after {
+  height: 12%;
+  animation-duration: 3.7s;
+}
+:where(html[data-animations="on"]) .parked-ship .ship-led {
+  animation-duration: 5.2s;
 }

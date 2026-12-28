@@ -190,146 +190,150 @@
     filter: drop-shadow(0 0 0.68cqw #ffe752ad);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .rescue-cover button.rescue-start,
-  .rescue-gems img {
-    animation: none;
+:where(html[data-animations="off"]) .rescue-cover button.rescue-start,
+:where(html[data-animations="off"]) .rescue-gems img {
+  animation: none;
+}
+
+:where(html[data-animations="on"]) .cover-stars {
+  inset: 0;
+  pointer-events: none;
+}
+
+:where(html[data-animations="on"]) .cover-stars i {
+  position: absolute;
+  width: 0.9cqw;
+  aspect-ratio: 1;
+  background: #edffff;
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+  animation: cover-twinkle 5.7s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"]) .cover-stars i:nth-child(1) {
+  left: 7%;
+  top: 18%;
+}
+
+:where(html[data-animations="on"]) .cover-stars i:nth-child(2) {
+  left: 36%;
+  top: 6%;
+  animation-delay: -2s;
+}
+
+:where(html[data-animations="on"]) .cover-stars i:nth-child(3) {
+  left: 54%;
+  top: 26%;
+  animation-delay: -4s;
+}
+
+:where(html[data-animations="on"]) .cover-stars i:nth-child(4) {
+  left: 77%;
+  top: 9%;
+  animation-delay: -1s;
+}
+
+:where(html[data-animations="on"]) .cover-stars i:nth-child(5) {
+  left: 91%;
+  top: 37%;
+  animation-delay: -3s;
+}
+
+:where(html[data-animations="on"]) .pilot-rig {
+  animation: cover-hover 4.2s ease-in-out infinite;
+  --rise: -0.4cqw;
+  --lean: 0.55deg;
+  transform-origin: 50% 80%;
+}
+
+:where(html[data-animations="on"]) .pilot-idle :is(.rescue-bobo, .cover-wave) {
+  clip-path: inset(calc(20400% / 1254) 0 0);
+}
+
+:where(html[data-animations="on"]) .pilot-idle .pilot-antenna {
+  display: block;
+  animation: antenna-sway 4.2s 0.18s ease-in-out infinite;
+}
+
+@keyframes antenna-sway {
+  28% {
+    rotate: 3deg;
+  }
+  76% {
+    rotate: -2.6deg;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cover-stars {
-    inset: 0;
-    pointer-events: none;
+:where(html[data-animations="on"]) .rescue-ship {
+  animation: cover-hover 6.2s ease-in-out infinite;
+  --rise: -0.7cqw;
+}
+
+:where(html[data-animations="on"]) .rescue-cover::before {
+  background: radial-gradient(ellipse, #94ffff, #23dfff80 32%, transparent 70%);
+  animation: engine-glow 6.2s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"]) .rescue-cover .rescue-start {
+  overflow: hidden;
+}
+
+:where(html[data-animations="on"]) .rescue-start::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  background: linear-gradient(105deg, transparent 10%, #fff7, transparent 90%);
+  pointer-events: none;
+  animation: cover-sheen 8s ease-in-out infinite;
+}
+
+@keyframes cover-sheen {
+  0%,
+  85% {
+    translate: -110% 0;
   }
-  .cover-stars i {
-    position: absolute;
-    width: 0.9cqw;
-    aspect-ratio: 1;
-    background: #edffff;
-    clip-path: polygon(
-      50% 0,
-      60% 40%,
-      100% 50%,
-      60% 60%,
-      50% 100%,
-      40% 60%,
-      0 50%,
-      40% 40%
-    );
-    animation: cover-twinkle 5.7s ease-in-out infinite;
+  100% {
+    translate: 410% 0;
   }
-  .cover-stars i:nth-child(1) {
-    left: 7%;
-    top: 18%;
+}
+
+@keyframes cover-hover {
+  50% {
+    translate: 0 var(--rise);
+    rotate: var(--lean, 0deg);
   }
-  .cover-stars i:nth-child(2) {
-    left: 36%;
-    top: 6%;
-    animation-delay: -2s;
+}
+
+@keyframes engine-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    scale: 0.8;
   }
-  .cover-stars i:nth-child(3) {
-    left: 54%;
-    top: 26%;
-    animation-delay: -4s;
+  50% {
+    opacity: 0.92;
   }
-  .cover-stars i:nth-child(4) {
-    left: 77%;
-    top: 9%;
-    animation-delay: -1s;
+}
+
+@keyframes cover-twinkle {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+    scale: 0.35;
   }
-  .cover-stars i:nth-child(5) {
-    left: 91%;
-    top: 37%;
-    animation-delay: -3s;
-  }
-  .pilot-rig {
-    animation: cover-hover 4.2s ease-in-out infinite;
-    --rise: -0.4cqw;
-    --lean: 0.55deg;
-    transform-origin: 50% 80%;
-  }
-  .pilot-idle :is(.rescue-bobo, .cover-wave) {
-    clip-path: inset(calc(20400% / 1254) 0 0);
-  }
-  .pilot-idle .pilot-antenna {
-    display: block;
-    animation: antenna-sway 4.2s 0.18s ease-in-out infinite;
-  }
-  @keyframes antenna-sway {
-    28% {
-      rotate: 3deg;
-    }
-    76% {
-      rotate: -2.6deg;
-    }
-  }
-  .rescue-ship {
-    animation: cover-hover 6.2s ease-in-out infinite;
-    --rise: -0.7cqw;
-  }
-  .rescue-cover::before {
-    background: radial-gradient(
-      ellipse,
-      #94ffff,
-      #23dfff80 32%,
-      transparent 70%
-    );
-    animation: engine-glow 6.2s ease-in-out infinite;
-  }
-  .rescue-cover .rescue-start {
-    overflow: hidden;
-  }
-  .rescue-start::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 25%;
-    background: linear-gradient(
-      105deg,
-      transparent 10%,
-      #fff7,
-      transparent 90%
-    );
-    pointer-events: none;
-    animation: cover-sheen 8s ease-in-out infinite;
-  }
-  @keyframes cover-sheen {
-    0%,
-    85% {
-      translate: -110% 0;
-    }
-    100% {
-      translate: 410% 0;
-    }
-  }
-  @keyframes cover-hover {
-    50% {
-      translate: 0 var(--rise);
-      rotate: var(--lean, 0deg);
-    }
-  }
-  @keyframes engine-glow {
-    0%,
-    100% {
-      opacity: 0.4;
-      scale: 0.8;
-    }
-    50% {
-      opacity: 0.92;
-    }
-  }
-  @keyframes cover-twinkle {
-    0%,
-    40%,
-    100% {
-      opacity: 0;
-      scale: 0.35;
-    }
-    20% {
-      opacity: 1;
-      scale: 1.2;
-    }
+  20% {
+    opacity: 1;
+    scale: 1.2;
   }
 }
 
@@ -343,180 +347,178 @@
 .sky-trail {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ship-lights {
-    display: block;
-    position: absolute;
-    inset: 0;
-  }
-  /* Both nozzles and the three lamps follow the same square as the ship. */
-  .ship-lights::before,
-  .ship-lights::after {
-    content: "";
-    position: absolute;
-    top: 79%;
-    left: 8.7%;
-    width: 10%;
-    height: 16%;
-    background:
-      radial-gradient(
-        ellipse 34% 11% at 50% 15%,
-        white,
-        #75ffff 55%,
-        transparent
-      ),
-      radial-gradient(
-        ellipse 47% 80% at 50% 18%,
-        #7effff,
-        #00caff88 44%,
-        transparent
-      );
-    transform-origin: 50% 15%;
-    animation: nozzle-idle 2.8s ease-in-out infinite;
-  }
-  .ship-lights::after {
-    left: 81.2%;
-    animation-delay: -0.18s;
-  }
-  @keyframes nozzle-idle {
-    0%,
-    100% {
-      opacity: 0.43;
-      scale: 1 0.62;
-    }
-    42% {
-      opacity: 0.9;
-      scale: 1 1;
-    }
-    63% {
-      opacity: 0.67;
-      scale: 1 0.79;
-    }
-    76% {
-      opacity: 0.77;
-      scale: 1 0.86;
-    }
-  }
-  .ship-led {
-    position: absolute;
-    top: 72%;
-    left: 43.6%;
-    width: 3.7%;
-    height: 1.8%;
-    background: white;
-    border-radius: 1cqw;
-    box-shadow: 0 0 0.46cqw #59ffff;
-    opacity: 0;
-    animation: led-pulse 3.8s ease-in-out infinite;
-  }
-  .ship-led:nth-of-type(2) {
-    left: 48.1%;
-    animation-delay: 0.32s;
-  }
-  .ship-led:nth-of-type(3) {
-    left: 52.7%;
-    animation-delay: 0.64s;
-  }
-  @keyframes led-pulse {
-    12% {
-      opacity: 0.95;
-    }
-    24%,
-    100% {
-      opacity: 0;
-    }
-  }
-  .canopy-glint {
-    position: absolute;
-    left: 28%;
-    top: 21.7%;
-    width: 44%;
-    height: 21%;
-    border-radius: 50% 50% 35% 35% / 90% 90% 10% 10%;
-    overflow: hidden;
-  }
-  .canopy-glint::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      116deg,
-      transparent 35%,
-      #fff6 46%,
-      transparent 47% 49%,
-      #dfffff47 50%,
-      transparent 61%
+:where(html[data-animations="on"]) .ship-lights {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+/* Both nozzles and the three lamps follow the same square as the ship. */
+:where(html[data-animations="on"]) .ship-lights::before,
+:where(html[data-animations="on"]) .ship-lights::after {
+  content: "";
+  position: absolute;
+  top: 79%;
+  left: 8.7%;
+  width: 10%;
+  height: 16%;
+  background:
+    radial-gradient(
+      ellipse 34% 11% at 50% 15%,
+      white,
+      #75ffff 55%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 47% 80% at 50% 18%,
+      #7effff,
+      #00caff88 44%,
+      transparent
     );
-    animation: glass-pass 10s ease-in-out infinite;
+  transform-origin: 50% 15%;
+  animation: nozzle-idle 2.8s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .ship-lights::after {
+  left: 81.2%;
+  animation-delay: -0.18s;
+}
+@keyframes nozzle-idle {
+  0%,
+  100% {
+    opacity: 0.43;
+    scale: 1 0.62;
   }
-  @keyframes glass-pass {
-    0%,
-    52% {
-      translate: -100%;
-    }
-    69%,
-    100% {
-      translate: 100%;
-    }
+  42% {
+    opacity: 0.9;
+    scale: 1 1;
   }
-  .cover-stars::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at 72.65% 76%,
-      transparent 29.7cqw,
-      #65faff88 31.5cqw,
-      transparent 33.7cqw
-    );
-    mask-image: radial-gradient(ellipse 33% 36% at 67% 26%, black, transparent);
-    animation: planet-glow 8s ease-in-out infinite alternate;
+  63% {
+    opacity: 0.67;
+    scale: 1 0.79;
   }
-  @keyframes planet-glow {
-    from {
-      opacity: 0.16;
-    }
-    to {
-      opacity: 0.92;
-    }
+  76% {
+    opacity: 0.77;
+    scale: 1 0.86;
   }
-  .sky-trail {
-    display: block;
-    position: absolute;
-    top: -1.5cqw;
-    width: 10cqw;
-    height: 0.13cqw;
-    background: linear-gradient(90deg, #fff, #a5f6ff96 24%, transparent);
-    rotate: -24deg;
+}
+:where(html[data-animations="on"]) .ship-led {
+  position: absolute;
+  top: 72%;
+  left: 43.6%;
+  width: 3.7%;
+  height: 1.8%;
+  background: white;
+  border-radius: 1cqw;
+  box-shadow: 0 0 0.46cqw #59ffff;
+  opacity: 0;
+  animation: led-pulse 3.8s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .ship-led:nth-of-type(2) {
+  left: 48.1%;
+  animation-delay: 0.32s;
+}
+:where(html[data-animations="on"]) .ship-led:nth-of-type(3) {
+  left: 52.7%;
+  animation-delay: 0.64s;
+}
+@keyframes led-pulse {
+  12% {
+    opacity: 0.95;
+  }
+  24%,
+  100% {
     opacity: 0;
-    filter: drop-shadow(0 0 0.18cqw #65ecff);
-    animation: meteor-pass 1s linear;
   }
-  .sky-trail::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    translate: -50% -50%;
-    width: 0.42cqw;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 0.5cqw #d8ffff;
+}
+:where(html[data-animations="on"]) .canopy-glint {
+  position: absolute;
+  left: 28%;
+  top: 21.7%;
+  width: 44%;
+  height: 21%;
+  border-radius: 50% 50% 35% 35% / 90% 90% 10% 10%;
+  overflow: hidden;
+}
+:where(html[data-animations="on"]) .canopy-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    116deg,
+    transparent 35%,
+    #fff6 46%,
+    transparent 47% 49%,
+    #dfffff47 50%,
+    transparent 61%
+  );
+  animation: glass-pass 10s ease-in-out infinite;
+}
+@keyframes glass-pass {
+  0%,
+  52% {
+    translate: -100%;
   }
-  @keyframes meteor-pass {
-    from {
-      transform: translateX(1cqw);
-      opacity: 0;
-    }
-    25%,
-    55% {
-      opacity: 0.95;
-    }
-    to {
-      transform: translateX(-11cqw);
-      opacity: 0;
-    }
+  69%,
+  100% {
+    translate: 100%;
+  }
+}
+:where(html[data-animations="on"]) .cover-stars::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 72.65% 76%,
+    transparent 29.7cqw,
+    #65faff88 31.5cqw,
+    transparent 33.7cqw
+  );
+  mask-image: radial-gradient(ellipse 33% 36% at 67% 26%, black, transparent);
+  animation: planet-glow 8s ease-in-out infinite alternate;
+}
+@keyframes planet-glow {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+:where(html[data-animations="on"]) .sky-trail {
+  display: block;
+  position: absolute;
+  top: -1.5cqw;
+  width: 10cqw;
+  height: 0.13cqw;
+  background: linear-gradient(90deg, #fff, #a5f6ff96 24%, transparent);
+  rotate: -24deg;
+  opacity: 0;
+  filter: drop-shadow(0 0 0.18cqw #65ecff);
+  animation: meteor-pass 1s linear;
+}
+:where(html[data-animations="on"]) .sky-trail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: -50% -50%;
+  width: 0.42cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0.5cqw #d8ffff;
+}
+@keyframes meteor-pass {
+  from {
+    transform: translateX(1cqw);
+    opacity: 0;
+  }
+  25%,
+  55% {
+    opacity: 0.95;
+  }
+  to {
+    transform: translateX(-11cqw);
+    opacity: 0;
   }
 }
 
@@ -525,82 +527,80 @@
   outline-offset: 0.15cqw;
   border-radius: 35%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pilot-rig[data-action] {
-    animation:
-      cover-hover 4.2s ease-in-out infinite,
-      var(--response) var(--duration) ease-in-out;
+:where(html[data-animations="on"]) .pilot-rig[data-action] {
+  animation:
+    cover-hover 4.2s ease-in-out infinite,
+    var(--response) var(--duration) ease-in-out;
+}
+:where(html[data-animations="on"]) .pilot-rig[data-action="look"] {
+  --response: pilot-look;
+  --duration: 1.05s;
+}
+:where(html[data-animations="on"]) .pilot-rig[data-action="jump"] {
+  --response: pilot-jump;
+  --duration: 0.88s;
+}
+:where(html[data-animations="on"]) .pilot-rig[data-action="glow"] {
+  --response: pilot-spark;
+  --duration: 0.85s;
+}
+:where(html[data-animations="on"]) .pilot-rig[data-action="glow"]::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  top: -2.5%;
+  width: 25%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    #edffff 1%,
+    #66ffffbd 18%,
+    #30ddff5e 37%,
+    transparent 68%
+  );
+  animation: pilot-halo 0.85s ease-in-out both;
+}
+@keyframes pilot-look {
+  20%,
+  78% {
+    transform: translateX(-1.2%) rotate(-3deg);
   }
-  .pilot-rig[data-action="look"] {
-    --response: pilot-look;
-    --duration: 1.05s;
+}
+@keyframes pilot-jump {
+  15% {
+    transform: translateY(1.3%);
+    animation-timing-function: ease-out;
   }
-  .pilot-rig[data-action="jump"] {
-    --response: pilot-jump;
-    --duration: 0.88s;
+  46% {
+    transform: translateY(-9%) rotate(2deg);
+    animation-timing-function: ease-in;
   }
-  .pilot-rig[data-action="glow"] {
-    --response: pilot-spark;
-    --duration: 0.85s;
+  76% {
+    transform: translateY(1.1%);
   }
-  .pilot-rig[data-action="glow"]::after {
-    content: "";
-    position: absolute;
-    left: 26%;
-    top: -2.5%;
-    width: 25%;
-    aspect-ratio: 1;
-    background: radial-gradient(
-      circle,
-      #edffff 1%,
-      #66ffffbd 18%,
-      #30ddff5e 37%,
-      transparent 68%
-    );
-    animation: pilot-halo 0.85s ease-in-out both;
+  89% {
+    transform: translateY(-0.6%);
   }
-  @keyframes pilot-look {
-    20%,
-    78% {
-      transform: translateX(-1.2%) rotate(-3deg);
-    }
+}
+@keyframes pilot-spark {
+  35% {
+    transform: rotate(1.5deg);
   }
-  @keyframes pilot-jump {
-    15% {
-      transform: translateY(1.3%);
-      animation-timing-function: ease-out;
-    }
-    46% {
-      transform: translateY(-9%) rotate(2deg);
-      animation-timing-function: ease-in;
-    }
-    76% {
-      transform: translateY(1.1%);
-    }
-    89% {
-      transform: translateY(-0.6%);
-    }
+}
+@keyframes pilot-halo {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.65;
   }
-  @keyframes pilot-spark {
-    35% {
-      transform: rotate(1.5deg);
-    }
+  32% {
+    opacity: 1;
+    scale: 1.1;
   }
-  @keyframes pilot-halo {
-    0%,
-    100% {
-      opacity: 0;
-      scale: 0.65;
-    }
-    32% {
-      opacity: 1;
-      scale: 1.1;
-    }
-    55% {
-      opacity: 0.5;
-    }
-    70% {
-      opacity: 0.9;
-    }
+  55% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.9;
   }
 }

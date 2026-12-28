@@ -217,43 +217,41 @@
 .award-lamp {
   filter: drop-shadow(0 0 3px cyan);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .award.playing .cheer-shadow {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: cheer-shadow 0.69s 0.52s ease-in-out;
+:where(html[data-animations="on"]) .award.playing .cheer-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cheer-shadow 0.69s 0.52s ease-in-out;
+}
+@keyframes cheer-shadow {
+  43% {
+    scale: 0.73;
+    opacity: 0.38;
   }
-  @keyframes cheer-shadow {
-    43% {
-      scale: 0.73;
-      opacity: 0.38;
-    }
-    73% {
-      scale: 1.04;
-    }
+  73% {
+    scale: 1.04;
   }
-  .award .reward-rays {
-    transform-origin: 315px 164px;
-    animation: reward-turn 80s linear infinite;
+}
+:where(html[data-animations="on"]) .award .reward-rays {
+  transform-origin: 315px 164px;
+  animation: reward-turn 80s linear infinite;
+}
+:where(html[data-animations="on"]) .award .reward-star {
+  animation: reward-star 3.6s ease-in-out var(--delay, 0s) infinite;
+}
+:where(html[data-animations="on"]) .reward-star + .reward-star {
+  --delay: -1.2s;
+}
+:where(html[data-animations="on"]) .reward-star + .reward-star + .reward-star {
+  --delay: -2.4s;
+}
+@keyframes reward-turn {
+  to {
+    rotate: 1turn;
   }
-  .award .reward-star {
-    animation: reward-star 3.6s ease-in-out var(--delay, 0s) infinite;
-  }
-  .reward-star + .reward-star {
-    --delay: -1.2s;
-  }
-  .reward-star + .reward-star + .reward-star {
-    --delay: -2.4s;
-  }
-  @keyframes reward-turn {
-    to {
-      rotate: 1turn;
-    }
-  }
-  @keyframes reward-star {
-    50% {
-      opacity: 0.3;
-    }
+}
+@keyframes reward-star {
+  50% {
+    opacity: 0.3;
   }
 }
 </style>

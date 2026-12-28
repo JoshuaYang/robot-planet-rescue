@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
-import { computed, onMounted, onBeforeUnmount, ref } from "vue";
+import { computed, watch, onMounted, onBeforeUnmount, ref } from "vue";
 import { gsap } from "gsap";
 import type { GameProgress, LevelId } from "../domain/model";
 import type { Flight } from "../domain/flight";
@@ -42,6 +43,9 @@ function settle() {
   settled.value = true;
   entrance?.progress(1);
 }
+watch(animationsEnabled, (enabled) => {
+  if (!enabled) settle();
+});
 function toggle(id: LevelId) {
   playEffect("medal");
   settle();
@@ -49,7 +53,7 @@ function toggle(id: LevelId) {
 }
 onMounted(() => {
   playEffect("victory");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!animationsEnabled.value) return;
   const find = gsap.utils.selector(stage.value!);
   entrance = gsap
     .timeline({ defaults: { duration: 0.45, ease: "back.out(1.45)" } })

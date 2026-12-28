@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { gsap } from "gsap";
@@ -36,7 +37,6 @@ const countdown = ref(5);
 const skipEnabled = ref(false);
 const stage = ref<HTMLElement>();
 const rocket = ref<HTMLElement>();
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const names = {
   command: "指令",
   sequence: "顺序",
@@ -112,7 +112,7 @@ function charge() {
     const targetX = (100 * slot.center[0]!) / placement.canvas[0]!;
     const targetY = (100 * slot.center[1]!) / placement.canvas[1]!;
     const size = (100 * slot.displaySize[0]!) / placement.canvas[0]!;
-    if (reduced.matches) timeline.to({}, { duration: 0.16 });
+    if (!animationsEnabled.value) timeline.to({}, { duration: 0.16 });
     else
       timeline
         .set(sprite, {
@@ -187,8 +187,8 @@ watch(
       playEffect("liftoff");
       timeline
         .to(rocket.value!, {
-          yPercent: reduced.matches ? 0 : -155,
-          opacity: reduced.matches ? 0 : 1,
+          yPercent: !animationsEnabled.value ? 0 : -155,
+          opacity: !animationsEnabled.value ? 0 : 1,
           duration: 2.25,
           ease: "power2.in",
         })

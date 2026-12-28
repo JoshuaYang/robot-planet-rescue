@@ -1,6 +1,8 @@
 <script setup lang="ts">
 defineProps<{ name: string }>();
 const paths: Record<string, string> = {
+  motion: "M3 7h5M1.8 12H7M3 17h5M12 5l10 7-10 7z",
+  motionOff: "M3 7h2M2 12h5M3 17h5M12 5l10 7-2 1.4M12 15v4l2.3-1.6M3 3l18 18",
   speaker: "M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 5q6 7 0 14",
   muted: "M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6",
   settings:

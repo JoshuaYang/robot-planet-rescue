@@ -1,6 +1,7 @@
+import { animationsEnabled } from "../../services/animationPreference";
 // Keep row geometry stable for scroll alignment and rapid taps on delete.
 export function animateProgramEdit(list: HTMLElement, removedAt?: number) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!animationsEnabled.value) return;
   const names = Array.from(
     list.querySelectorAll<HTMLElement>(
       ".instruction-row:has(> .danger-action) .instruction-name",

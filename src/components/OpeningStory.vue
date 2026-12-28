@@ -384,197 +384,195 @@ strong {
   flex: none;
   padding-inline: 0.45cqw;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .actor,
-  .story-stage .story-wave {
-    animation:
-      story-hop 0.55s ease-out,
-      story-idle 4.5s 0.55s ease-in-out infinite;
-    --lift: -0.65cqw;
+:where(html[data-animations="on"]) .actor,
+:where(html[data-animations="on"]) .story-stage .story-wave {
+  animation:
+    story-hop 0.55s ease-out,
+    story-idle 4.5s 0.55s ease-in-out infinite;
+  --lift: -0.65cqw;
+}
+:where(html[data-animations="on"]) [data-slide="1"] .actor {
+  --lift: -1.5cqw;
+  animation:
+    story-hop 0.48s ease-out,
+    recoil 0.7s ease-out,
+    story-idle 3.6s 0.7s ease-in-out infinite;
+}
+/* Separate only the straight stem, retaining the exclamation marks. */
+:where(html[data-animations="on"]) .actor:has(.alarm-tip) .pose {
+  clip-path: polygon(
+    0 0,
+    43% 0,
+    43% 15%,
+    61% 15%,
+    61% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+:where(html[data-animations="on"]) .actor .alarm-tip {
+  display: block;
+  clip-path: inset(0 39% 84.6% 43%);
+  transform-origin: 52% 15%;
+  animation: rattle 0.65s ease-out;
+}
+:where(html[data-animations="on"]) [data-slide="2"] .actor {
+  animation: ponder 5s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .thought {
+  display: block;
+  animation: glance 5s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .thought-eyes {
+  clip-path: polygon(35% 46%, 66% 42%, 71% 43%, 75% 48%, 75% 51%, 35% 57%);
+  animation: seek 5s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .story-gems img {
+  animation: recall 5s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) [data-slide="3"] .actor {
+  animation:
+    cheer 0.94s ease-in-out,
+    story-idle 4s 0.94s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) [data-slide="3"] .feet {
+  animation: shadow-hop 0.94s ease-in-out;
+}
+@keyframes recoil {
+  24% {
+    rotate: -6deg;
   }
-  [data-slide="1"] .actor {
-    --lift: -1.5cqw;
-    animation:
-      story-hop 0.48s ease-out,
-      recoil 0.7s ease-out,
-      story-idle 3.6s 0.7s ease-in-out infinite;
+  56% {
+    rotate: 2deg;
   }
-  /* Separate only the straight stem, retaining the exclamation marks. */
-  .actor:has(.alarm-tip) .pose {
-    clip-path: polygon(
-      0 0,
-      43% 0,
-      43% 15%,
-      61% 15%,
-      61% 0,
-      100% 0,
-      100% 100%,
-      0 100%
-    );
+  78% {
+    rotate: -1deg;
   }
-  .actor .alarm-tip {
-    display: block;
-    clip-path: inset(0 39% 84.6% 43%);
-    transform-origin: 52% 15%;
-    animation: rattle 0.65s ease-out;
+}
+@keyframes rattle {
+  18% {
+    rotate: 9deg;
   }
-  [data-slide="2"] .actor {
-    animation: ponder 5s ease-in-out infinite;
+  38% {
+    rotate: -7deg;
   }
-  .thought {
-    display: block;
-    animation: glance 5s ease-in-out infinite;
+  57% {
+    rotate: 5deg;
   }
-  .thought-eyes {
-    clip-path: polygon(35% 46%, 66% 42%, 71% 43%, 75% 48%, 75% 51%, 35% 57%);
-    animation: seek 5s ease-in-out infinite;
+  78% {
+    rotate: -2deg;
   }
-  .story-gems img {
-    animation: recall 5s ease-in-out infinite;
+}
+@keyframes glance {
+  0%,
+  12%,
+  65%,
+  100% {
+    opacity: 0;
   }
-  [data-slide="3"] .actor {
-    animation:
-      cheer 0.94s ease-in-out,
-      story-idle 4s 0.94s ease-in-out infinite;
+  15%,
+  61% {
+    opacity: 1;
   }
-  [data-slide="3"] .feet {
-    animation: shadow-hop 0.94s ease-in-out;
+}
+@keyframes seek {
+  18%,
+  53% {
+    translate: 2.4% -1.4%;
   }
-  @keyframes recoil {
-    24% {
-      rotate: -6deg;
-    }
-    56% {
-      rotate: 2deg;
-    }
-    78% {
-      rotate: -1deg;
-    }
+  12%,
+  64% {
+    translate: 0;
   }
-  @keyframes rattle {
-    18% {
-      rotate: 9deg;
-    }
-    38% {
-      rotate: -7deg;
-    }
-    57% {
-      rotate: 5deg;
-    }
-    78% {
-      rotate: -2deg;
-    }
+}
+@keyframes recall {
+  0%,
+  32%,
+  100% {
+    filter: brightness(0.9);
   }
-  @keyframes glance {
-    0%,
-    12%,
-    65%,
-    100% {
-      opacity: 0;
-    }
-    15%,
-    61% {
-      opacity: 1;
-    }
+  16% {
+    filter: brightness(1.3) drop-shadow(0 0 0.55cqw #a2ffff);
+    translate: 0 -0.45cqw;
   }
-  @keyframes seek {
-    18%,
-    53% {
-      translate: 2.4% -1.4%;
-    }
-    12%,
-    64% {
-      translate: 0;
-    }
+}
+@keyframes cheer {
+  14% {
+    translate: 0 0.35cqw;
+    animation-timing-function: ease-out;
   }
-  @keyframes recall {
-    0%,
-    32%,
-    100% {
-      filter: brightness(0.9);
-    }
-    16% {
-      filter: brightness(1.3) drop-shadow(0 0 0.55cqw #a2ffff);
-      translate: 0 -0.45cqw;
-    }
+  44% {
+    translate: 0 -3.2cqw;
+    rotate: 4deg;
+    animation-timing-function: ease-in;
   }
-  @keyframes cheer {
-    14% {
-      translate: 0 0.35cqw;
-      animation-timing-function: ease-out;
-    }
-    44% {
-      translate: 0 -3.2cqw;
-      rotate: 4deg;
-      animation-timing-function: ease-in;
-    }
-    73% {
-      translate: 0 0.22cqw;
-      rotate: -1deg;
-    }
-    86% {
-      translate: 0 -0.32cqw;
-    }
+  73% {
+    translate: 0 0.22cqw;
+    rotate: -1deg;
   }
-  @keyframes shadow-hop {
-    44% {
-      scale: 0.73;
-      opacity: 0.52;
-    }
+  86% {
+    translate: 0 -0.32cqw;
   }
-  @keyframes story-hop {
-    36% {
-      translate: 0 var(--lift);
-    }
-    72% {
-      translate: 0 0;
-    }
-    85% {
-      translate: 0 -0.12cqw;
-    }
+}
+@keyframes shadow-hop {
+  44% {
+    scale: 0.73;
+    opacity: 0.52;
   }
-  @keyframes story-idle {
-    50% {
-      translate: 0 -0.22cqw;
-    }
+}
+@keyframes story-hop {
+  36% {
+    translate: 0 var(--lift);
   }
-  @keyframes ponder {
-    22%,
-    45% {
-      rotate: -2deg;
-    }
-    75% {
-      rotate: 0deg;
-    }
+  72% {
+    translate: 0 0;
   }
-  .spark {
-    animation: spark-fade 2.6s ease-in-out infinite;
+  85% {
+    translate: 0 -0.12cqw;
   }
-  @keyframes spark-fade {
-    25%,
-    75% {
-      opacity: 0.22;
-    }
-    50% {
-      opacity: 1;
-    }
+}
+@keyframes story-idle {
+  50% {
+    translate: 0 -0.22cqw;
   }
-  .fault {
-    animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes ponder {
+  22%,
+  45% {
+    rotate: -2deg;
   }
-  @keyframes pulse {
-    to {
-      opacity: 0.72;
-    }
+  75% {
+    rotate: 0deg;
   }
-  .course-dialogue p {
-    animation: read-in 0.18s ease-out;
+}
+:where(html[data-animations="on"]) .spark {
+  animation: spark-fade 2.6s ease-in-out infinite;
+}
+@keyframes spark-fade {
+  25%,
+  75% {
+    opacity: 0.22;
   }
-  @keyframes read-in {
-    from {
-      opacity: 0.55;
-      transform: translateY(0.2em);
-    }
+  50% {
+    opacity: 1;
+  }
+}
+:where(html[data-animations="on"]) .fault {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.72;
+  }
+}
+:where(html[data-animations="on"]) .course-dialogue p {
+  animation: read-in 0.18s ease-out;
+}
+@keyframes read-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.2em);
   }
 }
 @container (width < 1000px) {

@@ -155,160 +155,158 @@ const heights = {
   pointer-events: none;
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .island-motion {
-    display: block;
+:where(html[data-animations="on"]) .island-motion {
+  display: block;
+}
+:where(html[data-animations="on"]) .pulse,
+:where(html[data-animations="on"]) .lantern,
+:where(html[data-animations="on"]) .firefly,
+:where(html[data-animations="on"]) .crystal,
+:where(html[data-animations="on"]) .signal,
+:where(html[data-animations="on"]) .spark {
+  filter: drop-shadow(0 0 4px var(--light, #ffbf24));
+}
+:where(html[data-animations="on"]) .pulse {
+  animation: ping 4.7s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .screen {
+  animation: scan 7s ease-in-out infinite;
+}
+@keyframes ping {
+  0%,
+  32%,
+  100% {
+    opacity: 0.08;
   }
-  .pulse,
-  .lantern,
-  .firefly,
-  .crystal,
-  .signal,
-  .spark {
-    filter: drop-shadow(0 0 4px var(--light, #ffbf24));
+  16% {
+    opacity: 1;
   }
-  .pulse {
-    animation: ping 4.7s ease-in-out infinite;
-  }
-  .screen {
-    animation: scan 7s ease-in-out infinite;
-  }
-  @keyframes ping {
-    0%,
-    32%,
-    100% {
-      opacity: 0.08;
-    }
-    16% {
-      opacity: 1;
-    }
-  }
-  @keyframes scan {
-    0%,
-    55% {
-      opacity: 0;
-    }
-    60% {
-      opacity: 0.85;
-    }
-    79%,
-    100% {
-      opacity: 0;
-      translate: 0 26px;
-    }
-  }
-  .firefly {
-    --light: #cbff32;
-    animation: drift 7.2s ease-in-out infinite;
-  }
-  @keyframes drift {
-    0%,
-    68%,
-    100% {
-      opacity: 0;
-    }
-    28% {
-      opacity: 1;
-      translate: 9px -9px;
-    }
-    68% {
-      translate: -4px -18px;
-    }
-  }
-  .leaf {
-    animation: fall 10s ease-in-out infinite;
-  }
-  @keyframes fall {
-    0%,
-    50% {
-      opacity: 0;
-      transform: translate(104px, 55px);
-    }
-    58% {
-      opacity: 1;
-    }
-    68% {
-      transform: translate(121px, 77px) rotate(65deg);
-    }
-    86%,
-    100% {
-      opacity: 0;
-      transform: translate(102px, 105px) rotate(-40deg);
-    }
-  }
-  .lantern {
-    animation: ping 3.8s -0.7s ease-in-out infinite alternate;
-  }
-  .crystal {
+}
+@keyframes scan {
+  0%,
+  55% {
     opacity: 0;
-    animation: glint 8s ease-in-out infinite;
   }
-  @keyframes glint {
-    0%,
-    14%,
-    100% {
-      opacity: 0;
-    }
-    7% {
-      opacity: 1;
-    }
+  60% {
+    opacity: 0.85;
   }
-  .signal {
-    --light: currentColor;
-    animation: light 6s ease-in-out infinite;
+  79%,
+  100% {
+    opacity: 0;
+    translate: 0 26px;
   }
-  .go {
-    animation-delay: -3s;
+}
+:where(html[data-animations="on"]) .firefly {
+  --light: #cbff32;
+  animation: drift 7.2s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,
+  68%,
+  100% {
+    opacity: 0;
   }
-  @keyframes light {
-    0%,
-    48%,
-    100% {
-      opacity: 0;
-    }
-    18%,
-    30% {
-      opacity: 0.43;
-    }
+  28% {
+    opacity: 1;
+    translate: 9px -9px;
   }
-  .circuit {
-    stroke-dasharray: 9 90;
-    animation: trace 6s ease-in-out infinite;
+  68% {
+    translate: -4px -18px;
   }
-  @keyframes trace {
-    0%,
-    42% {
-      stroke-dashoffset: 10;
-    }
-    72%,
-    100% {
-      stroke-dashoffset: -66;
-    }
+}
+:where(html[data-animations="on"]) .leaf {
+  animation: fall 10s ease-in-out infinite;
+}
+@keyframes fall {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translate(104px, 55px);
   }
-  .gear {
-    transform-origin: 238px 74px;
-    animation: turn 23s linear infinite;
+  58% {
+    opacity: 1;
   }
-  @keyframes turn {
-    to {
-      transform: rotate(360deg);
-    }
+  68% {
+    transform: translate(121px, 77px) rotate(65deg);
   }
-  .spark {
-    animation: flash 8.6s ease-out infinite;
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(102px, 105px) rotate(-40deg);
   }
-  @keyframes flash {
-    0%,
-    63%,
-    67%,
-    72%,
-    100% {
-      opacity: 0;
-    }
-    65%,
-    69% {
-      opacity: 1;
-    }
+}
+:where(html[data-animations="on"]) .lantern {
+  animation: ping 3.8s -0.7s ease-in-out infinite alternate;
+}
+:where(html[data-animations="on"]) .crystal {
+  opacity: 0;
+  animation: glint 8s ease-in-out infinite;
+}
+@keyframes glint {
+  0%,
+  14%,
+  100% {
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+}
+:where(html[data-animations="on"]) .signal {
+  --light: currentColor;
+  animation: light 6s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .go {
+  animation-delay: -3s;
+}
+@keyframes light {
+  0%,
+  48%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  30% {
+    opacity: 0.43;
+  }
+}
+:where(html[data-animations="on"]) .circuit {
+  stroke-dasharray: 9 90;
+  animation: trace 6s ease-in-out infinite;
+}
+@keyframes trace {
+  0%,
+  42% {
+    stroke-dashoffset: 10;
+  }
+  72%,
+  100% {
+    stroke-dashoffset: -66;
+  }
+}
+:where(html[data-animations="on"]) .gear {
+  transform-origin: 238px 74px;
+  animation: turn 23s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+:where(html[data-animations="on"]) .spark {
+  animation: flash 8.6s ease-out infinite;
+}
+@keyframes flash {
+  0%,
+  63%,
+  67%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  65%,
+  69% {
+    opacity: 1;
   }
 }
 </style>

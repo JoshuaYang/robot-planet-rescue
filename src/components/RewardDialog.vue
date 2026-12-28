@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, watch, onMounted, ref } from "vue";
 import type { GemId } from "../domain/model";
 import type { TeachingLevel } from "../levels/catalog";
 import RewardFrame from "./RewardFrame.vue";
@@ -30,14 +31,12 @@ const colors: Record<GemId, string> = {
   condition: "紫色",
   debug: "橙色",
 };
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const playing = ref(!motion.matches);
+const playing = ref(animationsEnabled.value);
+watch(animationsEnabled, syncMotion);
 function syncMotion() {
-  if (motion.matches) playing.value = false;
+  if (!animationsEnabled.value) playing.value = false;
 }
-onBeforeUnmount(() => motion.removeEventListener("change", syncMotion));
 onMounted(() => {
-  motion.addEventListener("change", syncMotion);
   dialog.value?.showModal();
   playEffect("reward");
 });
@@ -363,67 +362,65 @@ h2 span:last-child {
     transform: none;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .award:not(.playing) .prize-slot {
-    animation: prize-hover 4s ease-in-out infinite;
+:where(html[data-animations="on"]) .award:not(.playing) .prize-slot {
+  animation: prize-hover 4s ease-in-out infinite;
+}
+/* Mask the reflection with the actual reward, including the mine's full-size gem. */
+:where(html[data-animations="on"]) .award :is(.prize-slot, .medal-slot)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: var(--art) center / contain no-repeat;
+  background: linear-gradient(
+      115deg,
+      transparent 39%,
+      #ffffff36 45%,
+      #ffffffac 49%,
+      transparent 51%,
+      #ffffff70 53%,
+      transparent 59%
+    )
+    100% 0 / 300% 100% no-repeat;
+  animation: reward-glint 8s 0.73s ease-in-out infinite both;
+}
+:where(html[data-animations="on"]) .award .medal-slot::after {
+  animation-delay: 1.38s;
+}
+:where(html[data-animations="on"]) .playing .cheer {
+  animation:
+    reward-pop 0.42s 0.15s ease-out both,
+    cheer-jump 0.69s 0.52s ease-in-out;
+}
+@keyframes cheer-jump {
+  12% {
+    translate: 0 1%;
+    animation-timing-function: ease-out;
   }
-  /* Mask the reflection with the actual reward, including the mine's full-size gem. */
-  .award :is(.prize-slot, .medal-slot)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    mask: var(--art) center / contain no-repeat;
-    background: linear-gradient(
-        115deg,
-        transparent 39%,
-        #ffffff36 45%,
-        #ffffffac 49%,
-        transparent 51%,
-        #ffffff70 53%,
-        transparent 59%
-      )
-      100% 0 / 300% 100% no-repeat;
-    animation: reward-glint 8s 0.73s ease-in-out infinite both;
+  43% {
+    translate: 0 -9%;
+    rotate: -5deg;
+    animation-timing-function: ease-in;
   }
-  .award .medal-slot::after {
-    animation-delay: 1.38s;
+  73% {
+    translate: 0 1%;
+    rotate: 2deg;
   }
-  .playing .cheer {
-    animation:
-      reward-pop 0.42s 0.15s ease-out both,
-      cheer-jump 0.69s 0.52s ease-in-out;
+  87% {
+    translate: 0 -1.5%;
   }
-  @keyframes cheer-jump {
-    12% {
-      translate: 0 1%;
-      animation-timing-function: ease-out;
-    }
-    43% {
-      translate: 0 -9%;
-      rotate: -5deg;
-      animation-timing-function: ease-in;
-    }
-    73% {
-      translate: 0 1%;
-      rotate: 2deg;
-    }
-    87% {
-      translate: 0 -1.5%;
-    }
+}
+@keyframes prize-hover {
+  50% {
+    translate: 0 -3.5%;
   }
-  @keyframes prize-hover {
-    50% {
-      translate: 0 -3.5%;
-    }
+}
+@keyframes reward-glint {
+  from {
+    background-position: 100% 0;
   }
-  @keyframes reward-glint {
-    from {
-      background-position: 100% 0;
-    }
-    10%,
-    100% {
-      background-position: 0 0;
-    }
+  10%,
+  100% {
+    background-position: 0 0;
   }
 }
 </style>

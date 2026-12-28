@@ -1,3 +1,4 @@
+import { startWithoutAnimations } from "./animation-setting";
 import { levels, levelOrder } from "../../src/levels/catalog";
 import { mapSnapshot } from "./mission-snapshot";
 import { expect, test, type Page } from "@playwright/test";
@@ -218,7 +219,7 @@ test("reward navigation works with reduced motion and does not duplicate gems", 
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await startWithoutAnimations(page);
   await page.goto("./");
   await tap(page, "开始救援");
   await tap(page, "跳过故事");

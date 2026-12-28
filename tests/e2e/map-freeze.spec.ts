@@ -1,3 +1,4 @@
+import { toggleAnimations } from "./animation-setting";
 import { expect, test } from "@playwright/test";
 
 ["指令训练基地", "迷宫森林", "能量矿洞", "智能关卡", "程序维修站"].forEach(
@@ -36,9 +37,9 @@ import { expect, test } from "@playwright/test";
             ),
           ).toContain("standby-light");
         }
-        await page.emulateMedia({ reducedMotion: "reduce" });
+        await toggleAnimations(page);
         await expect.poll(animations).not.toContain(cue);
-        await page.emulateMedia({ reducedMotion: "no-preference" });
+        await toggleAnimations(page);
         const robot = board.locator(".robot-piece");
         await expect(robot.locator(".robot-pose")).toHaveCSS(
           "animation-name",

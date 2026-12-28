@@ -372,13 +372,11 @@
     flex-basis: 100%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .robot-piece.walking {
-    transition: none;
-  }
-  .walking .robot-sprite {
-    animation: none;
-  }
+:where(html[data-animations="off"]) .robot-piece.walking {
+  transition: none;
+}
+:where(html[data-animations="off"]) .walking .robot-sprite {
+  animation: none;
 }
 
 .workspace button,
@@ -691,10 +689,8 @@
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .robot-bump {
-    animation: none;
-  }
+:where(html[data-animations="off"]) .robot-bump {
+  animation: none;
 }
 .mining-goal img {
   width: 37%;
@@ -823,17 +819,15 @@
     transform: translateY(-13%) scale(1.08);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gem-collected,
-  .gem-collected img,
-  .robot-cheer {
-    animation: none;
-  }
-  .gem-collected img {
-    align-self: start;
-    justify-self: end;
-    width: 36%;
-  }
+:where(html[data-animations="off"]) .gem-collected,
+:where(html[data-animations="off"]) .gem-collected img,
+:where(html[data-animations="off"]) .robot-cheer {
+  animation: none;
+}
+:where(html[data-animations="off"]) .gem-collected img {
+  align-self: start;
+  justify-self: end;
+  width: 36%;
 }
 .program-slot {
   flex: 1;

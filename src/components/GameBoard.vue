@@ -296,279 +296,330 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
 </template>
 
 <style scoped>
-@media (prefers-reduced-motion: no-preference) {
-  .idle .robot-sprite {
-    animation: robot-idle 4.5s ease-in-out infinite;
-  }
-  .idle .gem-piece img {
-    position: relative;
-    animation: goal-hover 3.8s ease-in-out infinite;
-  }
-  .idle .gem-piece::before {
-    content: "";
-    position: absolute;
-    inset: 4%;
-    background: radial-gradient(circle, #fffbd6 15%, transparent 70%);
-    animation: standby-light 3.8s ease-in-out infinite;
-  }
-  .idle .mining-goal::before {
-    inset: 0 0 46% 46%;
-  }
-  @keyframes robot-idle {
-    50% {
-      translate: 0 -2.5%;
-    }
-  }
-  @keyframes goal-hover {
-    50% {
-      translate: 0 -5%;
-    }
-  }
+:where(html[data-animations="on"]) .idle .robot-sprite {
+  animation: robot-idle 4.5s ease-in-out infinite;
+}
 
-  .idle::before,
-  .idle .tile-cell::before {
-    pointer-events: none;
-  }
-  [data-theme="training"] .idle::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 47%;
-    width: 1.5%;
-    height: 0.24vw;
-    border-radius: 1vw;
-    background: #ecffff;
-    box-shadow:
-      0 0 0.4vw #00baff,
-      2vw 0 #ecffff,
-      2vw 0 0.4vw cyan;
-    animation: standby-light 3.8s ease-in-out infinite;
-  }
-  .idle
-    [data-terrain="forest.tree"]:nth-child(
-      -n + 2 of [data-terrain="forest.tree"]
-    )::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    width: 15%;
-    height: 10%;
-    top: 20%;
-    left: 60%;
-    border-radius: 100% 0 100% 0;
-    background: linear-gradient(35deg, #b4dc25 48%, #fff8a5 50%, #e8f35a 58%);
-    animation: leaf-drift 9s ease-in-out infinite;
-  }
-  .idle
-    [data-terrain="forest.tree"]:nth-child(
-      2 of [data-terrain="forest.tree"]
-    )::before {
-    animation-delay: -4.5s;
-  }
-  @keyframes leaf-drift {
-    0%,
-    30%,
-    100% {
-      opacity: 0;
-    }
-    5% {
-      opacity: 1;
-    }
-    14% {
-      translate: -160% 225%;
-      rotate: -50deg;
-    }
-    22% {
-      opacity: 0.9;
-    }
-    30% {
-      translate: 55% 610%;
-      rotate: 75deg;
-    }
-  }
+:where(html[data-animations="on"]) .idle .gem-piece img {
+  position: relative;
+  animation: goal-hover 3.8s ease-in-out infinite;
+}
 
-  .idle :is(.ore-present, [data-kind="fault"])::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 20%;
-    right: 24%;
-    width: 21%;
-    aspect-ratio: 1;
-    background: #fffbd3;
-    clip-path: polygon(
-      50% 0,
-      62% 38%,
-      100% 50%,
-      62% 62%,
-      50% 100%,
-      38% 62%,
-      0 50%,
-      38% 38%
-    );
-    animation: tile-glint 6s ease-in-out infinite;
+:where(html[data-animations="on"]) .idle .gem-piece::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: radial-gradient(circle, #fffbd6 15%, transparent 70%);
+  animation: standby-light 3.8s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"]) .idle .mining-goal::before {
+  inset: 0 0 46% 46%;
+}
+
+@keyframes robot-idle {
+  50% {
+    translate: 0 -2.5%;
   }
-  .idle .ore-present:nth-child(2 of .ore-present)::before {
-    animation-delay: -2s;
+}
+
+@keyframes goal-hover {
+  50% {
+    translate: 0 -5%;
   }
-  .idle .ore-present:nth-child(3 of .ore-present)::before {
-    animation-delay: -4s;
-  }
-  .idle [data-kind="fault"]::before {
-    top: 1%;
-    right: 9%;
-    background: #ffcd58;
-    animation-duration: 4s;
-  }
-  @keyframes tile-glint {
-    0%,
-    20%,
-    100% {
-      opacity: 0;
-      scale: 0.35;
-    }
-    10% {
-      opacity: 1;
-      scale: 1.15;
-    }
-  }
-  /* Only the illuminated lens pulses. Its symbol and label stay untouched. */
-  .idle :is([data-kind="stop"], [data-kind="go"])::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    left: 35%;
-    top: 19%;
-    width: 30%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    color: #ff5c49;
-    box-shadow:
-      0 0 0.55vw 0.13vw currentColor,
-      inset 0 0 0.22vw #fff9;
-    animation: standby-light 3.6s ease-in-out infinite;
-  }
-  .idle [data-kind="go"]::before {
-    top: 51%;
-    color: #78ff56;
-  }
-  [data-theme="training"] .idle .gem-piece::after {
-    content: "";
-    position: absolute;
-    inset: 10%;
-    border-radius: 50%;
-    border: 0.13vw solid #fff;
-    box-shadow:
-      0 0 0.35vw #31eaff,
-      inset 0 0 0.35vw #31eaff;
-    animation: target-pulse 3.8s ease-out infinite;
-  }
-  @keyframes target-pulse {
-    0%,
-    34% {
-      opacity: 0;
-      scale: 0.68;
-    }
-    47% {
-      opacity: 0.9;
-    }
-    77%,
-    100% {
-      opacity: 0;
-      scale: 1.18;
-    }
-  }
+}
+
+:where(html[data-animations="on"]) .idle::before,
+:where(html[data-animations="on"]) .idle .tile-cell::before {
+  pointer-events: none;
+}
+
+:where(html[data-animations="on"]) [data-theme="training"] .idle::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 47%;
+  width: 1.5%;
+  height: 0.24vw;
+  border-radius: 1vw;
+  background: #ecffff;
+  box-shadow:
+    0 0 0.4vw #00baff,
+    2vw 0 #ecffff,
+    2vw 0 0.4vw cyan;
+  animation: standby-light 3.8s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"])
   .idle
-    [data-terrain="forest.bush"]:nth-child(
-      6n + 2 of [data-terrain="forest.bush"]
-    )::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 24%;
-    width: 5%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #ffffdb;
-    box-shadow: 0 0 0.26vw 0.12vw #efff3b;
-    animation: firefly 7.8s ease-in-out infinite;
-  }
+  [data-terrain="forest.tree"]:nth-child(
+    -n + 2 of [data-terrain="forest.tree"]
+  )::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 15%;
+  height: 10%;
+  top: 20%;
+  left: 60%;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(35deg, #b4dc25 48%, #fff8a5 50%, #e8f35a 58%);
+  animation: leaf-drift 9s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"])
   .idle
-    [data-terrain="forest.bush"]:nth-child(
-      12n + 2 of [data-terrain="forest.bush"]
-    )::before {
-    animation-delay: -3.9s;
+  [data-terrain="forest.tree"]:nth-child(
+    2 of [data-terrain="forest.tree"]
+  )::before {
+  animation-delay: -4.5s;
+}
+
+@keyframes leaf-drift {
+  0%,
+  30%,
+  100% {
+    opacity: 0;
   }
+  5% {
+    opacity: 1;
+  }
+  14% {
+    translate: -160% 225%;
+    rotate: -50deg;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  30% {
+    translate: 55% 610%;
+    rotate: 75deg;
+  }
+}
+
+:where(html[data-animations="on"])
   .idle
-    [data-terrain="forest.bush"]:nth-child(
-      18n + 8 of [data-terrain="forest.bush"]
-    )::before {
-    animation-delay: -1.9s;
+  :is(.ore-present, [data-kind="fault"])::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 20%;
+  right: 24%;
+  width: 21%;
+  aspect-ratio: 1;
+  background: #fffbd3;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  animation: tile-glint 6s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  .ore-present:nth-child(2 of .ore-present)::before {
+  animation-delay: -2s;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  .ore-present:nth-child(3 of .ore-present)::before {
+  animation-delay: -4s;
+}
+
+:where(html[data-animations="on"]) .idle [data-kind="fault"]::before {
+  top: 1%;
+  right: 9%;
+  background: #ffcd58;
+  animation-duration: 4s;
+}
+
+@keyframes tile-glint {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+    scale: 0.35;
   }
-  @keyframes firefly {
-    0%,
-    40%,
-    100% {
-      opacity: 0;
-    }
-    17% {
-      opacity: 1;
-      translate: 320% -440%;
-    }
-    40% {
-      translate: 850% -110%;
-    }
+  10% {
+    opacity: 1;
+    scale: 1.15;
   }
-  .idle .ore-present .tile {
-    animation: ore-light 6s ease-in-out infinite;
+}
+
+/* Only the illuminated lens pulses. Its symbol and label stay untouched. */
+
+:where(html[data-animations="on"])
+  .idle
+  :is([data-kind="stop"], [data-kind="go"])::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 35%;
+  top: 19%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #ff5c49;
+  box-shadow:
+    0 0 0.55vw 0.13vw currentColor,
+    inset 0 0 0.22vw #fff9;
+  animation: standby-light 3.6s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"]) .idle [data-kind="go"]::before {
+  top: 51%;
+  color: #78ff56;
+}
+
+:where(html[data-animations="on"])
+  [data-theme="training"]
+  .idle
+  .gem-piece::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 0.13vw solid #fff;
+  box-shadow:
+    0 0 0.35vw #31eaff,
+    inset 0 0 0.35vw #31eaff;
+  animation: target-pulse 3.8s ease-out infinite;
+}
+
+@keyframes target-pulse {
+  0%,
+  34% {
+    opacity: 0;
+    scale: 0.68;
   }
-  .idle .ore-present:nth-child(2 of .ore-present) .tile {
-    animation-delay: -2s;
+  47% {
+    opacity: 0.9;
   }
-  .idle .ore-present:nth-child(3 of .ore-present) .tile {
-    animation-delay: -4s;
+  77%,
+  100% {
+    opacity: 0;
+    scale: 1.18;
   }
-  @keyframes ore-light {
-    0%,
-    23%,
-    100% {
-      filter: brightness(1) drop-shadow(0 0 0 transparent);
-    }
-    10% {
-      filter: brightness(1.17) drop-shadow(0 0 0.32vw #ffcb31);
-    }
+}
+
+:where(html[data-animations="on"])
+  .idle
+  [data-terrain="forest.bush"]:nth-child(
+    6n + 2 of [data-terrain="forest.bush"]
+  )::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 24%;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffdb;
+  box-shadow: 0 0 0.26vw 0.12vw #efff3b;
+  animation: firefly 7.8s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  [data-terrain="forest.bush"]:nth-child(
+    12n + 2 of [data-terrain="forest.bush"]
+  )::before {
+  animation-delay: -3.9s;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  [data-terrain="forest.bush"]:nth-child(
+    18n + 8 of [data-terrain="forest.bush"]
+  )::before {
+  animation-delay: -1.9s;
+}
+
+@keyframes firefly {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
   }
-  /* The original tile remains stationary outside the circular gear housing. */
-  .idle .gear-inset {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background-size: 100% 100%;
-    clip-path: circle(26% at 49.5% 48%);
-    transform-origin: 49.5% 48%;
-    animation: gear-drive 20s linear infinite;
-    pointer-events: none;
+  17% {
+    opacity: 1;
+    translate: 320% -440%;
   }
-  @media (min-width: 901px) {
-    .idle .gear-inset {
-      inset: 10.5%;
-    }
+  40% {
+    translate: 850% -110%;
   }
-  @keyframes gear-drive {
-    to {
-      rotate: 360deg;
-    }
+}
+
+:where(html[data-animations="on"]) .idle .ore-present .tile {
+  animation: ore-light 6s ease-in-out infinite;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  .ore-present:nth-child(2 of .ore-present)
+  .tile {
+  animation-delay: -2s;
+}
+
+:where(html[data-animations="on"])
+  .idle
+  .ore-present:nth-child(3 of .ore-present)
+  .tile {
+  animation-delay: -4s;
+}
+
+@keyframes ore-light {
+  0%,
+  23%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
   }
-  @keyframes standby-light {
-    0%,
-    100% {
-      opacity: 0.2;
-    }
-    50% {
-      opacity: 0.95;
-    }
+  10% {
+    filter: brightness(1.17) drop-shadow(0 0 0.32vw #ffcb31);
+  }
+}
+
+/* The original tile remains stationary outside the circular gear housing. */
+
+:where(html[data-animations="on"]) .idle .gear-inset {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  clip-path: circle(26% at 49.5% 48%);
+  transform-origin: 49.5% 48%;
+  animation: gear-drive 20s linear infinite;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) {
+  :where(html[data-animations="on"]) .idle .gear-inset {
+    inset: 10.5%;
+  }
+}
+
+@keyframes gear-drive {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes standby-light {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
   }
 }
 
@@ -576,154 +627,152 @@ const gem = computed(() => assetUrl(`gems/v2/${props.level.reward.gem}.png`));
 .robot-eyes {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Keep the atlas and arrow on separate layers so the heading stays legible. */
-  .robot-pose {
-    transform-origin: 50% 76%;
+/* Keep the atlas and arrow on separate layers so the heading stays legible. */
+:where(html[data-animations="on"]) .robot-pose {
+  transform-origin: 50% 76%;
+}
+:where(html[data-animations="on"]) .idle .robot-pose {
+  position: relative;
+  background-image: none;
+}
+:where(html[data-animations="on"]) .idle .robot-pose::before,
+:where(html[data-animations="on"]) .idle .robot-pose::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--idle-atlas) calc(var(--facing) * 100% / 3) 0 / 400% 100%
+    no-repeat;
+}
+:where(html[data-animations="on"]) .idle .robot-pose::before {
+  clip-path: inset(24% 0 0);
+}
+:where(html[data-animations="on"]) .idle .robot-pose::after {
+  clip-path: inset(0 0 75%);
+  transform-origin: 50% 24%;
+  animation: tip-sway 4.5s 0.18s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .robot-pose[data-turn] {
+  animation: pivot 0.18s ease-out;
+  --lean: 7deg;
+}
+:where(html[data-animations="on"]) .idle .robot-pose[data-turn] {
+  animation:
+    robot-idle 4.5s ease-in-out infinite,
+    pivot 0.18s ease-out;
+}
+:where(html[data-animations="on"]) .robot-pose[data-turn="left"] {
+  --lean: -7deg;
+}
+:where(html[data-animations="on"]) .robot-eyes {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: blink-mask 5.3s linear infinite;
+}
+:where(html[data-animations="on"]) .robot-eyes path {
+  animation: blink-lid 5.3s ease-in-out infinite;
+}
+:where(html[data-animations="on"]) .board .walking .robot-sprite {
+  animation:
+    stride var(--move) steps(4, end) infinite,
+    footfall var(--move) ease-in-out;
+}
+:where(html[data-animations="on"]) .board .robot-bump {
+  animation: stumble 0.38s ease-out both;
+}
+:where(html[data-animations="on"]) .board .robot-cheer {
+  animation: hooray 0.66s ease-in-out both;
+}
+@keyframes tip-sway {
+  25% {
+    rotate: 7deg;
   }
-  .idle .robot-pose {
-    position: relative;
-    background-image: none;
+  75% {
+    rotate: -6deg;
   }
-  .idle .robot-pose::before,
-  .idle .robot-pose::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--idle-atlas) calc(var(--facing) * 100% / 3) 0 / 400% 100%
-      no-repeat;
-  }
-  .idle .robot-pose::before {
-    clip-path: inset(24% 0 0);
-  }
-  .idle .robot-pose::after {
-    clip-path: inset(0 0 75%);
-    transform-origin: 50% 24%;
-    animation: tip-sway 4.5s 0.18s ease-in-out infinite;
-  }
-  .robot-pose[data-turn] {
-    animation: pivot 0.18s ease-out;
-    --lean: 7deg;
-  }
-  .idle .robot-pose[data-turn] {
-    animation:
-      robot-idle 4.5s ease-in-out infinite,
-      pivot 0.18s ease-out;
-  }
-  .robot-pose[data-turn="left"] {
-    --lean: -7deg;
-  }
-  .robot-eyes {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+}
+@keyframes blink-mask {
+  0%,
+  69%,
+  74%,
+  100% {
     opacity: 0;
-    animation: blink-mask 5.3s linear infinite;
   }
-  .robot-eyes path {
-    animation: blink-lid 5.3s ease-in-out infinite;
+  69.3%,
+  73.7% {
+    opacity: 1;
   }
-  .board .walking .robot-sprite {
-    animation:
-      stride var(--move) steps(4, end) infinite,
-      footfall var(--move) ease-in-out;
+}
+@keyframes blink-lid {
+  0%,
+  69%,
+  74%,
+  100% {
+    transform: none;
+    d: path("M-10 131 C-9 116 9 116 10 131");
   }
-  .board .robot-bump {
-    animation: stumble 0.38s ease-out both;
+  71%,
+  72% {
+    transform: translateY(1px);
+    d: path("M-10 131 C-9 130 9 130 10 131");
   }
-  .board .robot-cheer {
-    animation: hooray 0.66s ease-in-out both;
+}
+@keyframes pivot {
+  0% {
+    rotate: var(--lean);
+    scale: 0.84 1;
   }
-  @keyframes tip-sway {
-    25% {
-      rotate: 7deg;
-    }
-    75% {
-      rotate: -6deg;
-    }
+  65% {
+    rotate: calc(-0.26 * var(--lean));
+    scale: 1.025 1;
   }
-  @keyframes blink-mask {
-    0%,
-    69%,
-    74%,
-    100% {
-      opacity: 0;
-    }
-    69.3%,
-    73.7% {
-      opacity: 1;
-    }
+}
+@keyframes footfall {
+  25%,
+  70% {
+    translate: 0 -3.5%;
   }
-  @keyframes blink-lid {
-    0%,
-    69%,
-    74%,
-    100% {
-      transform: none;
-      d: path("M-10 131 C-9 116 9 116 10 131");
-    }
-    71%,
-    72% {
-      transform: translateY(1px);
-      d: path("M-10 131 C-9 130 9 130 10 131");
-    }
+  48%,
+  88% {
+    translate: 0 1%;
   }
-  @keyframes pivot {
-    0% {
-      rotate: var(--lean);
-      scale: 0.84 1;
-    }
-    65% {
-      rotate: calc(-0.26 * var(--lean));
-      scale: 1.025 1;
-    }
+}
+@keyframes stumble {
+  23% {
+    translate: 0 -8%;
+    rotate: -8deg;
   }
-  @keyframes footfall {
-    25%,
-    70% {
-      translate: 0 -3.5%;
-    }
-    48%,
-    88% {
-      translate: 0 1%;
-    }
+  49% {
+    translate: 3% 0;
+    rotate: 4deg;
   }
-  @keyframes stumble {
-    23% {
-      translate: 0 -8%;
-      rotate: -8deg;
-    }
-    49% {
-      translate: 3% 0;
-      rotate: 4deg;
-    }
-    68% {
-      translate: -2% 0;
-      rotate: -2deg;
-    }
-    84% {
-      translate: 1% 0;
-    }
+  68% {
+    translate: -2% 0;
+    rotate: -2deg;
   }
-  @keyframes hooray {
-    12% {
-      translate: 0 2%;
-      animation-timing-function: ease-out;
-    }
-    43% {
-      translate: 0 -12%;
-      rotate: 5deg;
-      animation-timing-function: ease-in;
-    }
-    74% {
-      translate: 0 1%;
-      rotate: -2deg;
-    }
-    87% {
-      translate: 0 -2%;
-    }
+  84% {
+    translate: 1% 0;
+  }
+}
+@keyframes hooray {
+  12% {
+    translate: 0 2%;
+    animation-timing-function: ease-out;
+  }
+  43% {
+    translate: 0 -12%;
+    rotate: 5deg;
+    animation-timing-function: ease-in;
+  }
+  74% {
+    translate: 0 1%;
+    rotate: -2deg;
+  }
+  87% {
+    translate: 0 -2%;
   }
 }
 </style>
