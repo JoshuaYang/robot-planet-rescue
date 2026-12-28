@@ -99,7 +99,7 @@ test("finishes all five real missions and the full classroom finale", async ({
         ),
       );
     await expect(reward.getByText("跳过动画")).toHaveCount(0);
-    await expect(reward.locator(".cheer")).toHaveJSProperty(
+    await expect(reward.locator(".cheer img")).toHaveJSProperty(
       "naturalWidth",
       403,
     );

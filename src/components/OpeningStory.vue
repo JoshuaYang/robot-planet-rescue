@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import VoicePortrait from "./VoicePortrait.vue";
+import VoiceLights from "./VoiceLights.vue";
 import { playEffect, trackVoice } from "../services/audio";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import greeting from "../audio/story/act-1.mp3";
@@ -30,6 +32,7 @@ watch(
     const source = voices[index];
     if (!source) return;
     const voice = trackVoice(new Audio(source));
+    voice.dataset.voice = "act-" + (index + 1);
     const stopWatching = watch(
       () => props.soundEnabled && !props.suspended && !hidden.value,
       (audible) => {
@@ -55,11 +58,12 @@ const lines = [
   "我需要正确的指令才能行动。你们愿意当我的小小程序员吗？",
   "太棒了！我们一起找回五颗能量宝石，帮飞船恢复能量吧！",
 ];
-const poses = ["surprise", "think", "approval"].map((name) => {
+const poses = (["surprise", "think", "approval"] as const).map((name) => {
   const path = `story/v2/${name}.webp`;
   const { anchor, width, height } = assets.get(path)!;
   const [x = width / 2, y = height] = anchor ?? [];
   return {
+    name,
     src: assetUrl(path),
     style: {
       width: `${width / 15}%`,
@@ -131,6 +135,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
             height="367"
           />
         </svg>
+        <VoiceLights v-if="slide === i + 1" :pose="pose.name" />
       </div>
       <div v-if="slide === 2" class="story-gems" aria-hidden="true">
         <img
@@ -182,7 +187,7 @@ const faces = ["happy", "surprised", "thinking", "confident"].map((name) =>
         </svg>
       </div>
       <section class="course-dialogue" aria-label="小布的故事">
-        <img class="face" :src="faces[slide]" alt="" />
+        <VoicePortrait class="face" :src="faces[slide]!" alt="" />
         <strong>小布</strong>
         <div aria-live="polite">
           <p :key="slide">{{ lines[slide] }}</p>

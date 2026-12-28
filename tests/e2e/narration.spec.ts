@@ -111,3 +111,30 @@ test("early celebration uses the short farewell", async ({ page }) => {
   await tap(page, "进入庆典");
   await hear(page, "victory-short");
 });
+
+test("voice lights follow speech and stop on pause, motion off and mute", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await tap(page, "开始救援");
+  const light = page.locator(".voice-lights i").first();
+  const intensity = () =>
+    light.evaluate((el) => Number(getComputedStyle(el).opacity));
+  await expect.poll(intensity).toBeGreaterThan(0.3);
+  await tap(page, "教师控制");
+  await expect.poll(intensity).toBe(0);
+  await tap(page, "动画");
+  await tap(page, "关闭");
+  await tap(page, "继续");
+  await expect(light).toBeHidden();
+  await expect(page.locator(".face")).toHaveCSS("rotate", "none");
+  await tap(page, "教师控制");
+  await tap(page, "动画");
+  await tap(page, "关闭");
+  await expect.poll(intensity).toBeGreaterThan(0.3);
+  await tap(page, "教师控制");
+  await tap(page, "角色语音");
+  await tap(page, "关闭");
+  await tap(page, "继续");
+  await expect.poll(intensity).toBe(0);
+});

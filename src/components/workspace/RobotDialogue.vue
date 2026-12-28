@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import VoicePortrait from "../VoicePortrait.vue";
 import { assetUrl } from "../../resources/catalog";
 defineProps<{ portrait: string; message: string; reminder?: string }>();
 </script>
 <template>
   <div class="dialogue">
-    <img :src="assetUrl(portrait)" alt="小布" />
+    <VoicePortrait :src="assetUrl(portrait)" alt="小布" />
     <div aria-live="polite">
       <strong>小布</strong>
       <p>

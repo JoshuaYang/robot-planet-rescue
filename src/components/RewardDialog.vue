@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VoiceLights from "./VoiceLights.vue";
 import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
 import { computed, watch, onMounted, ref } from "vue";
@@ -55,11 +56,10 @@ onMounted(() => {
       <h2 id="reward-title">
         <span aria-hidden="true">{{ title }}</span><span>{{ title }}</span>
       </h2>
-      <img
-        class="cheer"
-        :src="assetUrl('celebration/v2/cheer.webp')"
-        alt="欢呼的小布"
-      />
+      <div class="cheer">
+        <img :src="assetUrl('celebration/v2/cheer.webp')" alt="欢呼的小布" />
+        <VoiceLights pose="cheer" />
+      </div>
       <span
         class="prize-slot"
         :class="{ 'loop-prize': level.reward.gem === 'loop' }"
@@ -184,6 +184,10 @@ h2 span:last-child {
   object-fit: contain;
   aspect-ratio: 1;
   pointer-events: none;
+}
+.cheer img {
+  display: block;
+  width: 100%;
 }
 .cheer {
   width: 22.4%;

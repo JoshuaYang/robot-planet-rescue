@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VoiceLights from "./VoiceLights.vue";
 import { animationsEnabled } from "../services/animationPreference";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { playEffect } from "../services/audio";
@@ -295,5 +296,6 @@ onBeforeUnmount(() => {
       height="180"
       aria-hidden="true"
     ></canvas>
+    <VoiceLights v-if="story" pose="wave" />
   </div>
 </template>

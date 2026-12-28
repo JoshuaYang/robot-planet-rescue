@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VoiceLights from "./VoiceLights.vue";
 import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
@@ -227,7 +228,15 @@ onBeforeUnmount(() => motion?.kill());
         alt="发射平台"
       />
       <div class="halo"></div>
-      <div class="pilot"><img :src="assetUrl(pose)" alt="小布" /></div>
+      <div class="pilot">
+        <div class="pilot-body">
+          <img :src="assetUrl(pose)" alt="小布" />
+          <VoiceLights
+            v-if="!charging"
+            :pose="!loading ? 'approval' : ready ? 'cheer' : 'wave'"
+          />
+        </div>
+      </div>
       <div ref="rocket" class="rocket">
         <FlightShip
           :installed="flight.installed"

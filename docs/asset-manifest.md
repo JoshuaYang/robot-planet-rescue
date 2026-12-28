@@ -201,3 +201,7 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 
 ### 庆典掌声与声音精修
 [掌声](../design/audio/applause.wav)由 Sound 生成，2.2 秒、48 kHz 双声道。沿用原欢呼 cheer.wav。运行 `python3 scripts/sound_effects.py` 将掌声压缩峰值并淡出，与欢呼和轻闪光音合成原有 victory 片段。宝石加入短促的玻璃回声，升空引擎在「出发」之后增强。未增加运行时请求。
+
+### 配音驱动的灯光
+
+运行 `python3 scripts/voice_levels.py` 通过 FFmpeg 从 src/audio/story 和 src/audio/classroom 的 32 条 MP3 提取每 50 毫秒的均方根音量。src/services/voice-levels.json 按文件名存储 0–15 级亮度，替换配音后需重新生成。VoiceLights 以现有角色图像的相对坐标定位，未改动原画。

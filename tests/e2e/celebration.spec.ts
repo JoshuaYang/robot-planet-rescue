@@ -12,6 +12,22 @@ test("offline class photo settles and all five formal medals toggle without refl
   page,
   context,
 }, info) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.dataset.voice === "victory") {
+        const finished = () => {
+          document.documentElement.dataset.farewell = "done";
+        };
+        document.documentElement.dataset.farewell = "pending";
+        this.addEventListener("ended", finished, { once: true });
+        const playback = play.call(this);
+        void playback.catch(finished);
+        return playback;
+      }
+      return play.call(this);
+    };
+  });
   await page.goto("./?demo=celebration");
   await expect
     .poll(() =>
@@ -38,6 +54,11 @@ test("offline class photo settles and all five formal medals toggle without refl
     );
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(2150);
+  await expect(page.locator("html")).toHaveAttribute("data-farewell", "done", {
+    timeout: 10000,
+  });
+  for (const light of await stage.locator(".voice-lights i").all())
+    await expect(light).toHaveCSS("opacity", "0");
   const first = await capture("class-photo");
   await page.waitForTimeout(400);
   expect(first.equals(await page.screenshot())).toBe(true);

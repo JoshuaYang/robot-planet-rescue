@@ -112,6 +112,9 @@
 .victory .ship-flame {
   filter: drop-shadow(0 0 0.36cqw #35ffff);
 }
+.victory .mascot img {
+  width: 100%;
+}
 .victory .mascot {
   width: 22.9%;
   left: 0.25%;

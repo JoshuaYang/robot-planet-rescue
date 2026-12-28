@@ -1,3 +1,4 @@
+import { setSpeaking } from "./voiceMotion";
 import { resourceUrl } from "../resources/embedded";
 import { Howl, Howler, type SoundSpriteDefinitions } from "howler";
 import sprite from "./effects.json";
@@ -32,11 +33,13 @@ export function trackVoice(clip: HTMLAudioElement) {
     if (clip.paused || clip.ended) return;
     if (speaker !== clip) speaker?.pause();
     speaker = clip;
+    setSpeaking(clip);
     duckEffects(true);
   });
   function release() {
     if (speaker !== clip) return;
     speaker = undefined;
+    setSpeaking();
     duckEffects(false);
   }
   for (const event of ["pause", "ended", "error", "waiting"])
@@ -125,6 +128,7 @@ export function attachEffects() {
     document.removeEventListener("visibilitychange", stopEffects);
     cancelAnimationFrame(ramp);
     speaker = undefined;
+    setSpeaking();
     Howler.volume(1);
     bank?.unload();
     bank = undefined;

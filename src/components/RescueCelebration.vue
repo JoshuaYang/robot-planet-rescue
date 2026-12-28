@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VoiceLights from "./VoiceLights.vue";
 import { animationsEnabled } from "../services/animationPreference";
 import { playEffect } from "../services/audio";
 import { computed, watch, onMounted, onBeforeUnmount, ref } from "vue";
@@ -166,11 +167,10 @@ onBeforeUnmount(() => entrance?.kill());
       <div class="flyby">
         <FlightShip :installed="flight.installed" igniting />
       </div>
-      <img
-        class="mascot"
-        :src="assetUrl('celebration/v2/cheer.webp')"
-        alt="欢呼的小布"
-      />
+      <div class="mascot">
+        <img :src="assetUrl('celebration/v2/cheer.webp')" alt="欢呼的小布" />
+        <VoiceLights pose="cheer" />
+      </div>
       <section class="showcase" aria-label="五个知识点回顾">
         <div class="medals">
           <button
