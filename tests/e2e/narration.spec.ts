@@ -52,7 +52,7 @@ test("map, level and first reward speech yield to the class", async ({
   await tap(page, "进阶");
   await hear(page, "level-1-advanced");
   await tap(page, "教师控制");
-  await tap(page, "音效");
+  await tap(page, "角色语音");
   await tap(page, "关闭");
   await hear(page);
 });

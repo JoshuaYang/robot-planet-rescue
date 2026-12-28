@@ -1,3 +1,4 @@
+import { trackVoice } from "../services/audio";
 import { onBeforeUnmount, ref, watch, type Ref } from "vue";
 import { hasAllGems } from "../domain/flight";
 import { levelOrder } from "../levels/catalog";
@@ -37,13 +38,13 @@ export function useNarration(panel: Ref<boolean>) {
   function audio(name: string) {
     const url = sources[`../audio/classroom/${name}.mp3`];
     if (!url) return;
-    const clip = new Audio(url);
+    const clip = trackVoice(new Audio(url));
     clip.dataset.voice = name;
     return clip;
   }
   function speak(name: string, delay = 0) {
     stop();
-    if (!session.teacher.audio.effects) return;
+    if (!session.teacher.audio.voice) return;
     current = countdown.get(name) ?? audio(name);
     countdown.delete(name);
     if (!current) return;
@@ -60,7 +61,7 @@ export function useNarration(panel: Ref<boolean>) {
     speak(name, delay);
   }
   watch(
-    () => session.teacher.audio.effects,
+    () => session.teacher.audio.voice,
     (enabled) => {
       if (!enabled) stop();
     },

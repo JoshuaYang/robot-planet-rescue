@@ -90,14 +90,18 @@ export const useSession = defineStore("session", () => {
   const story = ref(meta.story);
   const drafts = ref(meta.drafts);
   const teacher = ref(meta.teacher);
-  const effectsKey = `robot-rescue:effects:${import.meta.env.BASE_URL}`;
+  const audioKey = (channel: AudioChannel) =>
+    `robot-rescue:${channel}:${import.meta.env.BASE_URL}`;
   try {
-    const stored = localStorage.getItem(effectsKey);
-    if (stored === "true" || stored === "false")
-      teacher.value = {
-        ...teacher.value,
-        audio: { ...teacher.value.audio, effects: stored === "true" },
-      };
+    const effects = localStorage.getItem(audioKey("effects"));
+    const voice = localStorage.getItem(audioKey("voice"));
+    // Preserve a classroom that was muted before the switch was split.
+    const audio = { ...teacher.value.audio };
+    if (effects === "true" || effects === "false")
+      audio.effects = effects === "true";
+    if (voice === "true" || voice === "false") audio.voice = voice === "true";
+    else if (effects === "false") audio.voice = false;
+    teacher.value = { ...teacher.value, audio };
   } catch {
     /* Preferences can also live in memory. */
   }
@@ -173,12 +177,15 @@ export const useSession = defineStore("session", () => {
     difficulty.value = value;
   }
   function setAudio(channel: AudioChannel, enabled: boolean) {
-    if (channel === "effects") {
-      try {
-        localStorage.setItem(effectsKey, String(enabled));
-      } catch {
-        /* Local storage is optional. */
-      }
+    try {
+      localStorage.setItem(audioKey(channel), String(enabled));
+      if (channel === "effects")
+        localStorage.setItem(
+          audioKey("voice"),
+          String(teacher.value.audio.voice),
+        );
+    } catch {
+      /* Local storage is optional. */
     }
     teacher.value = {
       ...teacher.value,
@@ -353,7 +360,7 @@ export const useSession = defineStore("session", () => {
     const defaults = defaultTeacher();
     teacher.value = {
       ...defaults,
-      audio: { ...defaults.audio, effects: teacher.value.audio.effects },
+      audio: { ...teacher.value.audio },
     };
 
     story.value = 0;

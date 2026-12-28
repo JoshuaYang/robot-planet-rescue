@@ -25,10 +25,10 @@ def sweep(start, duration, hz, end, gain=1, attack=.008, decay=2, fuzz=0):
         clip[offset+i] += gain * env * (math.sin(phase) + fuzz*rng.uniform(-1, 1))
 
 
-def sparkle(count, duration):
+def sparkle(count, duration, gain=.32):
     for i in range(count):
         hz = rng.uniform(950, 2900)
-        sweep(i*duration/count, .32, hz, hz*.98, .32, .004, 3)
+        sweep(i*duration/count, .32, hz, hz*.98, gain, .004, 3)
 
 
 def begin(ms):
@@ -74,7 +74,9 @@ save("mine", .2)
 begin(710)
 sweep(0, .52, 1150, 1155)
 sparkle(5, .38)
-save("gem", .29)
+# A quieter glass reflection after the pickup transient.
+sweep(.18, .49, 1725, 1705, .19, .02, 2.4)
+save("gem", .27)
 begin(1200)
 sweep(0, .65, 350, 1150, attack=.1)
 sweep(.16, .95, 936, 940, .68)
@@ -100,6 +102,10 @@ for i in range(len(clip)):
     clip[i] = wind * min(1, u*2.8) * min(1, (1-u)*3.2)
 sweep(0, 2.18, 67, 195, .21, .67, 1.1)
 sweep(.12, 1.9, 140, 700, .05, .8)
+# Give the spoken liftoff cue space before the engine reaches full thrust.
+sweep(.62, 1.54, 120, 272, .16, .53, 1.25)
+for i in range(len(clip)):
+    clip[i] *= .52 + .48 * min(1, max(0, (i / RATE - .48) / .65))
 save("liftoff", .36)
 begin(480)
 sweep(0, .45, 1273, 1270)
@@ -118,8 +124,16 @@ with wave.open(str(ROOT/"design/audio/cheer.wav")) as source:
         if i >= len(clip):
             break
         clip[i] = (a+b+c+d)/131072 * min(1, i/200, (len(clip)-i)/4800)
-sparkle(16, 1.5)
-save("victory", .32)
+with wave.open(str(ROOT/"design/audio/applause.wav")) as source:
+    assert source.getparams()[:3] == (2, 2, 48000)
+    frames = struct.iter_unpack("<hhhh", source.readframes(source.getnframes()))
+    for i, frame in enumerate(frames):
+        if i >= len(clip):
+            break
+        envelope = min(1, i/480, max(0, (1.65 - i/RATE)/.8))
+        clip[i] += .25 * math.tanh(7 * sum(frame)/131072) * envelope
+sparkle(9, 1.1, .095)
+save("victory", .35)
 
 target = ROOT/"public/assets/audio"
 target.mkdir(exist_ok=True)

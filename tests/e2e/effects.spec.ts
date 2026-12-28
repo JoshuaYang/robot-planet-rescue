@@ -196,12 +196,12 @@ test("story voice follows manual navigation and the teacher panel", async ({
   await expect.poll(playing).toEqual(["act-1"]);
   await tap(page, "教师控制");
   await expect.poll(playing).toEqual([]);
-  await tap(page, "音效");
+  await tap(page, "角色语音");
   await tap(page, "关闭");
   await tap(page, "继续");
   await expect.poll(playing).toEqual([]);
   await tap(page, "教师控制");
-  await tap(page, "音效");
+  await tap(page, "角色语音");
   await tap(page, "关闭");
   await expect.poll(playing).toEqual(["act-2"]);
   for (const [button, act] of [
@@ -215,4 +215,43 @@ test("story voice follows manual navigation and the teacher panel", async ({
   }
   await tap(page, "开始");
   await expect.poll(playing).toEqual([]);
+});
+
+test("speech ducks the effect bus and independent switches survive reload", async ({
+  page,
+}) => {
+  await monitor(page);
+  await page.goto("./");
+  const gain = () =>
+    page.evaluate(() =>
+      (
+        window as Window &
+          typeof globalThis & { Howler: { volume: () => number } }
+      ).Howler.volume(),
+    );
+  await tap(page, "开始救援");
+  await expect.poll(gain).toBeCloseTo(0.38);
+  await tap(page, "教师控制");
+  await expect.poll(gain).toBeCloseTo(1);
+  await tap(page, "角色语音");
+  await tap(page, "关闭");
+  await tap(page, "继续");
+  await expect.poll(() => played(page)).toContain("fault");
+  expect(await gain()).toBeCloseTo(1);
+  await page.reload();
+  await tap(page, "教师控制");
+  const voice = page.getByRole("button", { name: "角色语音" });
+  const fx = page.getByRole("button", { name: "音效", exact: true });
+  await expect(voice).toHaveAttribute("aria-pressed", "false");
+  await expect(fx).toHaveAttribute("aria-pressed", "true");
+  await voice.tap();
+  await fx.tap();
+  await page.reload();
+  await tap(page, "教师控制");
+  await expect(voice).toHaveAttribute("aria-pressed", "true");
+  await expect(fx).toHaveAttribute("aria-pressed", "false");
+  await tap(page, "关闭");
+  await tap(page, "继续");
+  await expect.poll(gain).toBeCloseTo(0.38);
+  expect(await played(page)).toEqual([]);
 });

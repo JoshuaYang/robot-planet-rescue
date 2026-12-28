@@ -198,3 +198,6 @@ Alpha 列区分无通道、实际含全透明像素、以及仅半透明。比�
 用户提供 voicestudio-3ee15959.wav（单声道，24 kHz，16 位，100.807625 秒）。原件在仓库外。使用 Python、NumPy 和 FFmpeg 运行 `python3 scripts/xiaobu_voice.py /path/to/voicestudio-3ee15959.wav`，输出 src/audio/classroom 下的 28 条 MP3。截取区间及 B 版处理见脚本。普通句子使用 0.93 倍速，五个连读数字分别按 0.72 倍速处理。目标响度为 −18 LUFS，保留独立的倒数和升空提示音。
 
 [逐条配音及播放清单](xiaobu-voice-plan.md)按录音顺序列出 11 条基地与庆典、2 条地图、10 条关卡及 5 条奖励语音。开场四幕仍在 src/audio/story 下。网页构建随离线资源缓存，U 盘版内嵌。
+
+### 庆典掌声与声音精修
+[掌声](../design/audio/applause.wav)由 Sound 生成，2.2 秒、48 kHz 双声道。沿用原欢呼 cheer.wav。运行 `python3 scripts/sound_effects.py` 将掌声压缩峰值并淡出，与欢呼和轻闪光音合成原有 victory 片段。宝石加入短促的玻璃回声，升空引擎在「出发」之后增强。未增加运行时请求。

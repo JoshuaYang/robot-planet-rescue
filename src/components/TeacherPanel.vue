@@ -159,6 +159,15 @@ onBeforeUnmount(() =>
       </button>
       <button
         type="button"
+        aria-label="角色语音"
+        :aria-pressed="session.teacher.audio.voice"
+        :title="session.teacher.audio.voice ? '关闭角色语音' : '开启角色语音'"
+        @click="session.setAudio('voice', !session.teacher.audio.voice)"
+      >
+        <UiIcon :name="session.teacher.audio.voice ? 'voice' : 'voiceOff'" />
+      </button>
+      <button
+        type="button"
         aria-label="音效"
         :aria-pressed="session.teacher.audio.effects"
         :title="session.teacher.audio.effects ? '关闭音效' : '开启音效'"

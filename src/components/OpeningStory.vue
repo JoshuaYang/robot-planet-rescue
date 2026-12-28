@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { playEffect } from "../services/audio";
+import { playEffect, trackVoice } from "../services/audio";
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import greeting from "../audio/story/act-1.mp3";
 import fault from "../audio/story/act-2.mp3";
@@ -29,7 +29,7 @@ watch(
   (index, _, cleanup) => {
     const source = voices[index];
     if (!source) return;
-    const voice = new Audio(source);
+    const voice = trackVoice(new Audio(source));
     const stopWatching = watch(
       () => props.soundEnabled && !props.suspended && !hidden.value,
       (audible) => {

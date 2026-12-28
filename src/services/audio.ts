@@ -9,6 +9,41 @@ let interacted = false;
 const last = new Map<Effect, { time: number; id: number }>();
 let lastCue = -Infinity;
 
+// Only effects use Howler. Voices play through native media elements.
+let speaker: HTMLAudioElement | undefined;
+let ramp = 0;
+function duckEffects(speaking: boolean) {
+  if (!bank) return;
+  cancelAnimationFrame(ramp);
+  const from = Howler.volume();
+  const target = speaking ? 0.38 : 1;
+  const start = performance.now();
+  const duration = speaking ? 55 : 260;
+  function update() {
+    const progress = Math.min(1, (performance.now() - start) / duration);
+    Howler.volume(from + (target - from) * progress);
+    if (progress < 1) ramp = requestAnimationFrame(update);
+  }
+  update();
+}
+
+export function trackVoice(clip: HTMLAudioElement) {
+  clip.addEventListener("playing", () => {
+    if (clip.paused || clip.ended) return;
+    if (speaker !== clip) speaker?.pause();
+    speaker = clip;
+    duckEffects(true);
+  });
+  function release() {
+    if (speaker !== clip) return;
+    speaker = undefined;
+    duckEffects(false);
+  }
+  for (const event of ["pause", "ended", "error", "waiting"])
+    clip.addEventListener(event, release);
+  return clip;
+}
+
 export function stopEffects() {
   bank?.stop();
   last.clear();
@@ -88,6 +123,9 @@ export function attachEffects() {
     document.removeEventListener("click", unlock, true);
     document.removeEventListener("click", buttonFeedback);
     document.removeEventListener("visibilitychange", stopEffects);
+    cancelAnimationFrame(ramp);
+    speaker = undefined;
+    Howler.volume(1);
     bank?.unload();
     bank = undefined;
     interacted = false;
