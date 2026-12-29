@@ -1,10 +1,61 @@
-# 机器人星球救援计划
+<p align="center"><img src="src/styles/bobo-icon.svg" width="84" alt="小布"></p>
+<h1 align="center">机器人星球救援计划</h1>
+<p align="center">小学二年级 · 40 分钟编程启蒙 · 全班共用一块触控大屏</p>
 
-[40 分钟授课手册与五关参考解](docs/classroom-guide.md) · [A4 教师速查表](output/pdf/teacher-card.pdf)
+**[在线开始救援](https://joshuayang.github.io/robot-planet-rescue/)** · **[下载 U 盘离线包](https://github.com/JoshuaYang/robot-planet-rescue/releases/latest/download/robot-planet-rescue-usb.zip)** · [A4 教师速查表](output/pdf/teacher-card.pdf) · [授课手册 PDF](output/pdf/teacher-guide.pdf) · [更新记录](CHANGELOG.md)
 
-面向小学二年级的编程启蒙课堂互动项目。全班帮助小布收集五颗能量宝石，学习指令、顺序、循环、判断和调试。当前版本可玩指令训练基地、迷宫森林、能量矿洞、智能关卡和程序维修站，每关有基础与进阶练习。启动后点击「开始救援」，再选关。默认开发入口为 `http://localhost:5173/`。
+[![课堂封面，点击进入在线课堂](docs/final-audit/cover.jpg)](https://joshuayang.github.io/robot-planet-rescue/)
 
-采用 Vite、Vue 3、严格 TypeScript、Pinia、CSS Grid、CSS、GSAP 和 Howler.js。使用 Vitest、Playwright、ESLint 和 Prettier。Node.js 使用 22.12 或更高版本，包管理器及锁文件使用 pnpm。
+小布的飞船坏了，五颗能量宝石散落在星球各处。孩子们轮流当小程序员，先说出路线，再给小布下指令。走错了就一起找出出错的那一步，改好再试。最后，全班把宝石装回飞船，一起倒数发射。
+
+## 课前准备
+
+- **在线授课**　用教室电脑打开[课堂网址](https://joshuayang.github.io/robot-planet-rescue/)，点右下角齿轮，等到「离线已就绪」后试一次断网刷新。
+- **U 盘授课**　下载并完整解压 `robot-planet-rescue-usb.zip`，复制到 U 盘，用 Chrome 或 Edge 打开「双击开始救援.html」。游戏只需这一个 HTML 文件，无需联网或安装服务。随包两份 PDF 可打印。
+- **课前彩排**　打开[独立练习](https://joshuayang.github.io/robot-planet-rescue/?practice=1)试一关，练习不写入正式课堂进度。教师面板可分别开关动画、角色语音和音效。建议到教室后排试听小布的声音。
+
+> **续课请点「继续上次救援」。**「开始救援」会覆盖上一堂课的进度。网页和 U 盘版各自保存在本机浏览器中，进度不会随 U 盘带走。更换浏览器、盘符、文件路径或使用隐私模式都可能影响恢复。
+
+## 40 分钟怎样带全班玩
+
+每关都有基础和进阶两种模式。建议先让全班预测，请一位孩子上台操作，再请另一位解释结果。重点练习说清指令、安排顺序和定位错误，循环与判断可以由教师带做。
+
+| 分钟 | 场景 | 可以问孩子的问题 |
+| --- | --- | --- |
+| 00–03 | 开场对白 · 手动推进四幕 | 小布需要我们帮它找回什么？ |
+| 03–09 | 指令训练基地 · 单步行动 | 小布面朝哪边？连续前进四次会停在哪里？ |
+| 09–16 | 迷宫森林 · 排列指令 | 先转弯再前进，和先前进再转弯，结果一样吗？ |
+| 16–21 | 能量矿洞 · 循环 | 哪几个动作总是一起重复？ |
+| 21–26 | 智能关卡 · 判断 | 同一个程序，遇到红灯和绿灯分别会做什么？ |
+| 26–32 | 程序维修站 · 调试 | 撞墙的那一步就是写错的那一步吗？ |
+| 32–37 | 飞船基地 · 装入宝石并启动 | 五颗宝石都装好了吗？一起倒数吧！ |
+| 37–40 | 救援庆典 · 点按勋章回顾 | 哪一次修改帮小布走对了路？ |
+
+[查看五关参考解和课堂追问](docs/classroom-guide.md) · [教师控制面板说明](docs/teacher-mode.md)
+
+## 课堂实机画面
+
+| 开场对白 | 星球任务地图 |
+| --- | --- |
+| ![小布讲述救援任务](docs/final-audit/story.jpg) | ![五个关卡和飞船基地](docs/final-audit/map.jpg) |
+| **编程闯关** | **任务完成** |
+| ![迷宫森林的指令工具箱与程序列表](docs/final-audit/forest.jpg) | ![通关宝石与成就勋章](docs/final-audit/reward.jpg) |
+| **飞船基地** | **救援庆典** |
+| ![飞船能源启动面板](docs/final-audit/base.jpg) | ![救援成功与勋章回顾](docs/final-audit/celebration.jpg) |
+
+以上画面与封面、教师面板均来自[授课前实机检查](docs/classroom-final-audit.md)。奖励和庆典截图使用演示入口。
+
+### 教师控制面板
+
+单击右下角齿轮可切换关卡、直达场景或进入全屏。进入飞船基地可以查看进度，宝石不足五颗时不能装入或启动。应急操作「补齐宝石」经确认会将五关全部标为完成并补齐勋章。
+
+![教师面板中的关卡导航、场景直达和应急操作](docs/final-audit/teacher.jpg)
+
+## 本地开发
+
+前端使用 Vue 3、严格 TypeScript、Pinia 和 CSS Grid，Vite 负责构建。五关共用由配置驱动的纯 TypeScript 执行器。GSAP 负责动效，Howler.js 播放交互音效。测试使用 Vitest 和 Playwright，代码检查使用 ESLint 和 Prettier。
+
+需要 Node.js 22.12 或更高版本和 pnpm。运行 `pnpm dev` 后访问默认地址 `http://localhost:5173/`。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -32,9 +83,11 @@ pnpm test:e2e
 
 第四阶段 C 的教师验收入口为 `/?teacher=true`。详情见[交付记录](docs/stage-04c.md)与[下一阶段视觉优化清单](docs/visual-backlog.md)。
 
-## U 盘单文件版
+## 构建与发布
 
-**[下载最新 U 盘离线包 ZIP](https://github.com/JoshuaYang/robot-planet-rescue/releases/latest/download/robot-planet-rescue-usb.zip)** · [历史版本](https://github.com/JoshuaYang/robot-planet-rescue/releases)
+### U 盘单文件版
+
+[历史版本](https://github.com/JoshuaYang/robot-planet-rescue/releases)
 
 每次推送到 main 后，[离线发布工作流](https://github.com/JoshuaYang/robot-planet-rescue/actions/workflows/usb.yml) 自动构建并断网测试。通过后按提交生成 Release，固定链接指向最新成功发布的版本。请选择 robot-planet-rescue-usb.zip，GitHub 自动附带的 Source code 仅供开发使用。
 
@@ -44,7 +97,7 @@ pnpm test:e2e
 
 导出后可运行 `node scripts/check-usb.mjs` 检查断网启动、图片解码和刷新恢复。使用 Playwright 的 Chromium，或通过环境变量 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指定本机浏览器。授课手册和速查表从 `output/pdf/` 复制，更新教案时需同步更新 PDF。
 
-## GitHub Pages 课堂网址
+### GitHub Pages 课堂网址
 
 [在线打开机器人星球救援计划](https://joshuayang.github.io/robot-planet-rescue/)
 
